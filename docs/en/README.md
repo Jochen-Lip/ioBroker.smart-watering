@@ -131,6 +131,16 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.3 (2026-12-20)
+
+- Updates no longer delete schedule, valve or pump states because an Admin table is missing or stale.
+- Existing `06:00` and `18:00` schedules remain intact; configured times are never treated as disposable defaults.
+- Interrupted ID migrations recover the user's legacy value when the canonical state still contains only its default.
+- Restores missing Admin table rows from existing states and persists `timeEvents` in the correct native location.
+- Preserves state values, acknowledgement/metadata, winter dates and `common.custom` logging configurations.
+- Migrates all nine encoded VIS-2 scripts, including dynamic valve, pump, schedule, lock, threshold and weather paths.
+- Adds repeatable upgrade regression tests and browser verification for every supplied VIS view.
+
 ### 0.3.2 (2026-12-20)
 
 - Restored the time schedule controls in the German Admin interface.

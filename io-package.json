@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.3": {
+        "en": "Update-safe configuration preservation and complete VIS-2 repair. Existing schedules, valve and pump settings, winter dates, state metadata and logging configurations are retained. All supplied VIS views now use canonical object IDs.",
+        "de": "Updatesichere Konfigurationsübernahme und vollständige VIS-2-Reparatur. Zeitprogramme, Ventil- und Pumpeneinstellungen, Winterdaten, Datenpunktmetadaten und Logging-Konfigurationen bleiben erhalten. Alle mitgelieferten VIS-Ansichten verwenden kanonische Datenpunkt-IDs.",
+        "ru": "Сохранение конфигурации при обновлении и полное исправление VIS-2. Расписания, настройки клапанов и насосов, зимние даты, метаданные и настройки журналирования сохраняются. Все виды VIS используют канонические идентификаторы.",
+        "pt": "Preservação da configuração durante atualizações e reparação completa do VIS-2. Horários, válvulas, bombas, datas de inverno, metadados e registos são mantidos. Todas as vistas VIS utilizam IDs canónicos.",
+        "nl": "Behoud van configuratie bij updates en volledige VIS-2-reparatie. Schema’s, klep- en pompinstellingen, winterdatums, metadata en logconfiguraties blijven behouden. Alle VIS-weergaven gebruiken canonieke object-ID’s.",
+        "fr": "Préservation de la configuration lors des mises à jour et réparation complète de VIS-2. Horaires, vannes, pompes, dates d’hiver, métadonnées et journaux sont conservés. Toutes les vues VIS utilisent les identifiants canoniques.",
+        "it": "Conservazione della configurazione durante gli aggiornamenti e riparazione completa di VIS-2. Programmi, valvole, pompe, date invernali, metadati e registrazioni restano invariati. Tutte le viste VIS usano ID canonici.",
+        "es": "Conservación de la configuración durante las actualizaciones y reparación completa de VIS-2. Se mantienen horarios, válvulas, bombas, fechas de invierno, metadatos y registros. Todas las vistas VIS usan ID canónicos.",
+        "pl": "Zachowanie konfiguracji podczas aktualizacji i pełna naprawa VIS-2. Harmonogramy, zawory, pompy, daty zimowe, metadane i konfiguracje dzienników są zachowywane. Wszystkie widoki VIS używają kanonicznych identyfikatorów.",
+        "uk": "Збереження конфігурації під час оновлення та повне виправлення VIS-2. Розклади, клапани, насоси, зимові дати, метадані та налаштування журналів зберігаються. Усі подання VIS використовують канонічні ідентифікатори.",
+        "zh-cn": "更新时保留配置并全面修复 VIS-2。时间表、阀门和泵设置、冬季日期、元数据及日志配置均会保留。所有随附 VIS 视图均使用规范对象 ID。"
+      },
       "0.3.2": {
         "en": "Restored the German time schedule controls: time inputs, weekday and holiday selection, Astro switches and Astro settings.",
         "de": "Deutsche Zeitsteuerung wiederhergestellt: Zeiteingaben, Wochentag- und Feiertagsauswahl, Astro-Schalter und Astro-Einstellungen.",
@@ -96,19 +109,6 @@
         "pl": "Dostarczony widok odczytuje instancję smart-watering.0.",
         "uk": "Наданий вид зчитує екземпляр smart-watering.0.",
         "zh-cn": "提供的视图读取实例 smart-watering.0。"
-      },
-      "0.2.29": {
-        "en": "The notes list only the current releases, and the local sources-dist.json is removed.",
-        "de": "Die Hinweise nennen nur die aktuellen Versionen, und die lokale sources-dist.json ist entfernt.",
-        "ru": "В заметках остались только текущие версии, локальный файл sources-dist.json удалён.",
-        "pt": "As notas ficam só com as versões atuais e o sources-dist.json local foi removido.",
-        "nl": "De notities noemen alleen de huidige versies, en het lokale sources-dist.json is verwijderd.",
-        "fr": "Les notes ne gardent que les versions actuelles, et le fichier local sources-dist.json est retiré.",
-        "it": "Le note tengono solo le versioni attuali e il file locale sources-dist.json è stato rimosso.",
-        "es": "Las notas conservan solo las versiones actuales y se ha quitado el sources-dist.json local.",
-        "pl": "Notatki zawierają tylko bieżące wersje, a lokalny plik sources-dist.json został usunięty.",
-        "uk": "У нотатках лишилися лише поточні версії, локальний файл sources-dist.json видалено.",
-        "zh-cn": "说明只保留当前版本，本地的 sources-dist.json 已删除。"
       }
     },
     "desc": {

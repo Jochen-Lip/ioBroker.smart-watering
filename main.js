@@ -10,11 +10,8 @@ const {
 	readVentilConfigFromDp,
 	syncVentilTableFromDp,
 	syncTimeTableFromDp,
-	pruneOrphanVentilDpsFromConfig,
-	pruneOrphanPumpeDpsFromConfig,
-	pruneOrphanSchaltzeitDpsFromConfig,
+	restoreNativeTablesFromExistingStates,
 	ensureVentilsFromConfigEvents,
-	purgeLegacyFactorySchaltzeitZeit,
 	ensureSchaltzeitenFromConfigTimeEvents,
 	afterTimeRowDelete,
 } = require('./lib/configSync');
@@ -343,19 +340,11 @@ async function reloadJavascriptInstance(instance) {
 }
 
 async function runVentilConfigSync() {
-	await pruneOrphanVentilDpsFromConfig(adapter).catch(e =>
-		adapter.log.warn(`Valve state cleanup (table): ${e.message || e}`),
-	);
-	await pruneOrphanPumpeDpsFromConfig(adapter).catch(e =>
-		adapter.log.warn(`Pump state cleanup (table): ${e.message || e}`),
-	);
-
-	await pruneOrphanSchaltzeitDpsFromConfig(adapter).catch(e =>
-		adapter.log.warn(`Schedule state cleanup (table): ${e.message || e}`),
-	);
-
-	await purgeLegacyFactorySchaltzeitZeit(adapter, { persist: true }).catch(e =>
-		adapter.log.warn(`Legacy schedule cleanup: ${e.message || e}`),
+	// Startup and upgrades must never interpret a missing/stale Admin table as
+	// permission to delete existing states. Row deletion is handled only by the
+	// explicit Admin delete commands in configSync.
+	await restoreNativeTablesFromExistingStates(adapter).catch(e =>
+		adapter.log.warn(`Restore configuration from existing states: ${e.message || e}`),
 	);
 
 	await ensureVentilsFromConfigEvents(adapter).catch(e =>
@@ -544,11 +533,7 @@ async function main() {
 
 	adapter.on('reloadConfig', config => {
 		adapter.config = config;
-		purgeLegacyFactorySchaltzeitZeit(adapter, { persist: true })
-			.then(() => pruneOrphanVentilDpsFromConfig(adapter))
-			.then(() => pruneOrphanPumpeDpsFromConfig(adapter))
-			.then(() => pruneOrphanSchaltzeitDpsFromConfig(adapter))
-			.then(() => ensureVentilsFromConfigEvents(adapter))
+		ensureVentilsFromConfigEvents(adapter)
 			.then(() => ensureSchaltzeitenFromConfigTimeEvents(adapter))
 			.then(() => syncConfigToAdapter(adapter))
 			.then(() => syncKanalAnzeigenamen(adapter))
