@@ -173,7 +173,8 @@
     "docs": {
       "en": "docs/en/README.md",
       "de": "docs/de/README.md"
-    }
+    },
+    "messagebox": true
   },
   "native": {
     "javascriptInstance": "javascript.0",
@@ -273,7 +274,10 @@
       "_id": "info",
       "type": "channel",
       "common": {
-        "name": "Information"
+        "name": {
+          "en": "Info",
+          "de": "Information"
+        }
       },
       "native": {}
     },
@@ -281,7 +285,10 @@
       "_id": "info.scriptDeployed",
       "type": "state",
       "common": {
-        "name": "Skript bereitgestellt",
+        "name": {
+          "en": "Script Deployed",
+          "de": "Skript bereitgestellt"
+        },
         "type": "boolean",
         "role": "indicator",
         "read": true,
@@ -294,7 +301,10 @@
       "_id": "info.scriptPath",
       "type": "state",
       "common": {
-        "name": "Skript-Pfad",
+        "name": {
+          "en": "Script Path",
+          "de": "Skript-Pfad"
+        },
         "type": "string",
         "role": "text",
         "read": true,
@@ -307,7 +317,10 @@
       "_id": "info.scriptVersion",
       "type": "state",
       "common": {
-        "name": "Skript-Version (Adapter)",
+        "name": {
+          "en": "Script Version",
+          "de": "Skript-Version (Adapter)"
+        },
         "type": "string",
         "role": "text",
         "read": true,
@@ -320,7 +333,10 @@
       "_id": "info.dataNamespace",
       "type": "state",
       "common": {
-        "name": "Datenpunkt-Namespace",
+        "name": {
+          "en": "Data Namespace",
+          "de": "Datenpunkt-Namespace"
+        },
         "type": "string",
         "role": "text",
         "read": true,
@@ -333,7 +349,10 @@
       "_id": "info.statesTotal",
       "type": "state",
       "common": {
-        "name": "Datenpunkte gesamt",
+        "name": {
+          "en": "States Total",
+          "de": "Datenpunkte gesamt"
+        },
         "type": "number",
         "role": "value",
         "read": true,
@@ -346,7 +365,10 @@
       "_id": "info.statesCreated",
       "type": "state",
       "common": {
-        "name": "Datenpunkte neu angelegt",
+        "name": {
+          "en": "States Created",
+          "de": "Datenpunkte neu angelegt"
+        },
         "type": "number",
         "role": "value",
         "read": true,
@@ -359,7 +381,10 @@
       "_id": "info.setupError",
       "type": "state",
       "common": {
-        "name": "Setup-Fehler",
+        "name": {
+          "en": "Setup Error",
+          "de": "Setup-Fehler"
+        },
         "type": "string",
         "role": "text",
         "read": true,
@@ -369,42 +394,57 @@
       "native": {}
     },
     {
-      "_id": "Steuerung",
+      "_id": "control",
       "type": "channel",
       "common": {
-        "name": "Steuerung"
+        "name": {
+          "en": "Control",
+          "de": "Steuerung"
+        }
       },
       "native": {}
     },
     {
-      "_id": "SchleifenSteuerung",
+      "_id": "loopControl",
       "type": "channel",
       "common": {
-        "name": "Schleifensteuerung"
+        "name": {
+          "en": "Loop Control",
+          "de": "Schleifensteuerung"
+        }
       },
       "native": {}
     },
     {
-      "_id": "WassertankSteuerung",
+      "_id": "waterTankControl",
       "type": "channel",
       "common": {
-        "name": "Wassertank"
+        "name": {
+          "en": "Water Tank Control",
+          "de": "Wassertank"
+        }
       },
       "native": {}
     },
     {
-      "_id": "GartenpumpeSteuerung",
+      "_id": "gardenPumpControl",
       "type": "channel",
       "common": {
-        "name": "Gartenpumpe"
+        "name": {
+          "en": "Garden Pump Control",
+          "de": "Gartenpumpe"
+        }
       },
       "native": {}
     },
     {
-      "_id": "Nachrichten",
+      "_id": "notifications",
       "type": "channel",
       "common": {
-        "name": "Nachrichten"
+        "name": {
+          "en": "Notifications",
+          "de": "Nachrichten"
+        }
       },
       "native": {}
     },
@@ -412,15 +452,21 @@
       "_id": "Test",
       "type": "channel",
       "common": {
-        "name": "Test (Hardware-Simulation)"
+        "name": {
+          "en": "Test",
+          "de": "Test (Hardware-Simulation)"
+        }
       },
       "native": {}
     },
     {
-      "_id": "Ventil1",
+      "_id": "valve1",
       "type": "channel",
       "common": {
-        "name": "Ventil 1"
+        "name": {
+          "en": "Valve 1",
+          "de": "Ventil 1"
+        }
       },
       "native": {}
     }

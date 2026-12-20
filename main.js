@@ -51,7 +51,7 @@ async function onMessage(obj) {
 	if (obj.command === 'readVentilConfigFromDp') {
 		try {
 			const ventilNative = await readVentilConfigFromDp(adapter);
-			adapter.log.debug('readVentilConfigFromDp: Ventilwerte off Datenpunkten loaded');
+			adapter.log.debug('readVentilConfigFromDp: valve values loaded from states');
 			if (typeof obj.callback === 'function') {
 				obj.callback({ native: ventilNative });
 			}
@@ -66,7 +66,7 @@ async function onMessage(obj) {
 
 	if (obj.command === 'syncVentilTableFromDp') {
 		try {
-			adapter.log.info('syncVentilTableFromDp angefordert');
+			adapter.log.info('syncVentilTableFromDp requested');
 			const stats = await syncVentilTableFromDp(adapter);
 			if (typeof obj.callback === 'function') {
 				obj.callback({
@@ -87,7 +87,7 @@ async function onMessage(obj) {
 	if (obj.command === 'ensurePumpe') {
 		const nr = obj.message && obj.message.nr;
 		try {
-			adapter.log.info(`ensurePumpe angefordert for Pump${nr}`);
+			adapter.log.info(`ensurePumpe requested for pump ${nr}`);
 			const stats = await ensurePumpeByNr(adapter, nr);
 			await syncKanalAnzeigenamen(adapter);
 			if (typeof obj.callback === 'function') {
@@ -106,7 +106,7 @@ async function onMessage(obj) {
 		const raw = obj.message;
 		const nr = raw && typeof raw === 'object' ? raw.nr : raw;
 		try {
-			adapter.log.info(`deletePumpe angefordert for Pump${nr}`);
+			adapter.log.info(`deletePumpe requested for pump ${nr}`);
 			const stats = await deletePumpeByNr(adapter, nr);
 			if (typeof obj.callback === 'function') {
 				obj.callback({ error: null, stats });
@@ -123,7 +123,7 @@ async function onMessage(obj) {
 	if (obj.command === 'ensureTank') {
 		const nr = obj.message && obj.message.nr;
 		try {
-			adapter.log.info(`ensureTank angefordert for Tank${nr}`);
+			adapter.log.info(`ensureTank requested for tank ${nr}`);
 			const stats = await ensureTankByNr(adapter, nr);
 			if (typeof obj.callback === 'function') {
 				obj.callback({ error: null, stats });
@@ -140,7 +140,7 @@ async function onMessage(obj) {
 	if (obj.command === 'ensureVentil') {
 		const nr = obj.message && obj.message.nr;
 		try {
-			adapter.log.info(`ensureVentil angefordert for Valve${nr}`);
+			adapter.log.info(`ensureVentil requested for valve ${nr}`);
 			const stats = await ensureVentilByNr(adapter, nr);
 			await syncKanalAnzeigenamen(adapter);
 			if (typeof obj.callback === 'function') {
@@ -159,7 +159,7 @@ async function onMessage(obj) {
 		const raw = obj.message;
 		const nr = raw && typeof raw === 'object' ? raw.nr : raw;
 		try {
-			adapter.log.info(`deleteVentil angefordert for Valve${nr}`);
+			adapter.log.info(`deleteVentil requested for valve ${nr}`);
 			const stats = await deleteVentilByNr(adapter, nr);
 			if (typeof obj.callback === 'function') {
 				obj.callback({ error: null, stats });
@@ -176,7 +176,7 @@ async function onMessage(obj) {
 	if (obj.command === 'ensureSchaltzeit') {
 		const nr = obj.message && obj.message.nr;
 		try {
-			adapter.log.info(`ensureSchaltzeit angefordert for Schedule${nr}`);
+			adapter.log.info(`ensureSchaltzeit requested for schedule ${nr}`);
 			const stats = await ensureSchaltzeitByNr(adapter, nr);
 			if (typeof obj.callback === 'function') {
 				obj.callback({ error: null, stats });
@@ -194,7 +194,7 @@ async function onMessage(obj) {
 		const raw = obj.message;
 		const nr = raw && typeof raw === 'object' ? raw.nr : raw;
 		try {
-			adapter.log.info(`deleteSchaltzeit angefordert for Schedule${nr}`);
+			adapter.log.info(`deleteSchaltzeit requested for schedule ${nr}`);
 			const stats = await deleteSchaltzeitByNr(adapter, nr);
 			if (typeof obj.callback === 'function') {
 				obj.callback({ error: null, stats });
@@ -228,7 +228,7 @@ async function onMessage(obj) {
 
 	if (obj.command === 'syncTimeTableFromDp') {
 		try {
-			adapter.log.info('syncTimeTableFromDp angefordert');
+			adapter.log.info('syncTimeTableFromDp requested');
 			const stats = await syncTimeTableFromDp(adapter);
 			if (typeof obj.callback === 'function') {
 				obj.callback({
@@ -248,7 +248,7 @@ async function onMessage(obj) {
 
 	if (obj.command === 'ensureStates') {
 		try {
-			adapter.log.info('ensureStates angefordert (z. B. from JavaScript script)');
+			adapter.log.info('ensureStates requested (for example from a JavaScript script)');
 			const stats = await ensureAdapterStates(adapter);
 			if (typeof obj.callback === 'function') {
 				obj.callback({ error: null, stats });
@@ -304,13 +304,13 @@ function getJavascriptDataDir(instance) {
 function readPackagedScript() {
 	const src = path.join(__dirname, 'lib', SCRIPT_FILE);
 	if (!fs.existsSync(src)) {
-		throw new Error(`Paket-Skript fehlt: ${src}`);
+		throw new Error(`Packaged script is missing: ${src}`);
 	}
 	const banner = `// smart-watering – bereitgestellt durch ioBroker.smart-watering@${adapter.version}\n`;
 	let source = fs.readFileSync(src, 'utf8');
 	const instanz = String(adapter.namespace || '').trim();
 	if (!/^[A-Za-z0-9_-]+\.\d+$/.test(instanz)) {
-		throw new Error(`Instanzname ungültig: ${instanz}`);
+		throw new Error(`Invalid instance name: ${instanz}`);
 	}
 	if (source.includes('/*__DP_BASE__*/')) {
 		source = source.replace(/const DP_BASE = \/\*__DP_BASE__\*\/ '[^']*';/, `const DP_BASE = '${instanz}';`);
@@ -344,18 +344,18 @@ async function reloadJavascriptInstance(instance) {
 
 async function runVentilConfigSync() {
 	await pruneOrphanVentilDpsFromConfig(adapter).catch(e =>
-		adapter.log.warn(`Valve-DP-Bereinigung (Tab): ${e.message || e}`),
+		adapter.log.warn(`Valve state cleanup (table): ${e.message || e}`),
 	);
 	await pruneOrphanPumpeDpsFromConfig(adapter).catch(e =>
-		adapter.log.warn(`Pumps-DP-Bereinigung (Tab): ${e.message || e}`),
+		adapter.log.warn(`Pump state cleanup (table): ${e.message || e}`),
 	);
 
 	await pruneOrphanSchaltzeitDpsFromConfig(adapter).catch(e =>
-		adapter.log.warn(`Schedule-DP-Bereinigung (Tab): ${e.message || e}`),
+		adapter.log.warn(`Schedule state cleanup (table): ${e.message || e}`),
 	);
 
 	await purgeLegacyFactorySchaltzeitZeit(adapter, { persist: true }).catch(e =>
-		adapter.log.warn(`Legacy-Schedule bereinigen: ${e.message || e}`),
+		adapter.log.warn(`Legacy schedule cleanup: ${e.message || e}`),
 	);
 
 	await ensureVentilsFromConfigEvents(adapter).catch(e =>
@@ -374,7 +374,7 @@ async function runVentilConfigSync() {
 	}
 
 	await syncConfigToAdapter(adapter).catch(e => adapter.log.warn(`Config-Sync: ${e.message || e}`));
-	await syncKanalAnzeigenamen(adapter).catch(e => adapter.log.warn(`Objektnamen: ${e.message || e}`));
+	await syncKanalAnzeigenamen(adapter).catch(e => adapter.log.warn(`Object names: ${e.message || e}`));
 }
 
 async function checkStates() {
@@ -445,14 +445,14 @@ async function deployScript(instance) {
 		const oldText = fs.readFileSync(legacyFile, 'utf8');
 		if (oldText.includes('bereitgestellt durch ioBroker.smart-watering@')) {
 			fs.unlinkSync(legacyFile);
-			adapter.log.info(`Altes Script removed: ${legacyFile}`);
+			adapter.log.info(`Legacy script removed: ${legacyFile}`);
 		}
 	}
 	const legacyId = `${instance}.script.js.common.Beregnungswerk`;
 	const legacyObj = await adapter.getObjectAsync(legacyId);
 	if (legacyObj && legacyObj.common && legacyObj.common.enabled === true) {
 		await adapter.extendObjectAsync(legacyId, { common: { enabled: false } });
-		adapter.log.info(`Altes Script disabled: ${legacyId}`);
+		adapter.log.info(`Legacy script disabled: ${legacyId}`);
 	}
 
 	const reloaded = await reloadJavascriptInstance(instance);
@@ -478,7 +478,7 @@ async function startBuiltinEngine() {
 	await Promise.race([
 		startEngine(adapter),
 		new Promise((_, reject) => {
-			adapter.setTimeout(() => reject(new Error('Engine-Start Timeout (20s)')), 20000);
+			adapter.setTimeout(() => reject(new Error('Engine start timeout (20 s)')), 20000);
 		}),
 	]);
 	await adapter.setStateAsync('info.scriptDeployed', true, true);
@@ -493,7 +493,7 @@ function hatMindestensEinVentil(config) {
 
 async function startLogic(statesOk) {
 	if (!statesOk) {
-		adapter.log.error('Watering logic off – to wenige States');
+		adapter.log.error('Watering logic disabled – too few states');
 		await adapter.setStateAsync('info.scriptDeployed', false, true);
 		await adapter.setStateAsync('info.scriptPath', '', true);
 		await adapter.setStateAsync('info.startBlocked', true, true).catch(() => {});
@@ -528,9 +528,9 @@ async function startLogic(statesOk) {
 		if (scriptOk) {
 			return { logicMode: 'javascript', jsInstance };
 		}
-		adapter.log.warn(`JavaScript script on ${jsInstance} not reachable – Fallback: eingebaute Engine`);
+		adapter.log.warn(`JavaScript script on ${jsInstance} is not reachable – falling back to the built-in engine`);
 	} else {
-		adapter.log.info('No JavaScript instance present – eingebaute Engine, without installation');
+		adapter.log.info('No JavaScript instance present – using the built-in engine without installation');
 	}
 
 	await startBuiltinEngine();
@@ -552,7 +552,7 @@ async function main() {
 			.then(() => ensureSchaltzeitenFromConfigTimeEvents(adapter))
 			.then(() => syncConfigToAdapter(adapter))
 			.then(() => syncKanalAnzeigenamen(adapter))
-			.catch(e => adapter.log.warn(`Config-Sync after Speichern: ${e.message || e}`));
+			.catch(e => adapter.log.warn(`Config sync after save: ${e.message || e}`));
 	});
 
 	try {
