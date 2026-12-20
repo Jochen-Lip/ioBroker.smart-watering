@@ -131,6 +131,13 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.7 (2026-12-21)
+
+- Restores the required loop order: automatic mode runs all selected valves in sequence; a direct manual run starts with the first switched valve and then continues with the selected valves.
+- Additional manual valves join the running queue without restarting the first valve. A blocked requested valve still never falls through to another valve.
+- Verifies parallel groups and flush cycling in both runtimes. Flush timers stop on pause and cannot reopen a paused valve; repair and the separate maintenance output test remain intact.
+- Repairs all-valve presets and threshold updates, including valve 32, separate humidity/temperature inversion, water-level comparison and safety-time direction.
+
 ### 0.3.6 (2026-12-21)
 
 - Fixes loop queues for up to 32 valves: automatic and global manual runs use only selected valves.

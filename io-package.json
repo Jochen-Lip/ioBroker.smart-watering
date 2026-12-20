@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.6",
+    "version": "0.3.7",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,10 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.7": {
+        "en": "Restores automatic and first-switched manual loop order with selected follow-up valves. Parallel groups and flush cycling work in both runtimes; flush timers cannot reopen paused valves. Repair, maintenance output testing, all-valve presets and thresholds are covered by regression tests through valve 32.",
+        "de": "Stellt die Automatikfolge und den Handstart ab dem zuerst eingeschalteten Ventil mit den gewählten Folgeventilen wieder her. Parallelgruppen und Spültakt funktionieren in beiden Laufzeiten; Spültimer öffnen pausierte Ventile nicht. Reparatur, Wartungs-Ausgangstest, Ventilvorgaben und Schwellen sind bis Ventil 32 regressionstestiert."
+      },
       "0.3.6": {
         "en": "Fixes loop control for up to 32 valves. Automatic and global manual runs use only selected valves; direct manual starts no longer fall through to another valve. Hardware output and sequence tests cover every valve 1–32.",
         "de": "Korrigiert die Schleifensteuerung für bis zu 32 Ventile. Automatik und globaler Manuelstart verwenden nur ausgewählte Ventile; direkte Einzelstarts weichen nicht mehr auf ein anderes Ventil aus. Hardware-Ausgänge und Reihenfolgen sind für alle Ventile 1–32 getestet."
