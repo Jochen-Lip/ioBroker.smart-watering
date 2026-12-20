@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.8",
+    "version": "0.3.9",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,10 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.9": {
+        "en": "Manual loops water one valve at a time while queued valves may remain On without opening outputs or showing watering animations. Repeated manual On reactivates paused or completed queued valves. Outputs without an active countdown are forced off in both runtimes, except for the explicit maintenance output test. Repair, night rest, thresholds, pumps and flush safety remain protected.",
+        "de": "Handschleifen bewässern nur mit einem Ventil; vorgemerkte Ventile dürfen An bleiben, ohne Ausgänge zu öffnen oder Bewässerungsanimationen zu zeigen. Erneutes manuelles An reaktiviert pausierte oder beendete Queue-Ventile. Beide Laufzeiten schließen Ausgänge ohne aktiven Countdown, einzige Ausnahme ist der ausdrücklich eingeschaltete Wartungs-Ausgangstest. Reparatur, Nachtruhe, Schwellen, Pumpen und Spülsicherheit bleiben geschützt."
+      },
       "0.3.8": {
         "en": "Fixes single-valve loops so parallel partners outside the current queue stay closed. Previously unselected valves can join a running manual loop, keep their VIS On/Off state and start on their turn. Both runtimes preserve repair, maintenance, threshold and safety locks.",
         "de": "Korrigiert Ein-Ventil-Schleifen: Parallel partner außerhalb der aktuellen Queue bleiben geschlossen. Zuvor nicht ausgewählte Ventile können einer laufenden Handschleife beitreten, behalten ihren VIS-Aus/An-Zustand und starten an ihrer Reihe. Beide Laufzeiten bewahren Reparatur-, Wartungs-, Schwellen- und Sicherheitssperren."

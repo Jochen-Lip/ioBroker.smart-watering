@@ -131,6 +131,13 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.9 (2026-12-21)
+
+- Manual loops now water exactly one valve at a time; manually queued valves may remain On without opening their outputs or showing the watering animation.
+- Repeated manual On reactivates a paused or completed queued valve, including valve 2, without restarting the currently active valve.
+- Both runtimes force every output without an active countdown off, with the explicit maintenance output test as the only exception; repair and night-rest locks remain effective.
+- Automatic parallel partners remain limited to the current queue, and the flush, threshold, water-level, pump and pause safety behavior is regression-tested.
+
 ### 0.3.8 (2026-12-21)
 
 * Fixes single-valve loops: configured parallel partners outside the current loop queue no longer open.
