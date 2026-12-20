@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.4",
+    "version": "0.3.5",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,10 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.5": {
+        "en": "Fixes repeated adapter restarts caused by startup writes to the instance object in 0.3.4. Runtime recovery is now read-only as in the original startup behavior, while the VIS-2 update remains active.",
+        "de": "Behebt wiederholte Adapter-Neustarts durch Schreibzugriffe auf das Instanzobjekt beim Start in 0.3.4. Die Laufzeit-Wiederherstellung arbeitet jetzt wieder schreibfrei wie im ursprünglichen Startverhalten; die VIS-2-Aktualisierung bleibt aktiv."
+      },
       "0.3.4": {
         "en": "Restores existing instance settings and forces installed VIS-2 projects with legacy bindings to update. Recovered native tables are written through the correct instance API, valve names are preserved and populated upgrade tests cover all supplied VIS views.",
         "de": "Stellt vorhandene Instanzeinstellungen wieder her und aktualisiert installierte VIS-2-Projekte mit alten Bindings zwangsläufig. Wiederhergestellte native Tabellen werden über die korrekte Instanz-API geschrieben, Ventilnamen bleiben erhalten und Update-Tests mit gefüllten Werten decken alle mitgelieferten VIS-Ansichten ab."

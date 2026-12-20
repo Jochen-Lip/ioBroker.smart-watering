@@ -10,7 +10,7 @@ const {
 	readVentilConfigFromDp,
 	syncVentilTableFromDp,
 	syncTimeTableFromDp,
-	restoreNativeTablesFromExistingStates,
+	restoreRuntimeConfigFromExistingStates,
 	ensureVentilsFromConfigEvents,
 	ensureSchaltzeitenFromConfigTimeEvents,
 	afterTimeRowDelete,
@@ -343,7 +343,7 @@ async function runVentilConfigSync() {
 	// Startup and upgrades must never interpret a missing/stale Admin table as
 	// permission to delete existing states. Row deletion is handled only by the
 	// explicit Admin delete commands in configSync.
-	await restoreNativeTablesFromExistingStates(adapter).catch(e =>
+	await restoreRuntimeConfigFromExistingStates(adapter).catch(e =>
 		adapter.log.warn(`Restore configuration from existing states: ${e.message || e}`),
 	);
 
@@ -355,14 +355,13 @@ async function runVentilConfigSync() {
 		adapter.log.warn(`Schedule-DPs off Tab rows: ${e.message || e}`),
 	);
 
-	const cfgEvents = adapter.config && adapter.config.events;
-	if (!Array.isArray(cfgEvents) || cfgEvents.length < 1) {
-		await syncVentilTableFromDp(adapter).catch(e => adapter.log.warn(`Valve table from states: ${e.message || e}`));
-	} else {
-		adapter.log.info(`Valve table unchanged (${cfgEvents.length} row(s)) – no state sync during startup`);
-	}
+	// Do not call syncVentilTableFromDp here: it persists system.adapter.* and
+	// can make the controller restart the adapter. Runtime recovery above is
+	// deliberately read-only; Admin explicitly persists user table changes.
 
-	await syncConfigToAdapter(adapter).catch(e => adapter.log.warn(`Config-Sync: ${e.message || e}`));
+	await syncConfigToAdapter(adapter, { persistNative: false }).catch(e =>
+		adapter.log.warn(`Config-Sync: ${e.message || e}`),
+	);
 	await syncKanalAnzeigenamen(adapter).catch(e => adapter.log.warn(`Object names: ${e.message || e}`));
 }
 

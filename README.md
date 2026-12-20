@@ -131,6 +131,13 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.5 (2026-12-20)
+
+- Fixes repeated adapter restarts caused by 0.3.4 writing recovered settings to `system.adapter.*` during startup.
+- Restores the non-writing startup behavior of 0.2.34 while retaining non-destructive runtime recovery.
+- Runtime configuration is restored in memory only; native instance changes remain limited to explicit Admin saves/commands.
+- Keeps the VIS-2 template update from 0.3.4 and verifies the quick view with populated and delayed state delivery.
+
 ### 0.3.4 (2026-12-20)
 
 - Restores Admin tables and scalar settings from existing runtime states even when native contains factory rows with the same row count.
