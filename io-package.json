@@ -109,19 +109,6 @@
         "pl": "Widoczna nazwa to smart-watering, w tytułach, dziennikach i dołączonym skrypcie.",
         "uk": "Видима назва — smart-watering, у заголовках, журналах і доданому скрипті.",
         "zh-cn": "可见名称统一为 smart-watering，包括标题、日志和随附脚本。"
-      },
-      "0.2.27": {
-        "en": "The adapter name is smart-watering. New instances use smart-watering.0.",
-        "de": "Der Adaptername ist smart-watering. Neue Instanzen heißen smart-watering.0.",
-        "ru": "Имя адаптера — smart-watering. Новые экземпляры называются smart-watering.0.",
-        "pt": "O nome do adaptador é smart-watering. As novas instâncias usam smart-watering.0.",
-        "nl": "De adapternaam is smart-watering. Nieuwe instanties heten smart-watering.0.",
-        "fr": "Le nom de l'adaptateur est smart-watering. Les nouvelles instances s'appellent smart-watering.0.",
-        "it": "Il nome dell'adattatore è smart-watering. Le nuove istanze usano smart-watering.0.",
-        "es": "El nombre del adaptador es smart-watering. Las instancias nuevas usan smart-watering.0.",
-        "pl": "Nazwa adaptera to smart-watering. Nowe instancje nazywają się smart-watering.0.",
-        "uk": "Назва адаптера — smart-watering. Нові екземпляри називаються smart-watering.0.",
-        "zh-cn": "适配器名称是 smart-watering。新实例使用 smart-watering.0。"
       }
     },
     "desc": {
