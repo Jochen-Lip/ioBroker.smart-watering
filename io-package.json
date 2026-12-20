@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.9",
+    "version": "0.3.10",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,10 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.10": {
+        "en": "Fixes configured pumps during manual valve runs. Pumps follow only their active assigned valves and honor on/off delays from the first control pass. Dry-run contacts and flow-meter stops now also protect valve-controlled manual operation. Inversion, repair, maintenance and night rest retain their priorities.",
+        "de": "Korrigiert konfigurierte Pumpen im manuellen Ventilbetrieb. Pumpen folgen nur ihren aktiv zugeordneten Ventilen und beachten Ein-/Ausschaltverzögerungen ab dem ersten Steuerungsdurchlauf. Trockenlaufkontakte und Durchflussstopp schützen jetzt auch den ventilgesteuerten Handbetrieb. Invertierung, Reparatur, Wartung und Nachtruhe behalten ihre Priorität."
+      },
       "0.3.9": {
         "en": "Manual loops water one valve at a time while queued valves may remain On without opening outputs or showing watering animations. Repeated manual On reactivates paused or completed queued valves. Outputs without an active countdown are forced off in both runtimes, except for the explicit maintenance output test. Repair, night rest, thresholds, pumps and flush safety remain protected.",
         "de": "Handschleifen bewässern nur mit einem Ventil; vorgemerkte Ventile dürfen An bleiben, ohne Ausgänge zu öffnen oder Bewässerungsanimationen zu zeigen. Erneutes manuelles An reaktiviert pausierte oder beendete Queue-Ventile. Beide Laufzeiten schließen Ausgänge ohne aktiven Countdown, einzige Ausnahme ist der ausdrücklich eingeschaltete Wartungs-Ausgangstest. Reparatur, Nachtruhe, Schwellen, Pumpen und Spülsicherheit bleiben geschützt."

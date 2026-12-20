@@ -131,6 +131,14 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.10 (2026-12-21)
+
+- Fixes configured pumps in manual valve operation: the pump follows the active assigned valve, never a waiting valve, and switches off after the run.
+- Applies pump on/off delays from the first control pass instead of bypassing them during initialization.
+- Makes the dry-run contact a real safety permission for valve-controlled runs and prevents it from starting the pump on its own.
+- Applies the flow-meter safety stop to manual valve-controlled pumps and preserves inversion, repair, maintenance and night-rest priorities.
+- Re-verifies single-valve manual queues, valve 2 reactivation and the countdown output watchdog.
+
 ### 0.3.9 (2026-12-21)
 
 - Manual loops now water exactly one valve at a time; manually queued valves may remain On without opening their outputs or showing the watering animation.
