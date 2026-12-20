@@ -156,7 +156,7 @@
         }
         var head = table.querySelector('.MuiTableHead-root');
         var text = head ? head.textContent : '';
-        return text.indexOf('Nr') >= 0 && (text.indexOf('Name') >= 0 || text.indexOf('Zeit') >= 0);
+        return text.indexOf('Nr') >= 0 && (text.indexOf('Name') >= 0 || text.indexOf('time') >= 0);
     }
 
 

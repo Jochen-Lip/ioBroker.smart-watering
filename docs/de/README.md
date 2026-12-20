@@ -6,6 +6,11 @@ Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit, die Pumpe un
 
 Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den eigenen Garten anpassen. Im Vis-Editor verschiebst du Karten, lässt weg, was du nicht brauchst, und setzt eigene Bilder. Die Datenpunkte bleiben dieselben.
 
+
+## Hinweis zum Update auf 0.3.0
+
+Die Objekt-IDs verwenden jetzt durchgehend Englisch, zum Beispiel `control.timer.holidayCalendar`, `valve1.config.wateringDuration` und `loopControl.active`. Der Adapter migriert vorhandene Objekte, Werte und Custom-Einstellungen beim Start automatisch. Erstelle vor dem Update ein Backup und passe eigene Skripte oder Visualisierungen an, die noch die früheren deutschen IDs verwenden.
+
 ## So kommt smart-watering drauf
 
 1. Links auf **Adapter** tippen.
@@ -18,7 +23,7 @@ Zeiten, Ventile, Pumpe und Tank laufen in diesem Adapter. Du steuerst sie über 
 
 Die eingebaute Engine öffnet die Ventile zur eingestellten Zeit. Der JavaScript-Adapter wird nicht installiert und ist nicht nötig.
 
-Ein Feiertag ist ein Ja oder Nein. Der Datenpunkt `Steuerung.Zeitschaltuhr.FeiertagKalender` bleibt leer, bis du eine Quelle einträgst. Du schreibst die ID eines Zustands hinein, der an einem Feiertag wahr ist. Ein bestimmter Feiertags-Adapter ist nicht nötig.
+Ein Feiertag ist ein Ja oder Nein. Der Datenpunkt `control.timer.holidayCalendar` bleibt leer, bis du eine Quelle einträgst. Du schreibst die ID eines Zustands hinein, der an einem Feiertag wahr ist. Ein bestimmter Feiertags-Adapter ist nicht nötig.
 
 ## Das mitgelieferte Bild
 

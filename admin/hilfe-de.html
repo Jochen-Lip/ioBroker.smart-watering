@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bedienungsanleitung</title>
+    <style>
+        html, body {
+            margin: 0;
+            background: #f4f7f4;
+            color: #1d2a22;
+            font: 17px/1.45 "Segoe UI", system-ui, sans-serif;
+        }
+        .seite {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 18px 18px 36px;
+        }
+        h1 {
+            margin: 0 0 6px;
+            font-size: 28px;
+            color: #1b4332;
+        }
+        h2 {
+            margin: 28px 0 8px;
+            font-size: 22px;
+            color: #1b4332;
+        }
+        p { margin: 0 0 10px; }
+        .lead { font-size: 18px; }
+        .muster {
+            background: #d8f3dc;
+            border: 1px solid #95d5b2;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 12px 0 4px;
+        }
+        .karte, .schritt, .suche {
+            background: #fff;
+            border: 1px solid #d7e3d8;
+            border-radius: 12px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+        .suche {
+            padding: 12px 14px;
+            margin: 12px 0 16px;
+        }
+        .suche ol { margin: 6px 0 0; padding-left: 22px; }
+        .suche li { margin: 4px 0; }
+        .raster {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+        }
+        .karte {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px;
+        }
+        .karte img, .buchstabe {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 56px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #eef4ef;
+        }
+        .buchstabe {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #1b4332;
+            background: #d8f3dc;
+        }
+        .karte h3 { margin: 0 0 2px; font-size: 16px; }
+        .karte p { margin: 0; font-size: 14px; color: #334038; }
+        code {
+            font-family: ui-monospace, monospace;
+            font-size: 13px;
+            background: #e9f5ee;
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+        .pflicht { color: #1b4332; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+        .schritt {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        .schritt img {
+            width: 210px;
+            height: 132px;
+            object-fit: contain;
+            background: #111;
+            border-radius: 8px;
+        }
+        .schritt h3 { margin: 0 0 4px; font-size: 18px; }
+        .nummer {
+            display: inline-block;
+            min-width: 1.4em;
+            margin-right: 6px;
+            color: #2d6a4f;
+        }
+        @media (max-width: 720px) {
+            .schritt { grid-template-columns: 1fr; }
+            .schritt img { width: 100%; height: 160px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="seite">
+        <h1>So gießt der Garten</h1>
+        <p class="lead">Der Adaptername ist smart-watering. Das Paket heißt <code>iobroker.smart-watering</code>.</p>
+        <p class="lead">Lies zuerst die Liste. Danach richtest du die Ventile, die Uhrzeit, die Pumpe und den Tank ein. Jeder Schritt hat ein Bild der aktuellen Seite.</p>
+        <p class="muster">Die Visualisierung ist ein brauchbares Muster. Du kannst und sollst sie an den eigenen Garten anpassen. Im Vis-Editor verschiebst du Karten, lässt weg, was du nicht brauchst, und setzt eigene Bilder. Die Datenpunkte bleiben dieselben.</p>
+
+        <h2>So kommt smart-watering drauf</h2>
+        <div class="suche">
+            <ol>
+                <li>Links auf <strong>Adapter</strong> tippen.</li>
+                <li>Nach <strong>smart-watering</strong> suchen.</li>
+                <li>Die Instanz anlegen und starten. Der Punkt neben dem Namen muss grün sein.</li>
+            </ol>
+        </div>
+
+        <h2>Was der Adapter braucht</h2>
+        <p>Zeiten, Ventile, Pumpe und Tank laufen in diesem Adapter. Du steuerst sie über Datenpunkte, deshalb kann jede Visualisierung sie nutzen. <code>sendTo</code> erreicht dieselben Funktionen. Vis-2 ist nur das mitgelieferte Gartenbild. Es ist keine Pflicht.</p>
+        <p>Die eingebaute Engine öffnet die Ventile zur eingestellten Zeit. Der JavaScript-Adapter wird nicht installiert und ist nicht nötig.</p>
+        <p>Ein Feiertag ist ein Ja oder Nein. Der Datenpunkt <code>control.timer.holidayCalendar</code> bleibt leer, bis du eine Quelle einträgst. Du schreibst die ID eines Zustands hinein, der an einem Feiertag wahr ist. Ein bestimmter Feiertags-Adapter ist nicht nötig.</p>
+
+        <h2>Das mitgelieferte Bild</h2>
+        <p>Das Bild ist ein Muster für Vis-2. Diesen Abschnitt lässt du aus, wenn du die Ansicht nicht nutzt.</p>
+        <p>Der Web-Server zeigt die Seiten im Browser. Oft ist er schon da. Suchname <code>web</code>.</p>
+        <p>Im Muster zeichnet <code>vis-timeandweather</code> Uhr und Datum, den Restzeit-Kreis zeichnet <code>vis-2-widgets-gauges</code>. Nimmst du Uhr oder Kreis aus der Ansicht, brauchst du das jeweilige Programm nicht. Danach Vis-2 einmal neu starten, damit die Fenster ankommen.</p>
+        <p>Die Karten der Regner bringt der Adapter mit. Ein extra Programm ist dafür nicht nötig. Die Wetterzeichen liegen im Bildordner des Adapters.</p>
+
+        <h2>Damit Temperatur und Regen eine Zahl zeigen</h2>
+        <p>Ein Wetterdienst reicht. Die einfache Wahl ist <code>open-meteo-weather</code>. Dafür brauchst du kein Konto. Hast du schon <code>daswetter</code> oder <code>weatherunderground</code>, nimmst du den.</p>
+        <div class="raster">
+            <article class="karte">
+                <div class="buchstabe">W</div>
+                <div>
+                    <h3>Open-Meteo Wetter</h3>
+                    <p>Temperatur, Feuchte und Regen. Suchname <code>open-meteo-weather</code>.</p>
+                </div>
+            </article>
+        </div>
+
+        <h2>Nur wenn du eine Nachricht aufs Handy willst</h2>
+        <p>Sonst lässt du den Reiter Nachrichten aus. Einen Dienst genügt.</p>
+        <div class="raster">
+            <article class="karte">
+                <div class="buchstabe">Wa</div>
+                <div>
+                    <h3>WhatsApp</h3>
+                    <p>Suchname <code>whatsapp-cmb</code>. Der ältere Name ist <code>whatsapp</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <div class="buchstabe">Tg</div>
+                <div>
+                    <h3>Telegram</h3>
+                    <p>Suchname <code>telegram</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <div class="buchstabe">@</div>
+                <div>
+                    <h3>E-Mail</h3>
+                    <p>Suchname <code>email</code>.</p>
+                </div>
+            </article>
+            <article class="karte">
+                <div class="buchstabe">Po</div>
+                <div>
+                    <h3>Pushover</h3>
+                    <p>Suchname <code>pushover</code>.</p>
+                </div>
+            </article>
+        </div>
+
+        <h2>So läuft die Bewässerung</h2>
+        <p>Zur eingestellten Uhrzeit geht es los. Die Ventile kommen der Reihe nach, zuerst die kleine Nummer. Ohne Parallelbetrieb läuft dabei ein Ventil, die anderen warten. Mit Parallelbetrieb laufen die angehakten Ventile zur gleichen Zeit. Der Rest der Reihe wartet, bis diese Gruppe fertig ist.</p>
+        <p>Jedes Ventil bleibt so viele Minuten auf, wie bei Dauer steht. In einer Runde bekommt jedes Ventil diese eine Dauer. Steht bei Wiederholungen mehr als 1, kommt dasselbe Ventil in der nächsten Runde noch einmal dran. Zwischen zwei Ventilen liegt eine kurze Pause. Am Ende sind alle Runden durch, dann ist Ruhe.</p>
+        <p>Die Gesamtzeit eines Ventils ist Dauer mal Wiederholungen. Läuft das Ventil, zeigt der Kreis auf der Kachel, was davon noch übrig ist.</p>
+
+        <article class="schritt">
+            <img src="./vis-bilder/seite-schwellen.png?v=3" alt="Schwellen">
+            <div>
+                <h3>Pause durch eine Schwelle</h3>
+                <p>Feuchte, Temperatur oder der Wasserstand können mitten im Lauf Pause sagen. Dann geht das Ventil zu. Die Restzeit bleibt stehen. Sie läuft erst weiter, wenn die Schwelle wieder frei ist.</p>
+                <p>Fällt der Pegel unter den unteren Wert, schaltet der Tank die gewählte Pumpe ein, bis der obere Wert erreicht ist. Danach macht dasselbe Ventil an derselben Stelle weiter. Die übrigen Ventile warten.</p>
+                <p>Liegt die Schwelle schon vor dem Start darüber, zum Beispiel zu viel Regen, bleibt die ganze Runde aus. Ein einzelnes Ventil mit gesperrter Schwelle wird übersprungen. Die anderen laufen weiter.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-sperren.png?v=3" alt="Gesperrte Ventile">
+            <div>
+                <h3>Was ein Ventil auslässt</h3>
+                <p>Reparatur: dieses Ventil bleibt zu und kommt nicht dran. Die Liste Gesperrte Ventile nennt es. Wartung: das Ventil geht auf Dauer auf, damit du den Wasserstrahl und den Winkel einstellen kannst. Das Zeitprogramm lässt es dabei aus. Nachtruhe an der Pumpe und die Winterpause halten den Start an.</p>
+                <p>Der Schalter Aktiv an der Pumpe lässt den Ausgang der Steuerung folgen. Ohne Bewässerung bleibt der Ausgang aus. Ein/Aus invertieren dreht dieses Signal. Die Einschalt- und Ausschaltverzögerung hängt am pumpsausgang und gilt für die valvee dieser pump.</p>
+            </div>
+        </article>
+
+        <h2>Wenn das Programm hängt oder neu startet</h2>
+        <p>Das ist die Absicherung.</p>
+        <p>Hängt der Adapter fest, läuft seine Uhr nicht mehr. Er kann Ventile und Pumpen dann nicht selbst schließen. Die Ausgänge bleiben so, wie sie zuletzt geschaltet waren. Starte den Adapter neu. Solange er hängt und Wasser weiterläuft, schließe das Ventil oder die Pumpe am Gerät.</p>
+        <p>Beim Beenden und beim nächsten Start gehen offene Ventile zu. Ein Ventil in Wartung bleibt auf. Die Pumpen gehen beim Beenden aus. Die angefangene Runde läuft nicht weiter. Restzeit und Wiederholung dieser Runde sind vorbei. Uhrzeiten, Zeitsteuerung und Winterpause bleiben, wie du sie gestellt hast. Der nächste Lauf ist der nächste geplante Start. Steht in der Ventilauswahl kein Ventil, startet die Bewässerung nicht.</p>
+        <p>Wird der Prozess so hart beendet, dass das Beenden nicht mehr läuft, schließt der nächste Start die Ventile, die noch an sind. Die Pumpen schaltet erst ein sauberes Beenden aus. Ist eine Pumpe danach noch an, den Adapter einmal stoppen und wieder starten, oder den Ausgang von Hand ausmachen.</p>
+
+        <h2>So stellst du es ein</h2>
+        <p>Unten links immer auf <strong>Speichern</strong> tippen. Sonst ist beim nächsten Öffnen alles wieder wie vorher. Im Stift-Fenster gilt dasselbe für <strong>Übernehmen</strong>.</p>
+
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-ventile.png?v=3" alt="Ventilauswahl">
+            <div>
+                <h3><span class="nummer">1</span>Die Regner</h3>
+                <p>Reiter <strong>Ventilauswahl</strong>. Für jeden Regner eine Zeile mit Name und Objekt-ID. Der Name steht auf der Kachel. Der Stift öffnet Dauer, Wiederholungen und die thresholdn. Grün wird bewässert, Rot nicht, Weiß ohne threshold. Orange ist Reparatur, Hellorange ist maintenance.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-zeiten.png?v=3" alt="Zeiteinstellung">
+            <div>
+                <h3><span class="nummer">2</span>Die Uhrzeit</h3>
+                <p>Reiter <strong>Zeiteinstellung</strong>. Den Schalter Zeitsteuerung anlassen, sonst gießt nichts von allein. Die Kästen sind die Wochentage. FT ist der Feiertag. Astro hängt die Zeit an Sonnenaufgang oder Sonnenuntergang. Die Winterpause hält die Automatik in dem genannten Zeitraum an.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-pumpen.png?v=3" alt="Pumpensteuerung">
+            <div>
+                <h3><span class="nummer">3</span>Die pump</h3>
+                <p>Reiter <strong>Pumpensteuerung</strong>. Aktiv schaltet den Automatikbetrieb ein, der Ausgang folgt dann der control. Der Stift öffnet die Bedingungen. valvegesteuert wählt die valvee dieser pump. Ohne den Haken folgt die erste pump allen valveen. Zusätzliche control blendet thresholdn, analogen Schalter, Durchfluss und die Timer ein. Aktuell zeigt den Ausgang. Zeilen ohne Wert bleiben zu, der Ausgangsstatus bleibt sichtbar.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-nachrichten.png?v=3" alt="notifications">
+            <div>
+                <h3><span class="nummer">4</span>Die Nachricht</h3>
+                <p>Reiter <strong>Nachrichten</strong>. Alles aus lassen, wenn du keine Nachricht willst. Sonst einen Schalter anmachen und auf <strong>Test</strong> tippen. Kommt die Nachricht an, ist es richtig. Sie nennt den nächsten Start, das Ventil und eine Störung. Der E-Mail-Betreff ist Bewässerung.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-einstellung-wassertank.png?v=3" alt="Wassertank">
+            <div>
+                <h3><span class="nummer">5</span>Der Tank</h3>
+                <p>Reiter <strong>Wassertank</strong>. Mehrere Tanks. Die Objekt-ID ist der Füllstand. Der Stift öffnet drei Karten. pump steuern wählt pumps aus der pumpssteuerung, Ausgang und Invertieren bleiben dort. Unterer Wert schaltet die pump ein, oberer Wert schaltet sie aus. Darstellung aktiv legt genau ein Element in den Vis-Editor: Standard, Eigenes Bild, Wasserstand oder Pegelanzeige. Danach geht der Haken aus.</p>
+            </div>
+        </article>
+
+        <h2>So liest du das Gartenbild</h2>
+        <p>Das Bild ist das Muster. Was du nicht brauchst, nimmst du im Vis-Editor heraus. Eigene Bilder setzt du an die Stelle der mitgelieferten.</p>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-uebersicht.png?v=3" alt="Übersicht">
+            <div>
+                <h3><span class="nummer">6</span>Die Übersicht</h3>
+                <p>Das Bild für jeden Tag. Oben die Ventile mit Namen, Feuchte und Schalter. Der Schalter Ein/Aus oben links hält die Bewässerung an. Rechts Wetter und Sonne. Unten links der Kurzstatus, unten rechts Tank, Leitung und pumps. Die zwei Knöpfe unten rechts öffnen Schnell ändern und die Historie.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-schnell.png?v=3" alt="Schnell ändern">
+            <div>
+                <h3><span class="nummer">7</span>Schnell ändern</h3>
+                <p>Hier schaltest du Automatik, Winterpause, die Schwellen der Ventile sowie Nachtruhe und Invertieren der Pumpen. Der Haken Alle schreibt Ventilzeit und Wiederholungen in jedes Ventil.</p>
+            </div>
+        </article>
+        <article class="schritt">
+            <img src="./vis-bilder/seite-zeiten.png?v=3" alt="schedules">
+            <div>
+                <h3><span class="nummer">8</span>Zeiten, thresholdn und Historie</h3>
+                <p>Schaltzeiten listet die geplanten Zeiten und ob sie an oder aus sind. Schwellen zeigt Wetter, Ventile und Pumpen, die Liste rollt weiter. Die Historie nennt die letzten Läufe und die Meldungen der Pumpen.</p>
+            </div>
+        </article>
+
+        <h2>Wenn etwas leer bleibt</h2>
+        <p>Temperatur oder Regen zeigt keine Zahl: der Wetterdienst fehlt oder der Punkt ist nicht grün.</p>
+        <p>Der Kreis fehlt, obwohl ein Ventil läuft: Restzeit-Kreis für vis-2 fehlt, oder du hast den Kreis aus dem Muster genommen.</p>
+        <p>Uhr oder Datum fehlt: Zeit und Datum fehlt, oder du hast die Uhr aus dem Muster genommen.</p>
+        <p>Ein Feiertag hält die Bewässerung nicht an: <code>FeiertagKalender</code> ist leer, oder der eingetragene Zustand ist nicht wahr.</p>
+        <p>Die Karten der Regner fehlen im mitgelieferten Bild: Vis-2 nach dem Update einmal neu starten.</p>
+        <p>Eine gelöschte Pumpe steht noch im Bild: den Adapter einmal neu starten. Die Karte wird dann aus der Ansicht genommen.</p>
+    </div>
+</body>
+</html>

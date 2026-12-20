@@ -265,7 +265,7 @@ script = script.replace(
 	'',
 );
 script = script.replace(
-	/\n {20}\} else if \(isTab2VentilTable\(table\)\) \{[\s\S]*?\n {20}\}/,
+	/\n {20}\} else if \(isTab2valveTable\(table\)\) \{[\s\S]*?\n {20}\}/,
 	'\n                    }',
 );
 script = script.replace(/\n {12}pollTab2ZeitDpLiveSync\(doc\);\n {12}ensureTab2ZeitStateSubscription\(doc\);/, '');

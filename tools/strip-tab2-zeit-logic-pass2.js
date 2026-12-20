@@ -27,7 +27,7 @@ function shouldRemoveFn(name) {
 	if (KEEP.has(name)) {
 		return false;
 	}
-	return /Tab2|Schaltzeit|schaltzeit|TimeEvent|timeEvent|Wochentag|AstroEin|AstroPanel|AstroCell|AstroSummary|Zeitsteuerung|ZeitDp|ZeitState|ZeitRow|ZeitCell|ZeitInput|ZeitDraft|ZeitClear|ZeitClock|ZeitColumn|ZeitHint|ZeitRaw|ZeitVal|ZeitToggle|ZeitEmpty|ZeitUser|ZeitCommit|ZeitAuto|ZeitPicker|schleifeActive|SchleifeActive/i.test(
+	return /Tab2|schedule|schaltzeit|TimeEvent|timeEvent|Wochentag|AstroEin|AstroPanel|AstroCell|AstroSummary|Zeitsteuerung|ZeitDp|ZeitState|ZeitRow|ZeitCell|ZeitInput|ZeitDraft|ZeitClear|ZeitClock|ZeitColumn|ZeitHint|ZeitRaw|ZeitVal|ZeitToggle|ZeitEmpty|ZeitUser|ZeitCommit|ZeitAuto|ZeitPicker|schleifeActive|SchleifeActive/i.test(
 		name,
 	);
 }
@@ -76,43 +76,43 @@ script = script.replace(/\n {4}var bwTab2ZeitStateSubBound[^\n]+\n/g, '\n');
 // Tab2-Zweige in applyTableBody3D und ähnlichen Funktionen: leere Blöcke entfernen
 script = script.replace(/\n {8}if \(tab2\) \{[\s\S]*?\n {8}\}\n {8}if \(tab1\)/g, '\n        if (tab1)');
 script = script.replace(
-	/\n {8}if \(isTab2VentilTable\(table\)\) \{[\s\S]*?\n {8}\}\n {8}row\.setAttribute\('data-bw-delete-ventil-nr'/g,
+	/\n {8}if \(isTab2valveTable\(table\)\) \{[\s\S]*?\n {8}\}\n {8}row\.setAttribute\('data-bw-delete-ventil-nr'/g,
 	"\n        row.setAttribute('data-bw-delete-ventil-nr'",
 );
-script = script.replace(/\n {8}if \(isTab2VentilTable\(table\)\) \{[\s\S]*?\n {12}return;\n {8}\}/g, '');
+script = script.replace(/\n {8}if \(isTab2valveTable\(table\)\) \{[\s\S]*?\n {12}return;\n {8}\}/g, '');
 
 // Clone/Add Tab2 branches
 script = script.replace(
-	/\n {12}if \(isTab2VentilTable\(table\)\) \{[\s\S]*?\n {12}\}\n {12}reapplyClonedNameHighlights/g,
+	/\n {12}if \(isTab2valveTable\(table\)\) \{[\s\S]*?\n {12}\}\n {12}reapplyClonedNameHighlights/g,
 	'\n            reapplyClonedNameHighlights',
 );
 script = script.replace(
-	/\n {12}if \(isTab2VentilTable\(table\)\) \{[\s\S]*?\n {16}\}\);\n {12}\} else \{/g,
+	/\n {12}if \(isTab2valveTable\(table\)\) \{[\s\S]*?\n {16}\}\);\n {12}\} else \{/g,
 	'\n            } else {',
 );
-script = script.replace(/\n {12}if \(isTab2VentilTable\(table\)\) \{[\s\S]*?\n {16}\}\);\n {12}\}/g, '');
+script = script.replace(/\n {12}if \(isTab2valveTable\(table\)\) \{[\s\S]*?\n {16}\}\);\n {12}\}/g, '');
 
 // applyTableBody3D tab2 block at end
-script = script.replace(/\n {12}if \(isTab2VentilTable\(table\)\) \{[\s\S]*?\n {12}\}\n {8}\}\);/g, '\n        });');
+script = script.replace(/\n {12}if \(isTab2valveTable\(table\)\) \{[\s\S]*?\n {12}\}\n {8}\}\);/g, '\n        });');
 
 // writeRowDataToDom / readRowData tab2
 script = script.replace(
-	/\n {8}var tab2 = isTab2VentilTable\(table\);[\s\S]*?\n {8}\}\n {8}if \(oidCell/g,
+	/\n {8}var tab2 = isTab2valveTable\(table\);[\s\S]*?\n {8}\}\n {8}if \(oidCell/g,
 	'\n        if (oidCell',
 );
 script = script.replace(
-	/\n {8}var nameCell = isTab2VentilTable\(table\)[\s\S]*?\n {8}\}\n {8}if \(activeCell/g,
+	/\n {8}var nameCell = isTab2valveTable\(table\)[\s\S]*?\n {8}\}\n {8}if \(activeCell/g,
 	'\n        if (activeCell',
 );
 
 // reorderActions tab2
 script = script.replace(
-	/\n {8}if \(isTab2VentilTable\(table\)\) \{[\s\S]*?applyTab2SharedColumnMarkers\(table\);[\s\S]*?\n {8}\}/g,
+	/\n {8}if \(isTab2valveTable\(table\)\) \{[\s\S]*?applyTab2SharedColumnMarkers\(table\);[\s\S]*?\n {8}\}/g,
 	'',
 );
 
 // formatProtectedFirstRow
-script = script.replace(/\n {8}if \(isTab2VentilTable\(table\)\) \{[\s\S]*?commitTab2ZeitFromRow[\s\S]*?\n {8}\}/g, '');
+script = script.replace(/\n {8}if \(isTab2valveTable\(table\)\) \{[\s\S]*?commitTab2ZeitFromRow[\s\S]*?\n {8}\}/g, '');
 
 // hideTab2 in ensureEraser
 script = script.replace(/\n {8}if \(isTab2ZeitNoClearButton\(btn\)\) \{[\s\S]*?\n {8}\}/g, '');

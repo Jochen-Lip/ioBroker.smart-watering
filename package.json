@@ -1,6 +1,6 @@
 {
   "name": "iobroker.smart-watering",
-  "version": "0.2.34",
+  "version": "0.3.0",
   "description": "smart-watering for ioBroker: loop mode, weather data, tank control. The number of valves follows the setup.",
   "author": {
     "name": "Jochen-Lip",
@@ -14,11 +14,11 @@
   "homepage": "https://github.com/Jochen-Lip/ioBroker.smart-watering",
   "license": "MIT",
   "keywords": [
-    "Bewässerung",
-    "Beregnung",
-    "Garten",
-    "Sprinkler",
-    "Ventil",
+    "irrigation",
+    "watering",
+    "garden",
+    "sprinkler",
+    "valve",
     "ioBroker"
   ],
   "repository": {
@@ -36,10 +36,10 @@
   "devDependencies": {
     "@alcalzone/release-script": "^5.2.1",
     "@alcalzone/release-script-plugin-iobroker": "^5.2.0",
-    "@alcalzone/release-script-plugin-license": "^5.2.0",
+    "@alcalzone/release-script-plugin-license": "^5.2.2",
     "@alcalzone/release-script-plugin-manual-review": "^5.2.0",
     "@iobroker/adapter-dev": "^1.5.0",
-    "@iobroker/adapter-react": "2.0.22",
+    "@iobroker/adapter-react": "^2.0.22",
     "@iobroker/dev-server": "^0.8.0",
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.4",
@@ -62,7 +62,8 @@
     "www/",
     "io-package.json",
     "LICENSE",
-    "main.js"
+    "main.js",
+    "docs/"
   ],
   "scripts": {
     "prebuild": "echo skip clean",

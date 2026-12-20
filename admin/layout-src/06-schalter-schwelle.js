@@ -221,7 +221,7 @@
             return false;
         }
         if (isTab2VentilTable(table)) {
-            var zeitCell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt']);
+            var zeitCell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
             if (zeitCell === cell) {
                 return false;
             }
@@ -441,7 +441,7 @@
     }
 
     function ensureTab2ZeitClockEndButton(row, table, rowIndex) {
-        var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt']);
+        var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
         if (!cell) {
             return;
         }
@@ -1190,20 +1190,20 @@
                 return;
             }
             var paths = {
-                feuchtAktiv: 'Schwelle.FeuchtigkeitAktiv',
-                feuchtUnten: 'Schwelle.FeuchtigkeitUnten',
-                feuchtOben: 'Schwelle.FeuchtigkeitWert',
-                feuchtSensor: 'Konfig.FeuchtigkeitSensor',
-                tempAktiv: 'Schwelle.TemperaturAktiv',
-                tempUnten: 'Schwelle.TemperaturUnten',
-                tempOben: 'Schwelle.TemperaturWert',
-                tempSensor: 'Konfig.Temperatursensor',
-                wasserAktiv: 'Schwelle.WasserAktiv',
-                wasserArt: 'Konfig.WasserArt',
-                wasserSensor: 'Konfig.WasserSensor',
-                wasserUnten: 'Schwelle.WasserUnten',
-                wasserOben: 'Schwelle.WasserOben',
-                wasserLage: 'Schwelle.WasserLage'
+                feuchtAktiv: 'threshold.humidityActive',
+                feuchtUnten: 'threshold.humidityLower',
+                feuchtOben: 'threshold.humidityValue',
+                feuchtSensor: 'config.humiditySensor',
+                tempAktiv: 'threshold.temperatureActive',
+                tempUnten: 'threshold.temperatureLower',
+                tempOben: 'threshold.temperatureValue',
+                tempSensor: 'config.temperatureSensor',
+                wasserAktiv: 'threshold.waterActive',
+                wasserArt: 'config.waterType',
+                wasserSensor: 'config.waterSensor',
+                wasserUnten: 'threshold.waterLower',
+                wasserOben: 'threshold.waterUpper',
+                wasserLage: 'threshold.waterPosition'
             };
             var keys = Object.keys(paths);
             function fertigZeile(nr) {
@@ -1557,7 +1557,7 @@
             if (label === 'Nr' || label === 'No.' || label === 'No') {
                 cell.setAttribute('data-bw-col-kind', 'nr');
                 alignTab2NrCell(cell);
-            } else if (label === 'Aktiv' || label === 'Active' || label === 'Ein' || label === 'On') {
+            } else if (label === 'active' || label === 'Active' || label === 'Ein' || label === 'On') {
                 if (label === 'Ein' || label === 'On' || seenClockAktiv) {
                     cell.setAttribute('data-bw-col-kind', 'ein');
                     alignTab2AstroEinCell(cell);
@@ -1566,7 +1566,7 @@
                     cell.setAttribute('data-bw-col-kind', 'aktiv');
                     alignTab2AktivCell(cell);
                 }
-            } else if (label === 'Zeit' || label === 'Time' || label === 'Nächste Zeitschalt' || label === 'Next switch') {
+            } else if (label === 'time' || label === 'Time' || label === 'Nächste Zeitschalt' || label === 'Next switch') {
                 cell.setAttribute('data-bw-col-kind', 'zeit');
                 alignTab2ZeitCell(cell);
             } else if (label.indexOf('Wochentag') >= 0 || label.indexOf('Weekday') >= 0 || label.indexOf('Feiertage') >= 0 || label.indexOf('Holidays') >= 0) {
@@ -1598,7 +1598,7 @@
             if (activeCell) {
                 alignTab2AktivCell(activeCell);
             }
-            var zeitCell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt']);
+            var zeitCell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
             if (zeitCell) {
                 alignTab2ZeitCell(zeitCell);
             }

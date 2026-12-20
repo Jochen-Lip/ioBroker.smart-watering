@@ -27,7 +27,7 @@ const KEEP = new Set([
 ]);
 
 const REMOVE_RE =
-	/Tab2|Schaltzeit|schaltzeit|TimeEvent|timeEvent|Wochentag|AstroEin|AstroPanel|AstroCell|AstroSummary|AstroSettings|AstroTyp|AstroOffset|AnalogClock|emptyTime|pushTime|sanitizeTime|domStateToTime|emitJsonConfigZeit|tab2Zeit|nrLabelForTime|isVentilLikeZeit|parseTagSuffix|serializeWochentag|wochentagTag|wochentagButton|wochentagTone|wochentagActive|styleWochentag|toggleTab2|getWochentag|getAstro|astroTyp|astroValues|formatAstro|isKnownAstro|serializeAstro|buildTab2|getTab2Admin|isWochentagButton|showTab2|closeTab2|invalidateTab2|restoreTab2|readTab2|applyTab2|ensureTab2|wireTab2|refreshTab2|syncTab2|markTab2|patchTab2|commitTab2|publishTab2|flushTab2|hideTab2|openTab2|alignTab2|defaultSchaltzeit|normalizeTab2|formatTab2|resolveTab2|scheduleTab2|reapplyTab2|deleteSchaltzeit|ensureSchaltzeit|wireSchaltzeit|retryPending|cancelPending|rememberRowSchaltzeit|markSchaltzeit|resolveSchaltzeit|countOtherRows|isProtectedSchaltzeit|syncSchaltzeit|scheduleSyncTime|scheduleEnsureTableSchaltzeit|syncTimeTable|handleTab2|detectTab2|pollTab2|getTimeRowIndex|BW_ZS_TAG/;
+	/Tab2|schedule|schaltzeit|TimeEvent|timeEvent|Wochentag|AstroEin|AstroPanel|AstroCell|AstroSummary|AstroSettings|AstroTyp|AstroOffset|AnalogClock|emptyTime|pushTime|sanitizeTime|domStateToTime|emitJsonConfigZeit|tab2Zeit|nrLabelForTime|isvalveLikeZeit|parseTagSuffix|serializeWochentag|wochentagTag|wochentagButton|wochentagTone|wochentagActive|styleWochentag|toggleTab2|getWochentag|getAstro|astroTyp|astroValues|formatAstro|isKnownAstro|serializeAstro|buildTab2|getTab2Admin|isWochentagButton|showTab2|closeTab2|invalidateTab2|restoreTab2|readTab2|applyTab2|ensureTab2|wireTab2|refreshTab2|syncTab2|markTab2|patchTab2|commitTab2|publishTab2|flushTab2|hideTab2|openTab2|alignTab2|defaultschedule|normalizeTab2|formatTab2|resolveTab2|scheduleTab2|reapplyTab2|deleteschedule|ensureschedule|wireschedule|retryPending|cancelPending|rememberRowschedule|markschedule|resolveschedule|countOtherRows|isProtectedschedule|syncschedule|scheduleSyncTime|scheduleEnsureTableschedule|syncTimeTable|handleTab2|detectTab2|pollTab2|getTimeRowIndex|BW_ZS_TAG/;
 
 function removeFunctions(source) {
 	const lines = source.split('\n');
@@ -78,7 +78,7 @@ script = script.replace(/\n {12}ensureTab2ZeitClockGlobalClick\(doc\);\n {12}ens
 script = script.replace(/\n {12}applyTab2ZeitsteuerungSwitch\(doc\);/, '');
 script = script.replace(/\n {12}var tab2Reentry = detectTab2AdapterConfigReentry\(doc\);[\s\S]*?\n {12}\}/, '');
 script = script.replace(
-	/\n {20}\} else if \(isTab2VentilTable\(table\)\) \{[\s\S]*?\n {20}\}/,
+	/\n {20}\} else if \(isTab2valveTable\(table\)\) \{[\s\S]*?\n {20}\}/,
 	'\n                    }',
 );
 script = script.replace(/\n {12}pollTab2ZeitDpLiveSync\(doc\);\n {12}ensureTab2ZeitStateSubscription\(doc\);/, '');

@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.2.34",
+    "version": "0.3.0",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -16,9 +16,22 @@
       "zh-cn": "smart-watering"
     },
     "authors": [
-      "Jochen Lip <jochen.lip@gmail.com>"
+      "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.0": {
+        "en": "Canonical English object IDs with automatic migration of values and custom History/SQL/InfluxDB settings. Protected object deletion, English logs, translated help, responsive admin dialogs and no changes to other adapters' configuration.",
+        "de": "Einheitliche englische Objekt-IDs mit automatischer Migration von Werten und Custom-Einstellungen für History/SQL/InfluxDB. Geschütztes Löschen, englische Logs, übersetzte Hilfe, responsive Admin-Dialoge und keine Änderungen mehr an fremden Adapterkonfigurationen.",
+        "ru": "Единые английские идентификаторы объектов с автоматической миграцией значений и настроек History/SQL/InfluxDB. Защищённое удаление, английские журналы, переведённая справка, адаптивная панель администратора и никаких изменений конфигурации других адаптеров.",
+        "pt": "IDs de objetos inglesas e uniformes com migração automática de valores e definições History/SQL/InfluxDB. Eliminação protegida, registos em inglês, ajuda traduzida, administração responsiva e nenhuma alteração à configuração de outros adaptadores.",
+        "nl": "Consistente Engelse object-ID’s met automatische migratie van waarden en History/SQL/InfluxDB-instellingen. Beveiligd verwijderen, Engelse logs, vertaalde help, responsieve admin en geen wijzigingen aan configuraties van andere adapters.",
+        "fr": "Identifiants d’objets anglais cohérents avec migration automatique des valeurs et des paramètres History/SQL/InfluxDB. Suppression protégée, journaux anglais, aide traduite, administration responsive et aucune modification de la configuration des autres adaptateurs.",
+        "it": "ID oggetto inglesi uniformi con migrazione automatica di valori e impostazioni History/SQL/InfluxDB. Eliminazione protetta, log in inglese, guida tradotta, amministrazione responsive e nessuna modifica alla configurazione di altri adattatori.",
+        "es": "ID de objetos ingleses y coherentes con migración automática de valores y ajustes de History/SQL/InfluxDB. Borrado protegido, registros en inglés, ayuda traducida, administración adaptable y sin cambios en la configuración de otros adaptadores.",
+        "pl": "Spójne angielskie identyfikatory obiektów z automatyczną migracją wartości i ustawień History/SQL/InfluxDB. Chronione usuwanie, angielskie dzienniki, przetłumaczona pomoc, responsywna administracja i brak zmian konfiguracji innych adapterów.",
+        "uk": "Єдині англійські ідентифікатори об’єктів з автоматичним перенесенням значень і налаштувань History/SQL/InfluxDB. Захищене видалення, англомовні журнали, перекладена довідка, адаптивна адмінпанель і жодних змін конфігурації інших адаптерів.",
+        "zh-cn": "统一英文对象 ID，并自动迁移数值及 History/SQL/InfluxDB 设置。受保护的删除、英文日志、翻译后的帮助、响应式管理界面，且不再修改其他适配器的配置。"
+      },
       "0.2.34": {
         "en": "The supplied view, its pictures and admin tabs 1 to 7 match the current setup. Every valve from 1 to N needs an output, otherwise switch-on, maintenance and repair stay off. Without a fill-level source the tank shows no level.",
         "de": "Die mitgelieferte Ansicht, die Bilder und die Reiter 1 bis 7 entsprechen dem aktuellen Stand. Jedes Ventil von 1 bis N braucht einen Ausgang, sonst bleiben Einschalten, Wartung und Reparatur aus. Ohne Füllstandsquelle zeigt der Tank keinen Pegel.",
@@ -112,11 +125,11 @@
       "zh-cn": "自动灌溉：循环模式、天气数据、水箱泵和通知。阀门数量随具体配置而定。"
     },
     "keywords": [
-      "Bewässerung",
-      "Beregnung",
-      "Garten",
-      "Sprinkler",
-      "Ventil"
+      "irrigation",
+      "watering",
+      "garden",
+      "sprinkler",
+      "valve"
     ],
     "licenseInformation": {
       "license": "MIT",
@@ -156,6 +169,10 @@
           "de": "Vis-2 Editor"
         }
       }
+    },
+    "docs": {
+      "en": "docs/en/README.md",
+      "de": "docs/de/README.md"
     }
   },
   "native": {

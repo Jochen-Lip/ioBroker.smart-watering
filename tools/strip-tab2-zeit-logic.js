@@ -67,7 +67,7 @@ function stripTabLayoutInject() {
 	]);
 
 	const removeFn =
-		/^(resolveTab2|bindTab2|setTab2|prepareTab2|fitTab2|ensureTab2|wireTab2|refreshTab2|syncTab2|applyTab2|markTab2|patchTab2|commitTab2|readTab2|openTab2|hideTab2|flushTab2|publishTab2|finalizeTab2|scheduleTab2|reapplyTab2|removeTab2|triggerTab2|alignTab2|defaultSchaltzeit|schaltzeit|isSchaltzeit|isTab2Zeit|normalizeTab2|formatTab2|getTab2|stripLegacy|defaultTimeEvent|parseTagKey|deleteSchaltzeit|ensureSchaltzeit|syncSchaltzeit|wireSchaltzeit|scheduleSyncTime|scheduleEnsureTableSchaltzeit|handleTab2|detectTab2|pollTab2|cancelPendingSchaltzeit|retryPendingSchaltzeit|clearSkipEnsure|rememberRowSchaltzeit|markSchaltzeit|countOtherRows|resolveSchaltzeit|isProtectedSchaltzeit|buildTimeEvent|isAllowedTab2|wouldAcceptTab2|lockTab2|findTab2|getTimeRowIndex|toggleTab2|isTab2Zeiteinstellung|isTab2Astro|applySchleifeActive|syncAllSchleifeActive|scheduleSyncAllSchleifeActive|readAdminBoolState|setWochentag|syncWochentag|wireTab2Wochentag|ensureWochentag|applyWochentag|defaultWochentag|normalizeAstro|defaultAstro|applyAstro|schaltzeitSlot|schaltzeitZeit|schaltzeitAktiv|schaltzeitAstro|schaltzeitLegacy|schaltzeitAdmin|schaltzeitDelete|schaltzeitDp|isLegacyFactory)/;
+		/^(resolveTab2|bindTab2|setTab2|prepareTab2|fitTab2|ensureTab2|wireTab2|refreshTab2|syncTab2|applyTab2|markTab2|patchTab2|commitTab2|readTab2|openTab2|hideTab2|flushTab2|publishTab2|finalizeTab2|scheduleTab2|reapplyTab2|removeTab2|triggerTab2|alignTab2|defaultschedule|schaltzeit|isschedule|isTab2Zeit|normalizeTab2|formatTab2|getTab2|stripLegacy|defaultTimeEvent|parseTagKey|deleteschedule|ensureschedule|syncschedule|wireschedule|scheduleSyncTime|scheduleEnsureTableschedule|handleTab2|detectTab2|pollTab2|cancelPendingschedule|retryPendingschedule|clearSkipEnsure|rememberRowschedule|markschedule|countOtherRows|resolveschedule|isProtectedschedule|buildTimeEvent|isAllowedTab2|wouldAcceptTab2|lockTab2|findTab2|getTimeRowIndex|toggleTab2|isTab2Zeiteinstellung|isTab2Astro|applySchleifeActive|syncAllSchleifeActive|scheduleSyncAllSchleifeActive|readAdminBoolState|setWochentag|syncWochentag|wireTab2Wochentag|ensureWochentag|applyWochentag|defaultWochentag|normalizeAstro|defaultAstro|applyAstro|schaltzeitSlot|schaltzeitZeit|schaltzeitAktiv|schaltzeitAstro|schaltzeitLegacy|schaltzeitAdmin|schaltzeitDelete|schaltzeitDp|isLegacyFactory)/;
 
 	// Script-Bereich extrahieren
 	const scriptStart = src.indexOf('<script>');
@@ -96,7 +96,7 @@ function stripTabLayoutInject() {
 		'',
 	);
 	cleaned = cleaned.replace(
-		/\n {20}\} else if \(isTab2VentilTable\(table\)\) \{[\s\S]*?\n {20}\}/,
+		/\n {20}\} else if \(isTab2valveTable\(table\)\) \{[\s\S]*?\n {20}\}/,
 		'\n                    }',
 	);
 	cleaned = cleaned.replace(
@@ -109,15 +109,15 @@ function stripTabLayoutInject() {
 
 	// formatProtectedFirstRow Tab2 branch vereinfachen
 	cleaned = cleaned.replace(
-		/writeRowDataToDom\(row, table, isTab2VentilTable\(table\) \? \{[\s\S]*?\} : \{/,
+		/writeRowDataToDom\(row, table, isTab2valveTable\(table\) \? \{[\s\S]*?\} : \{/,
 		'writeRowDataToDom(row, table, {',
 	);
 	cleaned = cleaned.replace(
-		/\n {8}if \(isTab2VentilTable\(table\)\) \{[\s\S]*?commitTab2ZeitFromRow\(row, table, \{ force: true \}\);\n {8}\}/,
+		/\n {8}if \(isTab2valveTable\(table\)\) \{[\s\S]*?commitTab2ZeitFromRow\(row, table, \{ force: true \}\);\n {8}\}/,
 		'',
 	);
 	cleaned = cleaned.replace(
-		/\n {8}if \(isTab2VentilTable\(table\)\) \{\n {12}applyTab2ZeitRowHint\(row, table, getVentilDataRows\(table\)\.indexOf\(row\)\);\n {12}return;\n {8}\}/,
+		/\n {8}if \(isTab2valveTable\(table\)\) \{\n {12}applyTab2ZeitRowHint\(row, table, getvalveDataRows\(table\)\.indexOf\(row\)\);\n {12}return;\n {8}\}/,
 		'',
 	);
 
@@ -134,13 +134,13 @@ function stripConfigSync() {
 
 	// Schaltzeit-Hilfsfunktionen am Anfang
 	src = src.replace(
-		/const SCHALTZEIT_ZEIT_EMPTY = '--:--';\n\nfunction normalizeSchaltzeitZeit[\s\S]*?function isLegacyFactorySchaltzeitZeit[\s\S]*?\}\n\n/,
+		/const SCHALTZEIT_ZEIT_EMPTY = '--:--';\n\nfunction normalizescheduleZeit[\s\S]*?function isLegacyFactoryscheduleZeit[\s\S]*?\}\n\n/,
 		'',
 	);
 
 	// zsSchaltzeit aus buildFlatMap
 	src = src.replace(
-		/\n {8}\['zsSchaltzeit1',[^\]]+\],\n {8}\['zsSchaltzeit1Aktiv',[^\]]+\],\n {8}\['zsSchaltzeit1Astro',[^\]]+\],\n {8}\['zsSchaltzeit1AstroTyp',[^\]]+\],\n {8}\['zsSchaltzeit1AstroOffset',[^\]]+\],\n {8}\['zsSchaltzeit2',[^\]]+\],\n {8}\['zsSchaltzeit2Aktiv',[^\]]+\],\n {8}\['zsSchaltzeit2Astro',[^\]]+\],\n {8}\['zsSchaltzeit2AstroTyp',[^\]]+\],\n {8}\['zsSchaltzeit2AstroOffset',[^\]]+\],/,
+		/\n {8}\['zsschedule1',[^\]]+\],\n {8}\['zsschedule1Aktiv',[^\]]+\],\n {8}\['zsschedule1Astro',[^\]]+\],\n {8}\['zsschedule1AstroTyp',[^\]]+\],\n {8}\['zsschedule1AstroOffset',[^\]]+\],\n {8}\['zsschedule2',[^\]]+\],\n {8}\['zsschedule2Aktiv',[^\]]+\],\n {8}\['zsschedule2Astro',[^\]]+\],\n {8}\['zsschedule2AstroTyp',[^\]]+\],\n {8}\['zsschedule2AstroOffset',[^\]]+\],/,
 		'',
 	);
 
@@ -158,13 +158,13 @@ function stripConfigSync() {
 
 	// ZS_TAG block through syncZsSchaltzeitConfigKeys
 	src = src.replace(
-		/const ZS_TAG_SUFFIX = \['TagMo'[\s\S]*?return count;\n\}\n\nasync function syncConfigToAdapter/,
+		/const ZS_TAG_SUFFIX = \['monday'[\s\S]*?return count;\n\}\n\nasync function syncConfigToAdapter/,
 		'async function syncConfigToAdapter',
 	);
 
 	// syncConfigToAdapter: Schaltzeit-Logik entfernen
 	src = src.replace(
-		/const activeVentils = collectVentilNrsFromConfigEvents\(adapter\);\n {4}const activeSchaltzeit = collectSchaltzeitNrsFromConfigTimeEvents\(adapter\);/,
+		/const activevalves = collectvalveNrsFromConfigEvents\(adapter\);\n {4}const activeschedule = collectscheduleNrsFromConfigTimeEvents\(adapter\);/,
 		'const activeVentils = collectVentilNrsFromConfigEvents(adapter);',
 	);
 	src = src.replace(
@@ -172,7 +172,7 @@ function stripConfigSync() {
 		'\n        try {\n            await adapter.setStateAsync(relId, val, true);',
 	);
 	src = src.replace(
-		/\n {4}count \+= await syncTimeEventsToAdapter\(adapter\);\n {4}count \+= await syncZsSchaltzeitConfigKeys\(adapter\);/,
+		/\n {4}count \+= await syncTimeEventsToAdapter\(adapter\);\n {4}count \+= await syncZsscheduleConfigKeys\(adapter\);/,
 		'',
 	);
 

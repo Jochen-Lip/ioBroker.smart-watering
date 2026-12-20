@@ -323,7 +323,7 @@
 					"visibility-val": 1,
 					"visibility-groups-action": "hide",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-regen.png\" alt=\"\" style=\"width:35px;height:35px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Regen Heute {smart-watering.0.Steuerung.Wetterdaten.Messwerte.Niederschlag_Heute} mm</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-regen.png\" alt=\"\" style=\"width:35px;height:35px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Regen Heute {smart-watering.0.control.weatherData.measurements.rainToday} mm</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -355,7 +355,7 @@
 					"visibility-val": 1,
 					"visibility-groups-action": "hide",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-regen.png\" alt=\"\" style=\"width:35px;height:35px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Regen Morgen {smart-watering.0.Steuerung.Wetterdaten.Messwerte.Niederschlag_Morgen} mm</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-regen.png\" alt=\"\" style=\"width:35px;height:35px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Regen Morgen {smart-watering.0.control.weatherData.measurements.rainTomorrow} mm</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -387,7 +387,7 @@
 					"visibility-val": 1,
 					"visibility-groups-action": "hide",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/sonnenuntergang-hell.png\" alt=\"\" style=\"width:29px;height:29px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Sonnenuntergang {smart-watering.0.Steuerung.Wetterdaten.Messwerte.Sonnenuntergang} Uhr</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/sonnenuntergang-hell.png\" alt=\"\" style=\"width:29px;height:29px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Sonnenuntergang {smart-watering.0.control.weatherData.measurements.sunset} Uhr</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -525,7 +525,7 @@
 			"w002109": {
 				"tpl": "tplValueBoolCheckbox",
 				"data": {
-					"oid": "smart-watering.0.Ventil1.Konfig.Wartung",
+					"oid": "smart-watering.0.valve1.config.maintenance",
 					"g_fixed": false,
 					"g_visibility": false,
 					"g_css_font_text": false,
@@ -680,7 +680,7 @@
 					"visibility-val": 1,
 					"visibility-groups-action": "hide",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-temp.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Aktuelle Tem. {smart-watering.0.Steuerung.Wetterdaten.Messwerte.Temperatur} °C</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-temp.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Aktuelle Tem. {smart-watering.0.control.weatherData.measurements.temperature} °C</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -712,7 +712,7 @@
 					"visibility-val": 1,
 					"visibility-groups-action": "hide",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:29px;height:29px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Luftfeuchtigkeit {smart-watering.0.Steuerung.Wetterdaten.Messwerte.Luftfeuchtigkeit} %</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:29px;height:29px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Luftfeuchtigkeit {smart-watering.0.control.weatherData.measurements.humidity} %</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -884,9 +884,9 @@
 					"visibility-cond": "==",
 					"visibility-val": "1",
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.SchleifenSteuerung.Aktiv",
+					"visibility-oid": "smart-watering.0.loopControl.active",
 					"refreshInterval": "0",
-					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: left;\n        color: #ff8f00;\n        font-size: 23px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <div style=\"white-space: nowrap\">{smart-watering.0.Steuerung.Status}</div>\n</div>\n",
+					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: left;\n        color: #ff8f00;\n        font-size: 23px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <div style=\"white-space: nowrap\">{smart-watering.0.control.Status}</div>\n</div>\n",
 					"bindings": [],
 					"locked": false
 				},
@@ -967,7 +967,7 @@
 					"style2": "",
 					"bindings": [],
 					"locked": false,
-					"html": "<div data-bw-name=\"Ventil1\" style=\"box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;line-height:1;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;\">Ventil1</div>"
+					"html": "<div data-bw-name=\"valve1\" style=\"box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;line-height:1;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;\">valve1</div>"
 				},
 				"style": {
 					"left": "46px",
@@ -995,9 +995,9 @@
 					"g_signals": false,
 					"g_last_change": false,
 					"noCard": true,
-					"oid": "smart-watering.0.Ventil1.Steuerung.Restzeit",
+					"oid": "smart-watering.0.valve1.control.remainingTime",
 					"min": "0",
-					"max": "{smart-watering.0.Ventil1.Anzeige.Sollsekunden}",
+					"max": "{smart-watering.0.valve1.display.targetSeconds}",
 					"digitsAfterComma": "0",
 					"unit": "",
 					"angle": "360",
@@ -1005,7 +1005,7 @@
 					"arcWidth": "0.28",
 					"roundedCaps": true,
 					"trackColor": "#3a3a3a",
-					"segments": "{smart-watering.0.Ventil1.Anzeige.Sektionen}",
+					"segments": "{smart-watering.0.valve1.display.sections}",
 					"fromZero": false,
 					"colorMode": "gradient",
 					"levelsCount": "10",
@@ -1020,7 +1020,7 @@
 					"visibility-cond": ">",
 					"visibility-val": "0",
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil1.Steuerung.Restzeit",
+					"visibility-oid": "smart-watering.0.valve1.control.remainingTime",
 					"name": "Fortschritt Ventil 1 Bogen",
 					"bindings": [
 						"max",
@@ -1042,7 +1042,7 @@
 			"w002169": {
 				"tpl": "tplBulbOnOffCtrl",
 				"data": {
-					"oid": "smart-watering.0.SchleifenSteuerung.Aktiv",
+					"oid": "smart-watering.0.loopControl.active",
 					"g_fixed": false,
 					"g_visibility": false,
 					"g_css_font_text": false,
@@ -1101,9 +1101,9 @@
 					"visibility-cond": "==",
 					"visibility-val": "true",
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil4.Steuerung.Ventil4_AusAn",
+					"visibility-oid": "smart-watering.0.valve4.control.valve4OffOn",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#1af9f9;font-size:17px;line-height:1.2;overflow:hidden;\"><div style=\"white-space:nowrap\">{val:smart-watering.0.WassertankSteuerung.Anzeigen.TankIstwert_Anzeige;Number(val)>0?String(val)+' %':''}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#1af9f9;font-size:17px;line-height:1.2;overflow:hidden;\"><div style=\"white-space:nowrap\">{val:smart-watering.0.waterTankControl.displays.tankActualValueDisplay;Number(val)>0?String(val)+' %':''}</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -1134,9 +1134,9 @@
 					"visibility-cond": "==",
 					"visibility-val": "true",
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil3.Steuerung.Ventil3_AusAn",
+					"visibility-oid": "smart-watering.0.valve3.control.valve3OffOn",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#1af9f9;font-size:17px;line-height:1.2;overflow:hidden;\"><div style=\"white-space:nowrap\">{val:smart-watering.0.WassertankSteuerung.Anzeigen.TankIstwert_Anzeige;Number(val)>0?String(val)+' %':''}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#1af9f9;font-size:17px;line-height:1.2;overflow:hidden;\"><div style=\"white-space:nowrap\">{val:smart-watering.0.waterTankControl.displays.tankActualValueDisplay;Number(val)>0?String(val)+' %':''}</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -1167,9 +1167,9 @@
 					"visibility-cond": "==",
 					"visibility-val": "true",
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil2.Steuerung.Ventil2_AusAn",
+					"visibility-oid": "smart-watering.0.valve2.control.valve2OffOn",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#1af9f9;font-size:17px;line-height:1.2;overflow:hidden;\"><div style=\"white-space:nowrap\">{val:smart-watering.0.WassertankSteuerung.Anzeigen.TankIstwert_Anzeige;Number(val)>0?String(val)+' %':''}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#1af9f9;font-size:17px;line-height:1.2;overflow:hidden;\"><div style=\"white-space:nowrap\">{val:smart-watering.0.waterTankControl.displays.tankActualValueDisplay;Number(val)>0?String(val)+' %':''}</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -1200,7 +1200,7 @@
 					"visibility-groups-action": "hide",
 					"refreshInterval": "0",
 					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        align-items: center;\n        justify-content: left;\n        color: #ef1f2b;\n        font-size: 23px;\n        white-space: nowrap;\n        overflow: hidden;\n    \"\n>\n    Ein/Aus: Bewässerung stoppen\n</div>\n",
-					"visibility-oid": "smart-watering.0.SchleifenSteuerung.Aktiv",
+					"visibility-oid": "smart-watering.0.loopControl.active",
 					"bindings": [],
 					"locked": false
 				},
@@ -1230,7 +1230,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: flex-start;\n        color: #ffffff;\n        font-size: 18px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <img\n        src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\"\n        alt=\"\"\n        style=\"width: 29px; height: 29px; object-fit: contain; flex: 0 0 auto; margin-right: 6px\"\n    />\n    <div style=\"white-space: nowrap\">\n         Feuchte {smart-watering.0.Steuerung.Wetterdaten.Schwelle.FeuchtigkeitWert} %\n    </div>\n</div>\n",
+					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: flex-start;\n        color: #ffffff;\n        font-size: 18px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <img\n        src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\"\n        alt=\"\"\n        style=\"width: 29px; height: 29px; object-fit: contain; flex: 0 0 auto; margin-right: 6px\"\n    />\n    <div style=\"white-space: nowrap\">\n         Feuchte {smart-watering.0.control.weatherData.threshold.humidityValue} %\n    </div>\n</div>\n",
 					"bindings": [],
 					"locked": false
 				},
@@ -1262,7 +1262,7 @@
 					"visibility-val": 1,
 					"visibility-groups-action": "hide",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:29px;height:29px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Einschaltpunkt Sprinkler {smart-watering.0.Steuerung.Wetterdaten.Schwelle.FeuchtigkeitWert} %</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:29px;height:29px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Einschaltpunkt Sprinkler {smart-watering.0.control.weatherData.threshold.humidityValue} %</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -1281,7 +1281,7 @@
 			"w002191": {
 				"tpl": "tplValueBoolCheckbox",
 				"data": {
-					"oid": "smart-watering.0.Ventil1.Konfig.InWartung",
+					"oid": "smart-watering.0.valve1.config.underMaintenance",
 					"g_fixed": false,
 					"g_visibility": false,
 					"g_css_font_text": false,
@@ -1354,7 +1354,7 @@
 			"w002194": {
 				"tpl": "tplBulbOnOffCtrl",
 				"data": {
-					"oid": "smart-watering.0.Ventil1.Steuerung.Ventil1_AusAn",
+					"oid": "smart-watering.0.valve1.control.valve1OffOn",
 					"g_fixed": false,
 					"g_css_font_text": false,
 					"g_css_background": false,
@@ -1404,7 +1404,7 @@
 						"visibility-oid",
 						"min"
 					],
-					"visibility-oid": "smart-watering.0.Ventil1.Konfig.Wartung",
+					"visibility-oid": "smart-watering.0.valve1.config.maintenance",
 					"visibility-cond": "==",
 					"visibility-val": false,
 					"visibility-groups": null,
@@ -1487,8 +1487,8 @@
 					],
 					"bindings": [],
 					"locked": false,
-					"html": "<div style=\"position:relative;width:100%;height:100%;overflow:hidden\"><img src=\"/vis-2.0/smart-watering/vis-bilder/tank-leer.png\" alt=\"\" style=\"position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill\"><img id=\"bw-tank-fill\" alt=\"\" src=\"/vis-2.0/smart-watering/vis-bilder/tank-voll.png\" style=\"position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;clip-path:inset({val:smart-watering.0.WassertankSteuerung.Anzeigen.TankIstwert_Anzeige;((0.8968-Math.max(0,Math.min(1,(parseFloat(val)||0)/100))*(0.8968-0.1371))*100).toFixed(2)}% 0 0 0)\"></div>",
-					"oid": "smart-watering.0.WassertankSteuerung.Anzeigen.TankIstwert_Anzeige"
+					"html": "<div style=\"position:relative;width:100%;height:100%;overflow:hidden\"><img src=\"/vis-2.0/smart-watering/vis-bilder/tank-leer.png\" alt=\"\" style=\"position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill\"><img id=\"bw-tank-fill\" alt=\"\" src=\"/vis-2.0/smart-watering/vis-bilder/tank-voll.png\" style=\"position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;clip-path:inset({val:smart-watering.0.waterTankControl.displays.tankActualValueDisplay;((0.8968-Math.max(0,Math.min(1,(parseFloat(val)||0)/100))*(0.8968-0.1371))*100).toFixed(2)}% 0 0 0)\"></div>",
+					"oid": "smart-watering.0.waterTankControl.displays.tankActualValueDisplay"
 				},
 				"style": {
 					"left": "789.046875px",
@@ -1504,7 +1504,7 @@
 			"w002197": {
 				"tpl": "tplValueFloat",
 				"data": {
-					"oid": "smart-watering.0.WassertankSteuerung.Anzeigen.TankIstwert_Anzeige",
+					"oid": "smart-watering.0.waterTankControl.displays.tankActualValueDisplay",
 					"g_fixed": false,
 					"g_css_font_text": true,
 					"g_css_background": false,
@@ -1565,7 +1565,7 @@
 					"bindings": [],
 					"locked": false,
 					"g_visibility": true,
-					"visibility-oid": "smart-watering.0.WassertankSteuerung.Tank1.Konfig.AnzeigeOid",
+					"visibility-oid": "smart-watering.0.waterTankControl.Tank1.config.displayOid",
 					"visibility-cond": "!=",
 					"visibility-val": "",
 					"visibility-groups-action": "hide"
@@ -1590,7 +1590,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1617,7 +1617,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1644,7 +1644,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1671,7 +1671,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 2,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1699,7 +1699,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1726,7 +1726,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1753,7 +1753,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1780,7 +1780,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1807,7 +1807,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil1.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve1.display.Symbol",
 					"count": 6,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1844,7 +1844,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil3.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve3.display.Symbol",
 					"count": 6,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1879,7 +1879,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil4.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve4.display.Symbol",
 					"count": 6,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1914,7 +1914,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1941,7 +1941,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -1968,7 +1968,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+					"oid": "smart-watering.0.gardenPumpControl.displays.gardenPump",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -2000,7 +2000,7 @@
 					"g_images-0": true,
 					"g_images-1": true,
 					"g_images-2": true,
-					"oid": "smart-watering.0.Ventil1.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve1.display.Symbol",
 					"refreshInterval": 0,
 					"src_0": "/vis-2.0/smart-watering/vis-bilder/SP_Grau-gruen.png",
 					"src_1": "",
@@ -2044,7 +2044,7 @@
 					"visibility-cond": "==",
 					"visibility-val": true,
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil1.Steuerung.Pause",
+					"visibility-oid": "smart-watering.0.valve1.control.Pause",
 					"name": "Pause Ventil 1",
 					"bindings": [],
 					"locked": false
@@ -2061,7 +2061,7 @@
 			"w002236": {
 				"tpl": "tplValueString",
 				"data": {
-					"oid": "smart-watering.0.Ventil1.Steuerung.WiederholungenAktuel",
+					"oid": "smart-watering.0.valve1.control.currentRepetitions",
 					"g_fixed": false,
 					"g_visibility": true,
 					"g_css_font_text": true,
@@ -2116,7 +2116,7 @@
 					"lc-border-color": "",
 					"lc-border-radius": 10,
 					"lc-zindex": 0,
-					"visibility-oid": "smart-watering.0.Ventil1.Steuerung.Ventil1_AusAn",
+					"visibility-oid": "smart-watering.0.valve1.control.valve1OffOn",
 					"html_append": "×",
 					"html_prepend": "noch ",
 					"class": "",
@@ -2142,7 +2142,7 @@
 			"w002237": {
 				"tpl": "tplValueString",
 				"data": {
-					"oid": "smart-watering.0.Ventil1.Steuerung.RestzeitAnzeige",
+					"oid": "smart-watering.0.valve1.control.remainingTimeDisplay",
 					"g_fixed": false,
 					"g_visibility": true,
 					"g_css_font_text": true,
@@ -2197,7 +2197,7 @@
 					"lc-border-color": "",
 					"lc-border-radius": 10,
 					"lc-zindex": 0,
-					"visibility-oid": "smart-watering.0.Ventil1.Steuerung.Ventil1_AusAn",
+					"visibility-oid": "smart-watering.0.valve1.control.valve1OffOn",
 					"html_append": " s",
 					"html_prepend": "",
 					"class": "",
@@ -2257,7 +2257,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil2.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve2.display.Symbol",
 					"count": 6,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -2295,7 +2295,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil1.Steuerung.Ventil1_AusAn",
+					"oid": "smart-watering.0.valve1.control.valve1OffOn",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -2322,7 +2322,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil1.Steuerung.Ventil1_AusAn",
+					"oid": "smart-watering.0.valve1.control.valve1OffOn",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -2442,7 +2442,7 @@
 					"style2": "",
 					"bindings": [],
 					"locked": false,
-					"html": "<div data-bw-name=\"Ventil2\" style=\"box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;line-height:1;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;\">Ventil2</div>"
+					"html": "<div data-bw-name=\"valve2\" style=\"box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;line-height:1;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;\">valve2</div>"
 				},
 				"style": {
 					"left": "242px",
@@ -2459,7 +2459,7 @@
 			"w002245": {
 				"tpl": "tplValueBoolCheckbox",
 				"data": {
-					"oid": "smart-watering.0.Ventil2.Konfig.Wartung",
+					"oid": "smart-watering.0.valve2.config.maintenance",
 					"g_fixed": false,
 					"g_visibility": false,
 					"g_css_font_text": false,
@@ -2531,7 +2531,7 @@
 			"w002246": {
 				"tpl": "tplValueBoolCheckbox",
 				"data": {
-					"oid": "smart-watering.0.Ventil2.Konfig.InWartung",
+					"oid": "smart-watering.0.valve2.config.underMaintenance",
 					"g_fixed": false,
 					"g_visibility": false,
 					"g_css_font_text": false,
@@ -2615,9 +2615,9 @@
 					"g_signals": false,
 					"g_last_change": false,
 					"noCard": true,
-					"oid": "smart-watering.0.Ventil2.Steuerung.Restzeit",
+					"oid": "smart-watering.0.valve2.control.remainingTime",
 					"min": "0",
-					"max": "{smart-watering.0.Ventil2.Anzeige.Sollsekunden}",
+					"max": "{smart-watering.0.valve2.display.targetSeconds}",
 					"digitsAfterComma": "0",
 					"unit": "",
 					"angle": "360",
@@ -2625,7 +2625,7 @@
 					"arcWidth": "0.28",
 					"roundedCaps": true,
 					"trackColor": "#3a3a3a",
-					"segments": "{smart-watering.0.Ventil2.Anzeige.Sektionen}",
+					"segments": "{smart-watering.0.valve2.display.sections}",
 					"fromZero": false,
 					"colorMode": "gradient",
 					"levelsCount": "10",
@@ -2640,7 +2640,7 @@
 					"visibility-cond": ">",
 					"visibility-val": "0",
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil2.Steuerung.Restzeit",
+					"visibility-oid": "smart-watering.0.valve2.control.remainingTime",
 					"name": "Fortschritt Ventil 2 Bogen",
 					"bindings": [
 						"max",
@@ -2669,7 +2669,7 @@
 					"g_images-0": true,
 					"g_images-1": true,
 					"g_images-2": true,
-					"oid": "smart-watering.0.Ventil2.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve2.display.Symbol",
 					"refreshInterval": 0,
 					"src_0": "/vis-2.0/smart-watering/vis-bilder/SP_Grau-gruen.png",
 					"src_1": "",
@@ -2713,7 +2713,7 @@
 					"visibility-cond": "==",
 					"visibility-val": true,
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil2.Steuerung.Pause",
+					"visibility-oid": "smart-watering.0.valve2.control.Pause",
 					"name": "Pause Ventil 2",
 					"bindings": [],
 					"locked": false
@@ -2730,7 +2730,7 @@
 			"w002250": {
 				"tpl": "tplValueString",
 				"data": {
-					"oid": "smart-watering.0.Ventil2.Steuerung.WiederholungenAktuel",
+					"oid": "smart-watering.0.valve2.control.currentRepetitions",
 					"g_fixed": false,
 					"g_visibility": true,
 					"g_css_font_text": true,
@@ -2785,7 +2785,7 @@
 					"lc-border-color": "",
 					"lc-border-radius": 10,
 					"lc-zindex": 0,
-					"visibility-oid": "smart-watering.0.Ventil2.Steuerung.Ventil2_AusAn",
+					"visibility-oid": "smart-watering.0.valve2.control.valve2OffOn",
 					"html_append": "×",
 					"html_prepend": "noch ",
 					"class": "",
@@ -2811,7 +2811,7 @@
 			"w002251": {
 				"tpl": "tplValueString",
 				"data": {
-					"oid": "smart-watering.0.Ventil2.Steuerung.RestzeitAnzeige",
+					"oid": "smart-watering.0.valve2.control.remainingTimeDisplay",
 					"g_fixed": false,
 					"g_visibility": true,
 					"g_css_font_text": true,
@@ -2866,7 +2866,7 @@
 					"lc-border-color": "",
 					"lc-border-radius": 10,
 					"lc-zindex": 0,
-					"visibility-oid": "smart-watering.0.Ventil2.Steuerung.Ventil2_AusAn",
+					"visibility-oid": "smart-watering.0.valve2.control.valve2OffOn",
 					"html_append": " s",
 					"html_prepend": "",
 					"class": "",
@@ -2973,7 +2973,7 @@
 			"w002254": {
 				"tpl": "tplBulbOnOffCtrl",
 				"data": {
-					"oid": "smart-watering.0.Ventil2.Steuerung.Ventil2_AusAn",
+					"oid": "smart-watering.0.valve2.control.valve2OffOn",
 					"g_fixed": false,
 					"g_css_font_text": false,
 					"g_css_background": false,
@@ -3023,7 +3023,7 @@
 						"visibility-oid",
 						"min"
 					],
-					"visibility-oid": "smart-watering.0.Ventil2.Konfig.Wartung",
+					"visibility-oid": "smart-watering.0.valve2.config.maintenance",
 					"visibility-cond": "==",
 					"visibility-val": false,
 					"visibility-groups": null,
@@ -3139,7 +3139,7 @@
 					"style2": "",
 					"bindings": [],
 					"locked": false,
-					"html": "<div data-bw-name=\"Ventil3\" style=\"box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;line-height:1;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;\">Ventil3</div>"
+					"html": "<div data-bw-name=\"valve3\" style=\"box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;line-height:1;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;\">valve3</div>"
 				},
 				"style": {
 					"left": "438px",
@@ -3156,7 +3156,7 @@
 			"w002257": {
 				"tpl": "tplValueBoolCheckbox",
 				"data": {
-					"oid": "smart-watering.0.Ventil3.Konfig.Wartung",
+					"oid": "smart-watering.0.valve3.config.maintenance",
 					"g_fixed": false,
 					"g_visibility": false,
 					"g_css_font_text": false,
@@ -3228,7 +3228,7 @@
 			"w002258": {
 				"tpl": "tplValueBoolCheckbox",
 				"data": {
-					"oid": "smart-watering.0.Ventil3.Konfig.InWartung",
+					"oid": "smart-watering.0.valve3.config.underMaintenance",
 					"g_fixed": false,
 					"g_visibility": false,
 					"g_css_font_text": false,
@@ -3312,9 +3312,9 @@
 					"g_signals": false,
 					"g_last_change": false,
 					"noCard": true,
-					"oid": "smart-watering.0.Ventil3.Steuerung.Restzeit",
+					"oid": "smart-watering.0.valve3.control.remainingTime",
 					"min": "0",
-					"max": "{smart-watering.0.Ventil3.Anzeige.Sollsekunden}",
+					"max": "{smart-watering.0.valve3.display.targetSeconds}",
 					"digitsAfterComma": "0",
 					"unit": "",
 					"angle": "360",
@@ -3322,7 +3322,7 @@
 					"arcWidth": "0.28",
 					"roundedCaps": true,
 					"trackColor": "#3a3a3a",
-					"segments": "{smart-watering.0.Ventil3.Anzeige.Sektionen}",
+					"segments": "{smart-watering.0.valve3.display.sections}",
 					"fromZero": false,
 					"colorMode": "gradient",
 					"levelsCount": "10",
@@ -3337,7 +3337,7 @@
 					"visibility-cond": ">",
 					"visibility-val": "0",
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil3.Steuerung.Restzeit",
+					"visibility-oid": "smart-watering.0.valve3.control.remainingTime",
 					"name": "Fortschritt Ventil 3 Bogen",
 					"bindings": [
 						"max",
@@ -3366,7 +3366,7 @@
 					"g_images-0": true,
 					"g_images-1": true,
 					"g_images-2": true,
-					"oid": "smart-watering.0.Ventil3.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve3.display.Symbol",
 					"refreshInterval": 0,
 					"src_0": "/vis-2.0/smart-watering/vis-bilder/SP_Grau-gruen.png",
 					"src_1": "",
@@ -3410,7 +3410,7 @@
 					"visibility-cond": "==",
 					"visibility-val": true,
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil3.Steuerung.Pause",
+					"visibility-oid": "smart-watering.0.valve3.control.Pause",
 					"name": "Pause Ventil 3",
 					"bindings": [],
 					"locked": false
@@ -3427,7 +3427,7 @@
 			"w002262": {
 				"tpl": "tplValueString",
 				"data": {
-					"oid": "smart-watering.0.Ventil3.Steuerung.WiederholungenAktuel",
+					"oid": "smart-watering.0.valve3.control.currentRepetitions",
 					"g_fixed": false,
 					"g_visibility": true,
 					"g_css_font_text": true,
@@ -3482,7 +3482,7 @@
 					"lc-border-color": "",
 					"lc-border-radius": 10,
 					"lc-zindex": 0,
-					"visibility-oid": "smart-watering.0.Ventil3.Steuerung.Ventil3_AusAn",
+					"visibility-oid": "smart-watering.0.valve3.control.valve3OffOn",
 					"html_append": "×",
 					"html_prepend": "noch ",
 					"class": "",
@@ -3508,7 +3508,7 @@
 			"w002263": {
 				"tpl": "tplValueString",
 				"data": {
-					"oid": "smart-watering.0.Ventil3.Steuerung.RestzeitAnzeige",
+					"oid": "smart-watering.0.valve3.control.remainingTimeDisplay",
 					"g_fixed": false,
 					"g_visibility": true,
 					"g_css_font_text": true,
@@ -3563,7 +3563,7 @@
 					"lc-border-color": "",
 					"lc-border-radius": 10,
 					"lc-zindex": 0,
-					"visibility-oid": "smart-watering.0.Ventil3.Steuerung.Ventil3_AusAn",
+					"visibility-oid": "smart-watering.0.valve3.control.valve3OffOn",
 					"html_append": " s",
 					"html_prepend": "",
 					"class": "",
@@ -3670,7 +3670,7 @@
 			"w002266": {
 				"tpl": "tplBulbOnOffCtrl",
 				"data": {
-					"oid": "smart-watering.0.Ventil3.Steuerung.Ventil3_AusAn",
+					"oid": "smart-watering.0.valve3.control.valve3OffOn",
 					"g_fixed": false,
 					"g_css_font_text": false,
 					"g_css_background": false,
@@ -3720,7 +3720,7 @@
 						"visibility-oid",
 						"min"
 					],
-					"visibility-oid": "smart-watering.0.Ventil3.Konfig.Wartung",
+					"visibility-oid": "smart-watering.0.valve3.config.maintenance",
 					"visibility-cond": "==",
 					"visibility-val": false,
 					"visibility-groups": null,
@@ -3836,7 +3836,7 @@
 					"style2": "",
 					"bindings": [],
 					"locked": false,
-					"html": "<div data-bw-name=\"Ventil4\" style=\"box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;line-height:1;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;\">Ventil4</div>"
+					"html": "<div data-bw-name=\"valve4\" style=\"box-sizing:border-box;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:11px;line-height:1;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;\">valve4</div>"
 				},
 				"style": {
 					"left": "634px",
@@ -3853,7 +3853,7 @@
 			"w002269": {
 				"tpl": "tplValueBoolCheckbox",
 				"data": {
-					"oid": "smart-watering.0.Ventil4.Konfig.Wartung",
+					"oid": "smart-watering.0.valve4.config.maintenance",
 					"g_fixed": false,
 					"g_visibility": false,
 					"g_css_font_text": false,
@@ -3925,7 +3925,7 @@
 			"w002270": {
 				"tpl": "tplValueBoolCheckbox",
 				"data": {
-					"oid": "smart-watering.0.Ventil4.Konfig.InWartung",
+					"oid": "smart-watering.0.valve4.config.underMaintenance",
 					"g_fixed": false,
 					"g_visibility": false,
 					"g_css_font_text": false,
@@ -4009,9 +4009,9 @@
 					"g_signals": false,
 					"g_last_change": false,
 					"noCard": true,
-					"oid": "smart-watering.0.Ventil4.Steuerung.Restzeit",
+					"oid": "smart-watering.0.valve4.control.remainingTime",
 					"min": "0",
-					"max": "{smart-watering.0.Ventil4.Anzeige.Sollsekunden}",
+					"max": "{smart-watering.0.valve4.display.targetSeconds}",
 					"digitsAfterComma": "0",
 					"unit": "",
 					"angle": "360",
@@ -4019,7 +4019,7 @@
 					"arcWidth": "0.28",
 					"roundedCaps": true,
 					"trackColor": "#3a3a3a",
-					"segments": "{smart-watering.0.Ventil4.Anzeige.Sektionen}",
+					"segments": "{smart-watering.0.valve4.display.sections}",
 					"fromZero": false,
 					"colorMode": "gradient",
 					"levelsCount": "10",
@@ -4034,7 +4034,7 @@
 					"visibility-cond": ">",
 					"visibility-val": "0",
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil4.Steuerung.Restzeit",
+					"visibility-oid": "smart-watering.0.valve4.control.remainingTime",
 					"name": "Fortschritt Ventil 4 Bogen",
 					"bindings": [
 						"max",
@@ -4063,7 +4063,7 @@
 					"g_images-0": true,
 					"g_images-1": true,
 					"g_images-2": true,
-					"oid": "smart-watering.0.Ventil4.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve4.display.Symbol",
 					"refreshInterval": 0,
 					"src_0": "/vis-2.0/smart-watering/vis-bilder/SP_Grau-gruen.png",
 					"src_1": "",
@@ -4107,7 +4107,7 @@
 					"visibility-cond": "==",
 					"visibility-val": true,
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil4.Steuerung.Pause",
+					"visibility-oid": "smart-watering.0.valve4.control.Pause",
 					"name": "Pause Ventil 4",
 					"bindings": [],
 					"locked": false
@@ -4124,7 +4124,7 @@
 			"w002274": {
 				"tpl": "tplValueString",
 				"data": {
-					"oid": "smart-watering.0.Ventil4.Steuerung.WiederholungenAktuel",
+					"oid": "smart-watering.0.valve4.control.currentRepetitions",
 					"g_fixed": false,
 					"g_visibility": true,
 					"g_css_font_text": true,
@@ -4179,7 +4179,7 @@
 					"lc-border-color": "",
 					"lc-border-radius": 10,
 					"lc-zindex": 0,
-					"visibility-oid": "smart-watering.0.Ventil4.Steuerung.Ventil4_AusAn",
+					"visibility-oid": "smart-watering.0.valve4.control.valve4OffOn",
 					"html_append": "×",
 					"html_prepend": "noch ",
 					"class": "",
@@ -4205,7 +4205,7 @@
 			"w002275": {
 				"tpl": "tplValueString",
 				"data": {
-					"oid": "smart-watering.0.Ventil4.Steuerung.RestzeitAnzeige",
+					"oid": "smart-watering.0.valve4.control.remainingTimeDisplay",
 					"g_fixed": false,
 					"g_visibility": true,
 					"g_css_font_text": true,
@@ -4260,7 +4260,7 @@
 					"lc-border-color": "",
 					"lc-border-radius": 10,
 					"lc-zindex": 0,
-					"visibility-oid": "smart-watering.0.Ventil4.Steuerung.Ventil4_AusAn",
+					"visibility-oid": "smart-watering.0.valve4.control.valve4OffOn",
 					"html_append": " s",
 					"html_prepend": "",
 					"class": "",
@@ -4367,7 +4367,7 @@
 			"w002278": {
 				"tpl": "tplBulbOnOffCtrl",
 				"data": {
-					"oid": "smart-watering.0.Ventil4.Steuerung.Ventil4_AusAn",
+					"oid": "smart-watering.0.valve4.control.valve4OffOn",
 					"g_fixed": false,
 					"g_css_font_text": false,
 					"g_css_background": false,
@@ -4417,7 +4417,7 @@
 						"visibility-oid",
 						"min"
 					],
-					"visibility-oid": "smart-watering.0.Ventil4.Konfig.Wartung",
+					"visibility-oid": "smart-watering.0.valve4.config.maintenance",
 					"visibility-cond": "==",
 					"visibility-val": false,
 					"visibility-groups": null,
@@ -4450,9 +4450,9 @@
 					"visibility-cond": "==",
 					"visibility-val": "true",
 					"visibility-groups-action": "hide",
-					"visibility-oid": "smart-watering.0.Ventil1.Steuerung.Ventil1_AusAn",
+					"visibility-oid": "smart-watering.0.valve1.control.valve1OffOn",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#1af9f9;font-size:17px;line-height:1.2;overflow:hidden;\"><div style=\"white-space:nowrap\">{val:smart-watering.0.WassertankSteuerung.Anzeigen.TankIstwert_Anzeige;Number(val)>0?String(val)+' %':''}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#1af9f9;font-size:17px;line-height:1.2;overflow:hidden;\"><div style=\"white-space:nowrap\">{val:smart-watering.0.waterTankControl.displays.tankActualValueDisplay;Number(val)>0?String(val)+' %':''}</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -4473,7 +4473,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil2.Steuerung.Ventil2_AusAn",
+					"oid": "smart-watering.0.valve2.control.valve2OffOn",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -4501,7 +4501,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil2.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve2.display.Symbol",
 					"count": 6,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -4539,7 +4539,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil3.Steuerung.Ventil3_AusAn",
+					"oid": "smart-watering.0.valve3.control.valve3OffOn",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -4567,7 +4567,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil3.Steuerung.Ventil3_AusAn",
+					"oid": "smart-watering.0.valve3.control.valve3OffOn",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -4595,7 +4595,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil4.Anzeige.Symbol",
+					"oid": "smart-watering.0.valve4.display.Symbol",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -4623,7 +4623,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Ventil4.Steuerung.Ventil4_AusAn",
+					"oid": "smart-watering.0.valve4.control.valve4OffOn",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -4758,7 +4758,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:16px;line-height:1.2;overflow:hidden;\"><img src=\"{v:smart-watering.0.Steuerung.Wetterdaten.Schwelle.Ueberschritten;(v===true||v===1||v==\"true\"||v==\"1\")?\"/vis-2.0/smart-watering/vis-bilder/punkt-rot.png?v=3\":\"/vis-2.0/smart-watering/vis-bilder/punkt-gruen.png?v=3\"}\" alt=\"\" style=\"width:18px;height:18px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">{v:smart-watering.0.Steuerung.Wetterdaten.Schwelle.Ueberschritten;(v===true||v===1||v==\"true\"||v==\"1\")?\"Wetter hält die Bewässerung an\":\"Wetter hält die Bewässerung nicht an\"}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:16px;line-height:1.2;overflow:hidden;\"><img src=\"{v:smart-watering.0.control.weatherData.threshold.exceeded;(v===true||v===1||v==\"true\"||v==\"1\")?\"/vis-2.0/smart-watering/vis-bilder/punkt-rot.png?v=3\":\"/vis-2.0/smart-watering/vis-bilder/punkt-gruen.png?v=3\"}\" alt=\"\" style=\"width:18px;height:18px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">{v:smart-watering.0.control.weatherData.threshold.exceeded;(v===true||v===1||v==\"true\"||v==\"1\")?\"Wetter hält die Bewässerung an\":\"Wetter hält die Bewässerung nicht an\"}</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -4906,7 +4906,7 @@
 					"lc-zindex": 0,
 					"oid": "",
 					"iTextFalse": "Keine Winterpause",
-					"iTextTrue": "Winterpause bis {smart-watering.0.Steuerung.Pause.Bis} – keine Bewässerung",
+					"iTextTrue": "Winterpause bis {smart-watering.0.control.Pause.to} – keine Bewässerung",
 					"iImageFalse": "/vis-2.0/smart-watering/vis-bilder/punkt.png",
 					"iImageTrue": "/vis-2.0/smart-watering/vis-bilder/punkt.png",
 					"iFlipImage": false,
@@ -5350,7 +5350,7 @@
 					"bindings": [
 						"visibility-oid"
 					],
-					"oid": "smart-watering.0.Ventil1.Konfig.Wartung",
+					"oid": "smart-watering.0.valve1.config.maintenance",
 					"count": 1,
 					"g_common": true,
 					"g_visibility": true,
@@ -5360,7 +5360,7 @@
 					"src_1": "/vis-2.0/smart-watering/vis-bilder/button-aus.png",
 					"g_images-1": true,
 					"stretch": true,
-					"visibility-oid": "smart-watering.0.Ventil1.Konfig.Wartung",
+					"visibility-oid": "smart-watering.0.valve1.config.maintenance",
 					"visibility-cond": "==",
 					"visibility-val": true,
 					"visibility-groups-action": "hide",
@@ -5384,7 +5384,7 @@
 					"bindings": [
 						"visibility-oid"
 					],
-					"oid": "smart-watering.0.Ventil2.Konfig.Wartung",
+					"oid": "smart-watering.0.valve2.config.maintenance",
 					"count": 1,
 					"g_common": true,
 					"g_visibility": true,
@@ -5394,7 +5394,7 @@
 					"src_1": "/vis-2.0/smart-watering/vis-bilder/button-aus.png",
 					"g_images-1": true,
 					"stretch": true,
-					"visibility-oid": "smart-watering.0.Ventil2.Konfig.Wartung",
+					"visibility-oid": "smart-watering.0.valve2.config.maintenance",
 					"visibility-cond": "==",
 					"visibility-val": true,
 					"visibility-groups-action": "hide",
@@ -5418,7 +5418,7 @@
 					"bindings": [
 						"visibility-oid"
 					],
-					"oid": "smart-watering.0.Ventil3.Konfig.Wartung",
+					"oid": "smart-watering.0.valve3.config.maintenance",
 					"count": 1,
 					"g_common": true,
 					"g_visibility": true,
@@ -5428,7 +5428,7 @@
 					"src_1": "/vis-2.0/smart-watering/vis-bilder/button-aus.png",
 					"g_images-1": true,
 					"stretch": true,
-					"visibility-oid": "smart-watering.0.Ventil3.Konfig.Wartung",
+					"visibility-oid": "smart-watering.0.valve3.config.maintenance",
 					"visibility-cond": "==",
 					"visibility-val": true,
 					"visibility-groups-action": "hide",
@@ -5452,7 +5452,7 @@
 					"bindings": [
 						"visibility-oid"
 					],
-					"oid": "smart-watering.0.Ventil4.Konfig.Wartung",
+					"oid": "smart-watering.0.valve4.config.maintenance",
 					"count": 1,
 					"g_common": true,
 					"g_visibility": true,
@@ -5462,7 +5462,7 @@
 					"src_1": "/vis-2.0/smart-watering/vis-bilder/button-aus.png",
 					"g_images-1": true,
 					"stretch": true,
-					"visibility-oid": "smart-watering.0.Ventil4.Konfig.Wartung",
+					"visibility-oid": "smart-watering.0.valve4.config.maintenance",
 					"visibility-cond": "==",
 					"visibility-val": true,
 					"visibility-groups-action": "hide",
@@ -5494,7 +5494,7 @@
 					"visibility-val": 1,
 					"visibility-groups-action": "hide",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/sonnenaufgang-hell.png\" alt=\"\" style=\"width:29px;height:29px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Sonnenaufgang {smart-watering.0.Steuerung.Wetterdaten.Messwerte.Sonnenaufgang} Uhr</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/sonnenaufgang-hell.png\" alt=\"\" style=\"width:29px;height:29px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Sonnenaufgang {smart-watering.0.control.weatherData.measurements.sunrise} Uhr</div></div>",
 					"bindings": [
 						"html"
 					],
@@ -5558,7 +5558,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: flex-start;\n        color: #ffffff;\n        font-size: 18px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <img\n        src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\"\n        alt=\"\"\n        style=\"width: 29px; height: 29px; object-fit: contain; flex: 0 0 auto; margin-right: 6px\"\n    />\n    <div style=\"white-space: nowrap\">\n         Feuchte {smart-watering.0.Steuerung.Wetterdaten.Schwelle.FeuchtigkeitWert} %\n    </div>\n</div>\n",
+					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: flex-start;\n        color: #ffffff;\n        font-size: 18px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <img\n        src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\"\n        alt=\"\"\n        style=\"width: 29px; height: 29px; object-fit: contain; flex: 0 0 auto; margin-right: 6px\"\n    />\n    <div style=\"white-space: nowrap\">\n         Feuchte {smart-watering.0.control.weatherData.threshold.humidityValue} %\n    </div>\n</div>\n",
 					"bindings": [],
 					"locked": false
 				},
@@ -5590,7 +5590,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: flex-start;\n        color: #ffffff;\n        font-size: 18px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <img\n        src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\"\n        alt=\"\"\n        style=\"width: 29px; height: 29px; object-fit: contain; flex: 0 0 auto; margin-right: 6px\"\n    />\n    <div style=\"white-space: nowrap\">\n         Feuchte {smart-watering.0.Steuerung.Wetterdaten.Schwelle.FeuchtigkeitWert} %\n    </div>\n</div>\n",
+					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: flex-start;\n        color: #ffffff;\n        font-size: 18px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <img\n        src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\"\n        alt=\"\"\n        style=\"width: 29px; height: 29px; object-fit: contain; flex: 0 0 auto; margin-right: 6px\"\n    />\n    <div style=\"white-space: nowrap\">\n         Feuchte {smart-watering.0.control.weatherData.threshold.humidityValue} %\n    </div>\n</div>\n",
 					"bindings": [],
 					"locked": false
 				},
@@ -5622,7 +5622,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: flex-start;\n        color: #ffffff;\n        font-size: 18px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <img\n        src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\"\n        alt=\"\"\n        style=\"width: 29px; height: 29px; object-fit: contain; flex: 0 0 auto; margin-right: 6px\"\n    />\n    <div style=\"white-space: nowrap\">\n         Feuchte {smart-watering.0.Steuerung.Wetterdaten.Schwelle.FeuchtigkeitWert} %\n    </div>\n</div>\n",
+					"html": "<div\n    style=\"\n        box-sizing: border-box;\n        width: 100%;\n        height: 100%;\n        display: flex;\n        flex-direction: row;\n        align-items: center;\n        justify-content: flex-start;\n        color: #ffffff;\n        font-size: 18px;\n        line-height: 1.2;\n        overflow: hidden;\n    \"\n>\n    <img\n        src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\"\n        alt=\"\"\n        style=\"width: 29px; height: 29px; object-fit: contain; flex: 0 0 auto; margin-right: 6px\"\n    />\n    <div style=\"white-space: nowrap\">\n         Feuchte {smart-watering.0.control.weatherData.threshold.humidityValue} %\n    </div>\n</div>\n",
 					"bindings": [],
 					"locked": false
 				},
@@ -5643,7 +5643,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Pumpen.Pumpe2.Anzeigen.Symbol",
+					"oid": "smart-watering.0.pumps.pump2.displays.Symbol",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -5667,7 +5667,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Pumpen.Pumpe2.Anzeigen.Symbol",
+					"oid": "smart-watering.0.pumps.pump2.displays.Symbol",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -5692,7 +5692,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Pumpen.Pumpe2.Anzeigen.Symbol",
+					"oid": "smart-watering.0.pumps.pump2.displays.Symbol",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -5716,7 +5716,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Pumpen.Pumpe2.Anzeigen.Symbol",
+					"oid": "smart-watering.0.pumps.pump2.displays.Symbol",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -5741,7 +5741,7 @@
 				"widgetSet": "basic",
 				"data": {
 					"bindings": [],
-					"oid": "smart-watering.0.Pumpen.Pumpe2.Anzeigen.Symbol",
+					"oid": "smart-watering.0.pumps.pump2.displays.Symbol",
 					"count": 1,
 					"g_common": true,
 					"refreshInterval": 0,
@@ -5859,7 +5859,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Ventil 1   {smart-watering.0.Ventil1.Messwerte.LetzteBewaesserung}    gesamt {smart-watering.0.Ventil1.Konfig.Bewaesserungsdauer} min × {smart-watering.0.Ventil1.Konfig.Wiederholungen}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Ventil 1   {smart-watering.0.valve1.measurements.lastWatering}    gesamt {smart-watering.0.valve1.config.wateringDuration} min × {smart-watering.0.valve1.config.repetitions}</div></div>",
 					"bindings": [
 						"html"
 					]
@@ -5891,7 +5891,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Ventil 2   {smart-watering.0.Ventil2.Messwerte.LetzteBewaesserung}    gesamt {smart-watering.0.Ventil2.Konfig.Bewaesserungsdauer} min × {smart-watering.0.Ventil2.Konfig.Wiederholungen}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Ventil 2   {smart-watering.0.valve2.measurements.lastWatering}    gesamt {smart-watering.0.valve2.config.wateringDuration} min × {smart-watering.0.valve2.config.repetitions}</div></div>",
 					"bindings": [
 						"html"
 					]
@@ -5923,7 +5923,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Ventil 3   {smart-watering.0.Ventil3.Messwerte.LetzteBewaesserung}    gesamt {smart-watering.0.Ventil3.Konfig.Bewaesserungsdauer} min × {smart-watering.0.Ventil3.Konfig.Wiederholungen}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Ventil 3   {smart-watering.0.valve3.measurements.lastWatering}    gesamt {smart-watering.0.valve3.config.wateringDuration} min × {smart-watering.0.valve3.config.repetitions}</div></div>",
 					"bindings": [
 						"html"
 					]
@@ -5955,7 +5955,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Ventil 4   {smart-watering.0.Ventil4.Messwerte.LetzteBewaesserung}    gesamt {smart-watering.0.Ventil4.Konfig.Bewaesserungsdauer} min × {smart-watering.0.Ventil4.Konfig.Wiederholungen}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/wetter-feuchte.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Ventil 4   {smart-watering.0.valve4.measurements.lastWatering}    gesamt {smart-watering.0.valve4.config.wateringDuration} min × {smart-watering.0.valve4.config.repetitions}</div></div>",
 					"bindings": [
 						"html"
 					]
@@ -5987,7 +5987,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-uhr.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Auslösung   {smart-watering.0.Steuerung.ZeitschaltuhrLetzteAusloesung}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-uhr.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Auslösung   {smart-watering.0.control.timerLastTrigger}</div></div>",
 					"bindings": [
 						"html"
 					]
@@ -6019,7 +6019,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-timer.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Schleife   {smart-watering.0.SchleifenSteuerung.Status}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-timer.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Schleife   {smart-watering.0.loopControl.Status}</div></div>",
 					"bindings": [
 						"html"
 					]
@@ -6051,7 +6051,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-timer.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Gesamtzeit   {smart-watering.0.SchleifenSteuerung.GesamtzeitAnzeige}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-timer.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Gesamtzeit   {smart-watering.0.loopControl.totalTimeDisplay}</div></div>",
 					"bindings": [
 						"html"
 					]
@@ -6083,7 +6083,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-pumpe.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Gartenpumpe   {smart-watering.0.GartenpumpeSteuerung.Anzeigen.Status}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-pumpe.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Gartenpumpe   {smart-watering.0.gardenPumpControl.displays.Status}</div></div>",
 					"bindings": [
 						"html"
 					]
@@ -6115,7 +6115,7 @@
 					"visibility-groups-action": "hide",
 					"visibility-oid": "",
 					"refreshInterval": "0",
-					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-pumpe.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Pumpe 1   {smart-watering.0.Pumpen.Pumpe1.Anzeigen.Status}</div></div>",
+					"html": "<div style=\"box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;color:#ffffff;font-size:18px;line-height:1.2;overflow:hidden;\"><img src=\"/vis-2.0/smart-watering/vis-bilder/icon-pumpe.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain;flex:0 0 auto;margin-right:6px\"><div style=\"white-space:nowrap\">Pumpe 1   {smart-watering.0.pumps.pump1.displays.Status}</div></div>",
 					"bindings": [
 						"html"
 					]

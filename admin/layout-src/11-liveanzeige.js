@@ -34,7 +34,7 @@
     }
 
     function leseVergleichObenAusPanel(panel, path) {
-        var cb = panel.querySelector('[data-bw-vip-path="' + (path || 'Schwelle.Vergleich') + '"] input[type=checkbox]');
+        var cb = panel.querySelector('[data-bw-vip-path="' + (path || 'threshold.comparison') + '"] input[type=checkbox]');
         if (!cb) {
             return true;
         }
@@ -85,13 +85,13 @@
         var pruefung = panel.querySelector('[data-bw-vip-pruefung="1"]');
         var sicher = panel.querySelector('[data-bw-vip-sicherheit="1"]');
         var parallel = panel.querySelector('[data-bw-vip-parallel="1"]');
-        var sicherAn = sicher ? !!sicher.checked : lesePanelCheck(panel, 'Schwelle.WasserAktiv');
+        var sicherAn = sicher ? !!sicher.checked : lesePanelCheck(panel, 'threshold.waterActive');
         var immer = ['wasser-sensor', 'feucht-sensor', 'temp-sensor', 'gesamtzeit'];
         var gruppen = [
             { keys: immer, an: true },
             { keys: ['wasser-lage', 'wasser-zeit'], an: sicherAn },
-            { keys: ['feucht-lage'], an: lesePanelCheck(panel, 'Schwelle.FeuchtigkeitAktiv') },
-            { keys: ['temp-lage'], an: lesePanelCheck(panel, 'Schwelle.TemperaturAktiv') },
+            { keys: ['feucht-lage'], an: lesePanelCheck(panel, 'threshold.humidityActive') },
+            { keys: ['temp-lage'], an: lesePanelCheck(panel, 'threshold.temperatureActive') },
             { keys: ['reparatur'], an: !!(wartung && wartung.checked) },
             { keys: ['wartung'], an: !!(inWartung && inWartung.checked) },
             { keys: ['pruefung'], an: !!(pruefung && pruefung.checked) },
@@ -128,7 +128,7 @@
             }
         }
         var title = panel.querySelector('.bw-vip-title');
-        var treffer = title && String(title.textContent || '').match(/Ventil\s+(\d+)/);
+        var treffer = title && String(title.textContent || '').match(/valve\s+(\d+)/);
         return treffer ? (parseInt(treffer[1], 10) || 0) : 0;
     }
 
@@ -168,8 +168,8 @@
     }
 
     function gesamtzeitText(panel) {
-        var dauer = lesePanelZahl(panel, 'Konfig.Bewaesserungsdauer');
-        var mal = lesePanelZahl(panel, 'Konfig.Wiederholungen');
+        var dauer = lesePanelZahl(panel, 'config.wateringDuration');
+        var mal = lesePanelZahl(panel, 'config.repetitions');
         if (dauer == null || mal == null) {
             return '—';
         }
@@ -216,24 +216,24 @@
             return textSchwelleLage(wert >= unten);
         }
         setze('feucht-lage', richtungsLage(
-            lesePanelCheck(panel, 'Schwelle.FeuchtigkeitAktiv'),
+            lesePanelCheck(panel, 'threshold.humidityActive'),
             leseLiveZahl(panel, 'feucht-sensor'),
-            lesePanelZahl(panel, 'Schwelle.FeuchtigkeitUnten'),
-            lesePanelZahl(panel, 'Schwelle.FeuchtigkeitWert'),
-            leseVergleichObenAusPanel(panel, 'Schwelle.FeuchtigkeitVergleich')
+            lesePanelZahl(panel, 'threshold.humidityLower'),
+            lesePanelZahl(panel, 'threshold.humidityValue'),
+            leseVergleichObenAusPanel(panel, 'threshold.humidityComparison')
         ));
         setze('temp-lage', richtungsLage(
-            lesePanelCheck(panel, 'Schwelle.TemperaturAktiv'),
+            lesePanelCheck(panel, 'threshold.temperatureActive'),
             leseLiveZahl(panel, 'temp-sensor'),
-            lesePanelZahl(panel, 'Schwelle.TemperaturUnten'),
-            lesePanelZahl(panel, 'Schwelle.TemperaturWert'),
-            leseVergleichObenAusPanel(panel, 'Schwelle.TemperaturVergleich')
+            lesePanelZahl(panel, 'threshold.temperatureLower'),
+            lesePanelZahl(panel, 'threshold.temperatureValue'),
+            leseVergleichObenAusPanel(panel, 'threshold.temperatureComparison')
         ));
         var sicherBox = panel.querySelector('[data-bw-vip-sicherheit="1"]');
-        var wasserAktiv = sicherBox ? !!sicherBox.checked : lesePanelCheck(panel, 'Schwelle.WasserAktiv');
-        var wasserSel = panel.querySelector('[data-bw-vip-path="Konfig.WasserArt"] select');
+        var wasserAktiv = sicherBox ? !!sicherBox.checked : lesePanelCheck(panel, 'threshold.waterActive');
+        var wasserSel = panel.querySelector('[data-bw-vip-path="config.waterType"] select');
         var wasserArt = wasserSel && wasserSel.value === 'analog' ? 'analog' : 'tank';
-        var zustandSel = panel.querySelector('[data-bw-vip-path="Konfig.WasserZustand"] select');
+        var zustandSel = panel.querySelector('[data-bw-vip-path="config.waterState"] select');
         var einSperrt = !zustandSel || String(zustandSel.value || 'ein') !== 'aus';
         var wasserText = 'aus';
         if (wasserAktiv && wasserArt === 'analog') {
@@ -242,9 +242,9 @@
             wasserText = ein === null ? '—' : textSchwelleLage(einSperrt ? !!ein : !ein);
         } else if (wasserAktiv) {
             var pegelWert = leseLiveZahl(panel, 'wasser-sensor');
-            var pegelUnten = lesePanelZahl(panel, 'Schwelle.WasserUnten');
-            var pegelOben = lesePanelZahl(panel, 'Schwelle.WasserOben');
-            var pegelObenAktiv = leseVergleichObenAusPanel(panel, 'Schwelle.WasserVergleich');
+            var pegelUnten = lesePanelZahl(panel, 'threshold.waterLower');
+            var pegelOben = lesePanelZahl(panel, 'threshold.waterUpper');
+            var pegelObenAktiv = leseVergleichObenAusPanel(panel, 'threshold.waterComparison');
             var pegelGrenze = pegelObenAktiv ? pegelOben : pegelUnten;
             wasserText = pegelWert == null || pegelGrenze == null ? '—' : textSchwelleLage(pegelWert < pegelGrenze);
         }
@@ -267,9 +267,9 @@
             setze('wetter-' + name + '-lage', text);
         });
         setze('wasser-lage', wasserText);
-        var zeitSek = lesePanelZahl(panel, 'Schwelle.WasserZeit');
-        var einSek = lesePanelZahl(panel, 'Schwelle.WasserVerzoegerung');
-        var ausSek = lesePanelZahl(panel, 'Schwelle.WasserVerzoegerungAus');
+        var zeitSek = lesePanelZahl(panel, 'threshold.waterTime');
+        var einSek = lesePanelZahl(panel, 'threshold.waterDelay');
+        var ausSek = lesePanelZahl(panel, 'threshold.waterDelayOff');
         var spuelAn = !!((panel.querySelector('[data-bw-vip-pruefung="1"]') || {}).checked);
         var zeitText = 'aus';
         if (wasserAktiv) {
@@ -369,7 +369,7 @@
             return;
         }
         box.setAttribute('data-bw-alle-wired', '1');
-        var basis = BW_ADAPTER_NS + '.Steuerung.Vorgabe.';
+        var basis = BW_ADAPTER_NS + '.control.preset.';
         function sichereVorgabe(rel, pfad) {
             getStateViaAdmin(socket, basis + rel, function (err, st) {
                 var n = !err && st ? parseInt(st.val, 10) : 0;
@@ -383,7 +383,7 @@
                 setStateViaAdmin(socket, basis + rel, lokal, function () {});
             });
         }
-        getStateViaAdmin(socket, basis + 'AlleAktiv', function (err, st) {
+        getStateViaAdmin(socket, basis + 'allActive', function (err, st) {
             if (!box.isConnected) {
                 return;
             }
@@ -391,12 +391,12 @@
         });
         box.addEventListener('change', function () {
             var ein = !!box.checked;
-            setStateViaAdmin(socket, basis + 'AlleAktiv', ein, function () {});
+            setStateViaAdmin(socket, basis + 'allActive', ein, function () {});
             if (!ein) {
                 return;
             }
-            sichereVorgabe('Bewaesserungsdauer', 'Konfig.Bewaesserungsdauer');
-            sichereVorgabe('Wiederholungen', 'Konfig.Wiederholungen');
+            sichereVorgabe('wateringDuration', 'config.wateringDuration');
+            sichereVorgabe('repetitions', 'config.repetitions');
         });
     }
 
@@ -489,9 +489,9 @@
         'TimerAktiv', 'EinschaltAktiv', 'EinschaltMinuten', 'EinschaltSekunden',
         'AusschaltAktiv', 'AusschaltMinuten', 'AusschaltSekunden',
         'TankPauseSchleife', 'BeiSchleife', 'BeiWartung', 'ErholSekunden',
-        'NachtruheAktiv', 'NachtruheVon', 'NachtruheBis', 'Invertieren',
-        'Reparatur', 'Wartung',
-        'Parallel', 'ParallelPumpen', 'Ventilgesteuert', 'Ventile',
+        'nightQuietActive', 'nightQuietFrom', 'nightQuietUntil', 'Invertieren',
+        'Reparatur', 'maintenance',
+        'Parallel', 'ParallelPumpen', 'Ventilgesteuert', 'valves',
         'Sicherheit', 'SicherheitVerzoegerung', 'SicherheitVerzoegerungAus'
     ];
 
@@ -501,11 +501,11 @@
     }
 
     function pumpFeldId(nr, key) {
-        return BW_ADAPTER_NS + '.Pumpen.Pumpe' + nr + '.Konfig.' + key;
+        return BW_ADAPTER_NS + '.pumps.Pumpe' + nr + '.config.' + key;
     }
 
     function pumpStatusId(nr) {
-        return BW_ADAPTER_NS + '.Pumpen.Pumpe' + nr + '.Anzeigen.Status';
+        return BW_ADAPTER_NS + '.pumps.Pumpe' + nr + '.displays.Status';
     }
 
     function pumpRowText(row, table, headers) {
@@ -519,7 +519,7 @@
     }
 
     function pumpRowAktiv(row, table) {
-        var cell = getCellByHeader(row, table, ['Aktiv', 'Active']);
+        var cell = getCellByHeader(row, table, ['active', 'Active']);
         if (!cell) return false;
         var toggle = cell.querySelector('[data-bw-active-toggle="1"]');
         if (toggle) return toggle.getAttribute('data-bw-active') === '1';
@@ -958,7 +958,7 @@
 
     function pumpParallelKurztext(panel) {
         var title = panel.querySelector('.bw-vip-title');
-        var treffer = title && String(title.textContent || '').match(/Pumpe\s+(\d+)/);
+        var treffer = title && String(title.textContent || '').match(/pump\s+(\d+)/);
         var nr = treffer ? (parseInt(treffer[1], 10) || 0) : 0;
         var nums = [];
         var host = panel.querySelector('[data-bw-pump-parallel-list="1"]');
@@ -1032,10 +1032,10 @@
         setze('einschalt', verzText('EinschaltAktiv', 'EinschaltMinuten', 'EinschaltSekunden'), an('TimerAktiv') && an('EinschaltAktiv'));
         setze('ausschalt', verzText('AusschaltAktiv', 'AusschaltMinuten', 'AusschaltSekunden'), an('TimerAktiv') && an('AusschaltAktiv'));
         setze('pause', einAus('TankPauseSchleife'), schwellenAn);
-        setze('nacht', an('NachtruheAktiv') ? (((von && von.value) || '22:00') + '–' + ((bis && bis.value) || '06:00')) : 'aus', an('NachtruheAktiv'));
+        setze('nacht', an('nightQuietActive') ? (((von && von.value) || '22:00') + '–' + ((bis && bis.value) || '06:00')) : 'aus', an('nightQuietActive'));
         setze('invert', einAus('Invertieren'), an('Invertieren'));
         setze('reparatur', einAus('Reparatur'), an('Reparatur'));
-        setze('wartung', einAus('Wartung'), an('Wartung'));
+        setze('wartung', einAus('maintenance'), an('maintenance'));
         var parallel = !!(panel.querySelector('[data-bw-pump-parallel="1"]') || {}).checked;
         setze('parallel', parallel ? (pumpParallelKurztext(panel) || 'Ein') : 'aus', parallel);
         var ventilAn = !!(panel.querySelector('[data-bw-pump="Ventilgesteuert"]') || {}).checked;
@@ -1076,7 +1076,7 @@
         var panelRow = panel.closest('tr[data-bw-inline-panel="1"]');
         var dataRow = panelRow && panelRow.previousElementSibling;
         var table = dataRow && dataRow.closest('.MuiTable-root');
-        var modus = an('Wartung') ? 'wartung' : (an('Reparatur') ? 'reparatur' : '');
+        var modus = an('maintenance') ? 'wartung' : (an('Reparatur') ? 'reparatur' : '');
         var parallelAn = !!((panel.querySelector('[data-bw-pump-parallel="1"]') || {}).checked);
         applyPumpNameZeile(dataRow, table, modus, parallelAn);
         lesePumpMesswerte(panel);
@@ -1281,9 +1281,9 @@
         var status = panel.querySelector('[data-bw-pump-status="1"]');
         if (status) status.textContent = werte.Status ? String(werte.Status) : '';
         var titel = panel.querySelector('.bw-vip-title');
-        var nrTreffer = titel && String(titel.textContent || '').match(/Pumpe\s+(\d+)/);
+        var nrTreffer = titel && String(titel.textContent || '').match(/pump\s+(\d+)/);
         var nameNr = nrTreffer ? (parseInt(nrTreffer[1], 10) || 0) : 0;
-        var nameArt = pumpWahr(werte && werte.Wartung) ? 'wartung' : (pumpWahr(werte && werte.Reparatur) ? 'reparatur' : '');
+        var nameArt = pumpWahr(werte && werte.maintenance) ? 'wartung' : (pumpWahr(werte && werte.Reparatur) ? 'reparatur' : '');
         merkePumpName(nameNr, nameArt, pumpWahr(werte && werte.Parallel) || String((werte && werte.ParallelPumpen) || '').trim() !== '');
         zeigePumpArt(panel);
     }
@@ -1314,12 +1314,12 @@
             panel.innerHTML = pumpPanelHtml(nr, name);
             var artSel = panel.querySelector('[data-bw-pump="Art"]');
             if (artSel) artSel.addEventListener('change', function () { zeigePumpArt(panel); });
-            ['Reparatur', 'Wartung'].forEach(function (key) {
+            ['Reparatur', 'maintenance'].forEach(function (key) {
                 var box = panel.querySelector('[data-bw-pump="' + key + '"]');
                 if (!box) return;
                 box.addEventListener('change', function () {
                     if (!box.checked) return;
-                    var andere = key === 'Reparatur' ? 'Wartung' : 'Reparatur';
+                    var andere = key === 'Reparatur' ? 'maintenance' : 'Reparatur';
                     var andereBox = panel.querySelector('[data-bw-pump="' + andere + '"]');
                     if (andereBox) andereBox.checked = false;
                 });
@@ -1436,7 +1436,7 @@
                     for (i = 0; i < events.length; i += 1) {
                         var zeile = events[i] || {};
                         var ventilName = String(zeile.sprinkleName || '').trim();
-                        pumpVentile.kandidaten.push({ nr: i + 1, name: ventilName || ('Ventil' + (i + 1)) });
+                        pumpVentile.kandidaten.push({ nr: i + 1, name: ventilName || ('valve' + (i + 1)) });
                     }
                     done();
                 });
@@ -1449,7 +1449,7 @@
             function schreibePumpVentileJetzt() {
                 if (pumpVentile.hydriere || !pumpVentile.bereit) return;
                 setStateViaAdmin(socket, pumpFeldId(nr, 'Ventilgesteuert'), !!pumpVentile.offen, function () {});
-                setStateViaAdmin(socket, pumpFeldId(nr, 'Ventile'), pumpVentile.offen ? pumpVentile.wahl.join(',') : '', function () {});
+                setStateViaAdmin(socket, pumpFeldId(nr, 'valves'), pumpVentile.offen ? pumpVentile.wahl.join(',') : '', function () {});
                 aktualisierePumpAktuell(panel);
             }
             if (ventilBox) {
@@ -1502,11 +1502,11 @@
                         }
                     });
                 }
-                getStateViaAdmin(socket, pumpFeldId(nr, 'Ventile'), function (vErr, vState) {
+                getStateViaAdmin(socket, pumpFeldId(nr, 'valves'), function (vErr, vState) {
                     getStateViaAdmin(socket, pumpFeldId(nr, 'Ventilgesteuert'), function (gErr, gState) {
                         var wahl = stateInhalt(vState);
                         var offen = stateInhalt(gState);
-                        if (vErr || wahl === undefined) wahl = werte && werte.Ventile;
+                        if (vErr || wahl === undefined) wahl = werte && werte.valves;
                         if (gErr || offen === undefined) offen = werte && werte.Ventilgesteuert;
                         male(offen, wahl);
                     });
@@ -1623,7 +1623,7 @@
                 pumpVentile.offen = ventilOffen;
                 pumpVentile.wahl = ventilOffen ? ventilWahl : [];
                 werte.Ventilgesteuert = ventilOffen;
-                werte.Ventile = ventilOffen ? pumpVentile.wahl.join(',') : '';
+                werte.valves = ventilOffen ? pumpVentile.wahl.join(',') : '';
                 var status = panel.querySelector('[data-bw-pump-status="1"]');
                 if (status) status.textContent = 'speichert…';
                 schreibePumpWerte(socket, nr, werte, function (saveErr) {
@@ -1631,7 +1631,7 @@
                         if (status) status.textContent = String(saveErr);
                         return;
                     }
-                    var nameArt = pumpWahr(werte.Wartung) ? 'wartung' : (pumpWahr(werte.Reparatur) ? 'reparatur' : '');
+                    var nameArt = pumpWahr(werte.maintenance) ? 'wartung' : (pumpWahr(werte.Reparatur) ? 'reparatur' : '');
                     merkePumpName(nr, nameArt, !!((panel.querySelector('[data-bw-pump-parallel="1"]') || {}).checked));
                     var nums = (!pumpParallel.austritt && !pumpParallel.followerLead) ? pumpParallel.wahl.slice() : [];
                     var austritt = pumpParallel.austritt;

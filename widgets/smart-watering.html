@@ -37,7 +37,7 @@ vis.binds['smart-watering'].tank = function (el, data) {
     var kammerUnten = 0.8968;
     var nr = parseInt(data.tank, 10);
     if (!isFinite(nr) || nr < 1) nr = 1;
-    var anzeigen = 'smart-watering.0.WassertankSteuerung.Tank' + nr + '.Anzeigen.';
+    var anzeigen = 'smart-watering.0.waterTankControl.Tank' + nr + '.displays.';
 
     function zahl(wert, ersatz) {
         var n = parseFloat(String(wert == null ? '' : wert).replace(',', '.'));
@@ -110,7 +110,7 @@ vis.binds['smart-watering'].tank = function (el, data) {
         data-vis-set="smart-watering"
         data-vis-type="static"
         data-vis-name="Wassertank"
-        data-vis-attrs="tank[1];oid[smart-watering.0.WassertankSteuerung.Tank1.Anzeigen.Fuellstand];level_min[0];level_max[100]">
+        data-vis-attrs="tank[1];oid[smart-watering.0.waterTankControl.Tank1.displays.Fuellstand];level_min[0];level_max[100]">
     <div class="vis-widget <%== this.data.attr('class') %>" id="<%= this.data.attr('wid') %>" style="width: 150px; height: 211px;">
         <div class="vis-widget-body" <%= (el) -> vis.binds['smart-watering'].tank(el, data) %>>
             <div class="bw-tank">

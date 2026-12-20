@@ -312,7 +312,7 @@
                 bwTab2ZeitLoaded = false;
                 return;
             }
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.SchleifenSteuerung.Aktiv', function (e2, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.loopControl.active', function (e2, state) {
                 if (e2 || !state || !Object.prototype.hasOwnProperty.call(state, 'val')) {
                     bwTab2ZeitLoaded = false;
                     return;
@@ -485,10 +485,10 @@
             if (err || !socket) {
                 return;
             }
-            setStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Saison.SommerVon', werte.sommerVon, function () {});
-            setStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Saison.SommerBis', werte.sommerBis, function () {});
-            setStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Saison.WinterVon', werte.winterVon, function () {});
-            setStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Saison.WinterBis', werte.winterBis, function () {});
+            setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.season.summerFrom', werte.sommerVon, function () {});
+            setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.season.summerUntil', werte.sommerBis, function () {});
+            setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.season.winterFrom', werte.winterVon, function () {});
+            setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.season.winterUntil', werte.winterBis, function () {});
         });
     }
 
@@ -596,19 +596,19 @@
                     done();
                 }
             }
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Pause.Aktiv', function (e, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.active', function (e, state) {
                 if (!e && state && Object.prototype.hasOwnProperty.call(state, 'val')) {
                     bwPause.aktiv = state.val === true || state.val === 1 || String(state.val).toLowerCase() === 'true';
                 }
                 fin();
             });
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Pause.Von', function (e, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.from', function (e, state) {
                 if (!e && state && state.val) {
                     bwPause.von = String(state.val);
                 }
                 fin();
             });
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Pause.Bis', function (e, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.to', function (e, state) {
                 if (!e && state && state.val) {
                     bwPause.bis = String(state.val);
                 }
@@ -634,9 +634,9 @@
                 }
                 return;
             }
-            setStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Pause.Von', bwPause.von || '', function () {
-                setStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Pause.Bis', bwPause.bis || '', function () {
-                    setStateViaAdmin(socket, BW_ADAPTER_NS + '.Steuerung.Pause.Aktiv', !!bwPause.aktiv, function () {
+            setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.from', bwPause.von || '', function () {
+                setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.to', bwPause.bis || '', function () {
+                    setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.active', !!bwPause.aktiv, function () {
                         if (done) {
                             done(null);
                         }
@@ -664,7 +664,7 @@
         panel.setAttribute('data-bw-saison-panel', '1');
         panel.innerHTML = '<h3>Winterpause</h3>' +
             '<p>Im festgelegten Zeitraum wird nicht bewässert. Danach läuft die Zeitschaltung wieder so, wie sie oben eingerichtet ist.</p>';
-        var felder = [['von', 'Von'], ['bis', 'Bis']];
+        var felder = [['von', 'from'], ['bis', 'to']];
         var inputs = {};
         var fokus = 'von';
         var calHost = doc.createElement('div');
@@ -899,9 +899,9 @@
     }
 
     var bwNacht = { aktiv: false, von: '22:00', bis: '06:00', loading: false, loaded: false, at: 0 };
-    var BW_NACHT_AKTIV = '.GartenpumpeSteuerung.Konfig.NachtruheAktiv';
-    var BW_NACHT_VON = '.GartenpumpeSteuerung.Konfig.NachtruheVon';
-    var BW_NACHT_BIS = '.GartenpumpeSteuerung.Konfig.NachtruheBis';
+    var BW_NACHT_AKTIV = '.gardenPumpControl.config.nightQuietActive';
+    var BW_NACHT_VON = '.gardenPumpControl.config.nightQuietFrom';
+    var BW_NACHT_BIS = '.gardenPumpControl.config.nightQuietUntil';
 
     function nachtruheNorm(raw, fallback) {
         var m = String(raw || '').trim().match(/^(\d{1,2}):(\d{2})/);

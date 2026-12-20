@@ -3,10 +3,10 @@
   "count": 197,
   "states": [
     {
-      "id": "GartenpumpeSteuerung.Aktiv",
+      "id": "gardenPumpControl.active",
       "val": "",
       "common": {
-        "name": "Aktiv",
+        "name": "active",
         "type": "string",
         "role": "text",
         "read": true,
@@ -15,10 +15,10 @@
       }
     },
     {
-      "id": "GartenpumpeSteuerung.Anzeigen.Gartenpumpe",
+      "id": "gardenPumpControl.displays.gardenPump",
       "val": "",
       "common": {
-        "name": "Gartenpumpe",
+        "name": "gardenPump",
         "type": "string",
         "role": "text",
         "read": true,
@@ -27,10 +27,10 @@
       }
     },
     {
-      "id": "GartenpumpeSteuerung.Anzeigen.NachtruheGeradeAktiv",
+      "id": "gardenPumpControl.displays.nightQuietCurrentlyActive",
       "val": "",
       "common": {
-        "name": "NachtruheGeradeAktiv",
+        "name": "nightQuietCurrentlyActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -39,10 +39,10 @@
       }
     },
     {
-      "id": "GartenpumpeSteuerung.Anzeigen.PumpeVisSteuerung",
+      "id": "gardenPumpControl.displays.pumpVisControl",
       "val": "",
       "common": {
-        "name": "PumpeVisSteuerung",
+        "name": "pumpVisControl",
         "type": "string",
         "role": "text",
         "read": true,
@@ -51,91 +51,7 @@
       }
     },
     {
-      "id": "GartenpumpeSteuerung.Anzeigen.Status",
-      "val": "",
-      "common": {
-        "name": "Status",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": true,
-        "def": ""
-      }
-    },
-    {
-      "id": "GartenpumpeSteuerung.Konfig.GartenpumpeAusgang",
-      "val": "",
-      "common": {
-        "name": "GartenpumpeAusgang",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": true,
-        "def": ""
-      }
-    },
-    {
-      "id": "GartenpumpeSteuerung.Konfig.NachtruheAktiv",
-      "val": "",
-      "common": {
-        "name": "NachtruheAktiv",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": true,
-        "def": ""
-      }
-    },
-    {
-      "id": "GartenpumpeSteuerung.Konfig.NachtruheBis",
-      "val": "",
-      "common": {
-        "name": "NachtruheBis",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": true,
-        "def": ""
-      }
-    },
-    {
-      "id": "GartenpumpeSteuerung.Konfig.NachtruheVon",
-      "val": "",
-      "common": {
-        "name": "NachtruheVon",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": true,
-        "def": ""
-      }
-    },
-    {
-      "id": "Nachrichten.Anzeigen.LetzteNachricht",
-      "val": "",
-      "common": {
-        "name": "LetzteNachricht",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": true,
-        "def": ""
-      }
-    },
-    {
-      "id": "Nachrichten.Anzeigen.LetzterVersand",
-      "val": "",
-      "common": {
-        "name": "LetzterVersand",
-        "type": "string",
-        "role": "text",
-        "read": true,
-        "write": true,
-        "def": ""
-      }
-    },
-    {
-      "id": "Nachrichten.Anzeigen.Status",
+      "id": "gardenPumpControl.displays.Status",
       "val": "",
       "common": {
         "name": "Status",
@@ -147,7 +63,91 @@
       }
     },
     {
-      "id": "Nachrichten.Anzeigen.Tankstand_Aktuell",
+      "id": "gardenPumpControl.config.gardenPumpOutput",
+      "val": "",
+      "common": {
+        "name": "gardenPumpOutput",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      }
+    },
+    {
+      "id": "gardenPumpControl.config.nightQuietActive",
+      "val": "",
+      "common": {
+        "name": "nightQuietActive",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      }
+    },
+    {
+      "id": "gardenPumpControl.config.nightQuietUntil",
+      "val": "",
+      "common": {
+        "name": "nightQuietUntil",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      }
+    },
+    {
+      "id": "gardenPumpControl.config.nightQuietFrom",
+      "val": "",
+      "common": {
+        "name": "nightQuietFrom",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      }
+    },
+    {
+      "id": "notifications.displays.lastMessage",
+      "val": "",
+      "common": {
+        "name": "lastMessage",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      }
+    },
+    {
+      "id": "notifications.displays.lastSent",
+      "val": "",
+      "common": {
+        "name": "lastSent",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      }
+    },
+    {
+      "id": "notifications.displays.Status",
+      "val": "",
+      "common": {
+        "name": "Status",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      }
+    },
+    {
+      "id": "notifications.displays.currentTankLevel",
       "val": "",
       "common": {
         "name": "Tankstand Aktuell",
@@ -159,7 +159,7 @@
       }
     },
     {
-      "id": "Nachrichten.Anzeigen.Telegram_AuthInfo",
+      "id": "notifications.displays.telegramAuthInfo",
       "val": "",
       "common": {
         "name": "Telegram AuthInfo",
@@ -171,7 +171,7 @@
       }
     },
     {
-      "id": "Nachrichten.Anzeigen.Telegram_InstanzenVerfuegbar",
+      "id": "notifications.displays.telegramInstancesAvailable",
       "val": "",
       "common": {
         "name": "Telegram InstanzenVerfuegbar",
@@ -183,7 +183,7 @@
       }
     },
     {
-      "id": "Nachrichten.Anzeigen.WhatsApp_InstanzenVerfuegbar",
+      "id": "notifications.displays.whatsAppInstancesAvailable",
       "val": "",
       "common": {
         "name": "WhatsApp InstanzenVerfuegbar",
@@ -195,10 +195,10 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.BeiManuell",
+      "id": "notifications.config.onManual",
       "val": "",
       "common": {
-        "name": "BeiManuell",
+        "name": "onManual",
         "type": "string",
         "role": "text",
         "read": true,
@@ -207,10 +207,10 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.BeiZeitgesteuert",
+      "id": "notifications.config.onScheduled",
       "val": "",
       "common": {
-        "name": "BeiZeitgesteuert",
+        "name": "onScheduled",
         "type": "string",
         "role": "text",
         "read": true,
@@ -219,7 +219,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.Email_Adresse",
+      "id": "notifications.config.emailAddress",
       "val": "",
       "common": {
         "name": "Email Adresse",
@@ -231,7 +231,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.Email_Aktiv",
+      "id": "notifications.config.emailActive",
       "val": "",
       "common": {
         "name": "Email Aktiv",
@@ -243,7 +243,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.Email_TestSenden",
+      "id": "notifications.config.emailSendTest",
       "val": "",
       "common": {
         "name": "Email TestSenden",
@@ -255,7 +255,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.Tankstand_InNachricht",
+      "id": "notifications.config.tankLevelInMessage",
       "val": "",
       "common": {
         "name": "Tankstand InNachricht",
@@ -267,7 +267,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.Telegram_Aktiv",
+      "id": "notifications.config.telegramActive",
       "val": "",
       "common": {
         "name": "Telegram Aktiv",
@@ -279,7 +279,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.Telegram_ChatId",
+      "id": "notifications.config.telegramChatId",
       "val": "",
       "common": {
         "name": "Telegram ChatId",
@@ -291,7 +291,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.Telegram_Instanz",
+      "id": "notifications.config.telegramInstance",
       "val": "",
       "common": {
         "name": "Telegram Instanz",
@@ -303,7 +303,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.Telegram_TestSenden",
+      "id": "notifications.config.telegramSendTest",
       "val": "",
       "common": {
         "name": "Telegram TestSenden",
@@ -315,7 +315,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.Telegram_User",
+      "id": "notifications.config.telegramUser",
       "val": "",
       "common": {
         "name": "Telegram User",
@@ -327,7 +327,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.WhatsApp_Aktiv",
+      "id": "notifications.config.whatsAppActive",
       "val": "",
       "common": {
         "name": "WhatsApp Aktiv",
@@ -339,7 +339,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.WhatsApp_Instanz",
+      "id": "notifications.config.whatsAppInstance",
       "val": "",
       "common": {
         "name": "WhatsApp Instanz",
@@ -351,7 +351,7 @@
       }
     },
     {
-      "id": "Nachrichten.Konfig.WhatsApp_TestSenden",
+      "id": "notifications.config.whatsAppSendTest",
       "val": "",
       "common": {
         "name": "WhatsApp TestSenden",
@@ -363,7 +363,7 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.Aktiv",
+      "id": "loopControl.active",
       "val": false,
       "common": {
         "name": "Automatik / Schleifenmodus",
@@ -380,10 +380,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.AktuellesVentil",
+      "id": "loopControl.currentValve",
       "val": "",
       "common": {
-        "name": "AktuellesVentil",
+        "name": "currentValve",
         "type": "string",
         "role": "text",
         "read": true,
@@ -392,10 +392,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.BrunnenpumpePauseSek",
+      "id": "loopControl.wellPumpPauseSec",
       "val": "",
       "common": {
-        "name": "BrunnenpumpePauseSek",
+        "name": "wellPumpPauseSec",
         "type": "string",
         "role": "text",
         "read": true,
@@ -404,10 +404,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.GesamtzeitAnzeige",
+      "id": "loopControl.totalTimeDisplay",
       "val": "",
       "common": {
-        "name": "GesamtzeitAnzeige",
+        "name": "totalTimeDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -416,10 +416,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.GesamtzeitFehler",
+      "id": "loopControl.totalTimeError",
       "val": "",
       "common": {
-        "name": "GesamtzeitFehler",
+        "name": "totalTimeError",
         "type": "string",
         "role": "text",
         "read": true,
@@ -428,10 +428,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.GesamtzeitMaxMin",
+      "id": "loopControl.totalTimeMaxMin",
       "val": "",
       "common": {
-        "name": "GesamtzeitMaxMin",
+        "name": "totalTimeMaxMin",
         "type": "string",
         "role": "text",
         "read": true,
@@ -440,10 +440,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.GesamtzeitSek",
+      "id": "loopControl.totalTimeSec",
       "val": "",
       "common": {
-        "name": "GesamtzeitSek",
+        "name": "totalTimeSec",
         "type": "string",
         "role": "text",
         "read": true,
@@ -452,10 +452,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.Laeuft",
+      "id": "loopControl.running",
       "val": "",
       "common": {
-        "name": "Laeuft",
+        "name": "running",
         "type": "string",
         "role": "text",
         "read": true,
@@ -464,7 +464,7 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.ManuellStart",
+      "id": "loopControl.manualStart",
       "val": false,
       "common": {
         "name": "Schleife manuell starten",
@@ -481,7 +481,7 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.ManuellStopp",
+      "id": "loopControl.manualStop",
       "val": false,
       "common": {
         "name": "Schleife manuell stoppen",
@@ -498,7 +498,7 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.PauseAus",
+      "id": "loopControl.pauseOff",
       "val": false,
       "common": {
         "name": "Schleife Pause aus",
@@ -515,7 +515,7 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.PauseEin",
+      "id": "loopControl.pauseOn",
       "val": false,
       "common": {
         "name": "Schleife Pause ein",
@@ -532,10 +532,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.PauseZwischenSek",
+      "id": "loopControl.pauseBetweenSec",
       "val": "",
       "common": {
-        "name": "PauseZwischenSek",
+        "name": "pauseBetweenSec",
         "type": "string",
         "role": "text",
         "read": true,
@@ -544,7 +544,7 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.PauseZwischenSek_Hinweis",
+      "id": "loopControl.pauseBetweenSecHint",
       "val": "",
       "common": {
         "name": "PauseZwischenSek Hinweis",
@@ -556,7 +556,7 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.Status",
+      "id": "loopControl.Status",
       "val": "",
       "common": {
         "name": "Status",
@@ -568,10 +568,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.Ventil1",
+      "id": "loopControl.valve1",
       "val": "",
       "common": {
-        "name": "Ventil1",
+        "name": "valve1",
         "type": "string",
         "role": "text",
         "read": true,
@@ -580,10 +580,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.Ventil2",
+      "id": "loopControl.valve2",
       "val": "",
       "common": {
-        "name": "Ventil2",
+        "name": "valve2",
         "type": "string",
         "role": "text",
         "read": true,
@@ -592,10 +592,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.Ventil3",
+      "id": "loopControl.valve3",
       "val": "",
       "common": {
-        "name": "Ventil3",
+        "name": "valve3",
         "type": "string",
         "role": "text",
         "read": true,
@@ -604,10 +604,10 @@
       }
     },
     {
-      "id": "SchleifenSteuerung.Ventil4",
+      "id": "loopControl.valve4",
       "val": "",
       "common": {
-        "name": "Ventil4",
+        "name": "valve4",
         "type": "string",
         "role": "text",
         "read": true,
@@ -616,10 +616,10 @@
       }
     },
     {
-      "id": "Steuerung.RegelAktiv",
+      "id": "control.scheduleEnabled",
       "val": "",
       "common": {
-        "name": "RegelAktiv",
+        "name": "scheduleEnabled",
         "type": "string",
         "role": "text",
         "read": true,
@@ -628,7 +628,7 @@
       }
     },
     {
-      "id": "Steuerung.Status",
+      "id": "control.Status",
       "val": "",
       "common": {
         "name": "Status",
@@ -640,10 +640,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Konfig.AnbieterSpeicher",
+      "id": "control.weatherData.config.providerSelection",
       "val": "",
       "common": {
-        "name": "AnbieterSpeicher",
+        "name": "providerSelection",
         "type": "string",
         "role": "text",
         "read": true,
@@ -652,10 +652,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Konfig.OpenMeteoOrt",
+      "id": "control.weatherData.config.openMeteoLocation",
       "val": "",
       "common": {
-        "name": "OpenMeteoOrt",
+        "name": "openMeteoLocation",
         "type": "string",
         "role": "text",
         "read": true,
@@ -664,7 +664,7 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Konfig.Quellpfad_Luftfeuchtigkeit",
+      "id": "control.weatherData.config.sourcePathHumidity",
       "val": "",
       "common": {
         "name": "Quellpfad Luftfeuchtigkeit",
@@ -676,7 +676,7 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Konfig.Quellpfad_Niederschlag_Heute",
+      "id": "control.weatherData.config.sourcePathRainToday",
       "val": "",
       "common": {
         "name": "Quellpfad Niederschlag Heute",
@@ -688,7 +688,7 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Konfig.Quellpfad_Niederschlag_Morgen",
+      "id": "control.weatherData.config.sourcePathRainTomorrow",
       "val": "",
       "common": {
         "name": "Quellpfad Niederschlag Morgen",
@@ -700,7 +700,7 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Konfig.Quellpfad_Standort",
+      "id": "control.weatherData.config.sourcePathLocation",
       "val": "",
       "common": {
         "name": "Quellpfad Standort",
@@ -712,7 +712,7 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Konfig.Quellpfad_Temperatur",
+      "id": "control.weatherData.config.sourcePathTemperature",
       "val": "",
       "common": {
         "name": "Quellpfad Temperatur",
@@ -724,7 +724,7 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Konfig.Wetter_Anbieter",
+      "id": "control.weatherData.config.weatherProvider",
       "val": "",
       "common": {
         "name": "Wetter Anbieter",
@@ -736,10 +736,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Messwerte.Luftfeuchtigkeit",
+      "id": "control.weatherData.measurements.humidity",
       "val": "",
       "common": {
-        "name": "Luftfeuchtigkeit",
+        "name": "humidity",
         "type": "string",
         "role": "text",
         "read": true,
@@ -748,7 +748,7 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Messwerte.Niederschlag_Heute",
+      "id": "control.weatherData.measurements.rainToday",
       "val": "",
       "common": {
         "name": "Niederschlag Heute",
@@ -760,7 +760,7 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Messwerte.Niederschlag_Morgen",
+      "id": "control.weatherData.measurements.rainTomorrow",
       "val": "",
       "common": {
         "name": "Niederschlag Morgen",
@@ -772,10 +772,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Messwerte.Standort",
+      "id": "control.weatherData.measurements.location",
       "val": "",
       "common": {
-        "name": "Standort",
+        "name": "location",
         "type": "string",
         "role": "text",
         "read": true,
@@ -784,10 +784,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Messwerte.Temperatur",
+      "id": "control.weatherData.measurements.temperature",
       "val": "",
       "common": {
-        "name": "Temperatur",
+        "name": "temperature",
         "type": "string",
         "role": "text",
         "read": true,
@@ -796,10 +796,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.FeuchtigkeitAktiv",
+      "id": "control.weatherData.threshold.humidityActive",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitAktiv",
+        "name": "humidityActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -808,10 +808,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.FeuchtigkeitWert",
+      "id": "control.weatherData.threshold.humidityValue",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitWert",
+        "name": "humidityValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -820,10 +820,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.NiederschlagHeuteAktiv",
+      "id": "control.weatherData.threshold.rainTodayActive",
       "val": "",
       "common": {
-        "name": "NiederschlagHeuteAktiv",
+        "name": "rainTodayActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -832,10 +832,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.NiederschlagHeuteWert",
+      "id": "control.weatherData.threshold.rainTodayValue",
       "val": "",
       "common": {
-        "name": "NiederschlagHeuteWert",
+        "name": "rainTodayValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -844,10 +844,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.NiederschlagMorgenAktiv",
+      "id": "control.weatherData.threshold.rainTomorrowActive",
       "val": "",
       "common": {
-        "name": "NiederschlagMorgenAktiv",
+        "name": "rainTomorrowActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -856,10 +856,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.NiederschlagMorgenWert",
+      "id": "control.weatherData.threshold.rainTomorrowValue",
       "val": "",
       "common": {
-        "name": "NiederschlagMorgenWert",
+        "name": "rainTomorrowValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -868,10 +868,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.TemperaturAktiv",
+      "id": "control.weatherData.threshold.temperatureActive",
       "val": "",
       "common": {
-        "name": "TemperaturAktiv",
+        "name": "temperatureActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -880,10 +880,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.TemperaturWert",
+      "id": "control.weatherData.threshold.temperatureValue",
       "val": "",
       "common": {
-        "name": "TemperaturWert",
+        "name": "temperatureValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -892,10 +892,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.Ueberschritten",
+      "id": "control.weatherData.threshold.exceeded",
       "val": "",
       "common": {
-        "name": "Ueberschritten",
+        "name": "exceeded",
         "type": "string",
         "role": "text",
         "read": true,
@@ -904,10 +904,10 @@
       }
     },
     {
-      "id": "Steuerung.Wetterdaten.Schwelle.Vergleich",
+      "id": "control.weatherData.threshold.comparison",
       "val": "",
       "common": {
-        "name": "Vergleich",
+        "name": "comparison",
         "type": "string",
         "role": "text",
         "read": true,
@@ -916,10 +916,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitmodus",
+      "id": "control.timeMode",
       "val": "",
       "common": {
-        "name": "Zeitmodus",
+        "name": "timeMode",
         "type": "string",
         "role": "text",
         "read": true,
@@ -928,10 +928,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.Zeit",
+      "id": "control.timer.schedule1.time",
       "val": "",
       "common": {
-        "name": "Schaltzeit1",
+        "name": "schedule1",
         "type": "string",
         "role": "text",
         "read": true,
@@ -940,10 +940,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.Aktiv",
+      "id": "control.timer.schedule1.active",
       "val": "",
       "common": {
-        "name": "Schaltzeit1Aktiv",
+        "name": "schedule1Active",
         "type": "string",
         "role": "text",
         "read": true,
@@ -952,10 +952,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.Anzeige",
+      "id": "control.timer.schedule1.display",
       "val": "",
       "common": {
-        "name": "Schaltzeit1Anzeige",
+        "name": "schedule1Display",
         "type": "string",
         "role": "text",
         "read": true,
@@ -964,7 +964,7 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.Astro",
+      "id": "control.timer.schedule1.Astro",
       "val": "",
       "common": {
         "name": "Schaltzeit1Astro",
@@ -976,10 +976,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.AstroOffset",
+      "id": "control.timer.schedule1.AstroOffset",
       "val": "",
       "common": {
-        "name": "Schaltzeit1AstroOffset",
+        "name": "schedule1AstroOffset",
         "type": "string",
         "role": "text",
         "read": true,
@@ -988,10 +988,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.AstroTyp",
+      "id": "control.timer.schedule1.astroType",
       "val": "",
       "common": {
-        "name": "Schaltzeit1AstroTyp",
+        "name": "schedule1AstroType",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1000,10 +1000,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.TagMo",
+      "id": "control.timer.schedule1.monday",
       "val": "",
       "common": {
-        "name": "TagMo",
+        "name": "monday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1012,10 +1012,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.TagDi",
+      "id": "control.timer.schedule1.tuesday",
       "val": "",
       "common": {
-        "name": "TagDi",
+        "name": "tuesday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1024,10 +1024,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.TagMi",
+      "id": "control.timer.schedule1.wednesday",
       "val": "",
       "common": {
-        "name": "TagMi",
+        "name": "wednesday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1036,10 +1036,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.TagDo",
+      "id": "control.timer.schedule1.thursday",
       "val": "",
       "common": {
-        "name": "TagDo",
+        "name": "thursday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1048,10 +1048,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.TagFr",
+      "id": "control.timer.schedule1.friday",
       "val": "",
       "common": {
-        "name": "TagFr",
+        "name": "friday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1060,10 +1060,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.TagSa",
+      "id": "control.timer.schedule1.saturday",
       "val": "",
       "common": {
-        "name": "TagSa",
+        "name": "saturday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1072,10 +1072,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit1.TagSo",
+      "id": "control.timer.schedule1.sunday",
       "val": "",
       "common": {
-        "name": "TagSo",
+        "name": "sunday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1084,10 +1084,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.Zeit",
+      "id": "control.timer.schedule2.time",
       "val": "",
       "common": {
-        "name": "Schaltzeit2",
+        "name": "schedule2",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1096,10 +1096,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.Aktiv",
+      "id": "control.timer.schedule2.active",
       "val": "",
       "common": {
-        "name": "Schaltzeit2Aktiv",
+        "name": "schedule2Active",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1108,10 +1108,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.Anzeige",
+      "id": "control.timer.schedule2.display",
       "val": "",
       "common": {
-        "name": "Schaltzeit2Anzeige",
+        "name": "schedule2Display",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1120,7 +1120,7 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.Astro",
+      "id": "control.timer.schedule2.Astro",
       "val": "",
       "common": {
         "name": "Schaltzeit2Astro",
@@ -1132,10 +1132,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.AstroOffset",
+      "id": "control.timer.schedule2.AstroOffset",
       "val": "",
       "common": {
-        "name": "Schaltzeit2AstroOffset",
+        "name": "schedule2AstroOffset",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1144,10 +1144,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.AstroTyp",
+      "id": "control.timer.schedule2.astroType",
       "val": "",
       "common": {
-        "name": "Schaltzeit2AstroTyp",
+        "name": "schedule2AstroType",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1156,10 +1156,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.TagMo",
+      "id": "control.timer.schedule2.monday",
       "val": "",
       "common": {
-        "name": "TagMo",
+        "name": "monday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1168,10 +1168,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.TagDi",
+      "id": "control.timer.schedule2.tuesday",
       "val": "",
       "common": {
-        "name": "TagDi",
+        "name": "tuesday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1180,10 +1180,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.TagMi",
+      "id": "control.timer.schedule2.wednesday",
       "val": "",
       "common": {
-        "name": "TagMi",
+        "name": "wednesday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1192,10 +1192,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.TagDo",
+      "id": "control.timer.schedule2.thursday",
       "val": "",
       "common": {
-        "name": "TagDo",
+        "name": "thursday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1204,10 +1204,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.TagFr",
+      "id": "control.timer.schedule2.friday",
       "val": "",
       "common": {
-        "name": "TagFr",
+        "name": "friday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1216,10 +1216,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.TagSa",
+      "id": "control.timer.schedule2.saturday",
       "val": "",
       "common": {
-        "name": "TagSa",
+        "name": "saturday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1228,10 +1228,10 @@
       }
     },
     {
-      "id": "Steuerung.Zeitschaltuhr.Schaltzeit2.TagSo",
+      "id": "control.timer.schedule2.sunday",
       "val": "",
       "common": {
-        "name": "TagSo",
+        "name": "sunday",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1240,10 +1240,10 @@
       }
     },
     {
-      "id": "Steuerung.ZeitschaltuhrAusgeloest",
+      "id": "control.timerTriggered",
       "val": "",
       "common": {
-        "name": "ZeitschaltuhrAusgeloest",
+        "name": "timerTriggered",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1252,10 +1252,10 @@
       }
     },
     {
-      "id": "Steuerung.ZeitschaltuhrLetzteAusloesung",
+      "id": "control.timerLastTrigger",
       "val": "",
       "common": {
-        "name": "ZeitschaltuhrLetzteAusloesung",
+        "name": "timerLastTrigger",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1264,10 +1264,10 @@
       }
     },
     {
-      "id": "Ventil1.Konfig.Aktiviert",
+      "id": "valve1.config.enabled",
       "val": "",
       "common": {
-        "name": "Aktiviert",
+        "name": "enabled",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1276,10 +1276,10 @@
       }
     },
     {
-      "id": "Ventil1.Konfig.Bewaesserungsdauer",
+      "id": "valve1.config.wateringDuration",
       "val": "",
       "common": {
-        "name": "Bewaesserungsdauer",
+        "name": "wateringDuration",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1288,10 +1288,10 @@
       }
     },
     {
-      "id": "Ventil1.Konfig.FeuchtigkeitSensor",
+      "id": "valve1.config.humiditySensor",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitSensor",
+        "name": "humiditySensor",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1300,10 +1300,10 @@
       }
     },
     {
-      "id": "Ventil1.Konfig.Temperatursensor",
+      "id": "valve1.config.temperatureSensor",
       "val": "",
       "common": {
-        "name": "Temperatursensor",
+        "name": "temperatureSensor",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1312,10 +1312,10 @@
       }
     },
     {
-      "id": "Ventil1.Konfig.Ventil1Ausgang",
+      "id": "valve1.config.valve1Output",
       "val": "",
       "common": {
-        "name": "Ventil1Ausgang",
+        "name": "valve1Output",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1324,10 +1324,10 @@
       }
     },
     {
-      "id": "Ventil1.Konfig.Wiederholungen",
+      "id": "valve1.config.repetitions",
       "val": "",
       "common": {
-        "name": "Wiederholungen",
+        "name": "repetitions",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1336,10 +1336,10 @@
       }
     },
     {
-      "id": "Ventil1.Messwerte.ExternTempAnzeige",
+      "id": "valve1.measurements.externalTemperatureDisplay",
       "val": "",
       "common": {
-        "name": "ExternTempAnzeige",
+        "name": "externalTemperatureDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1348,10 +1348,10 @@
       }
     },
     {
-      "id": "Ventil1.Messwerte.FeuchtigkeitAnzeige",
+      "id": "valve1.measurements.humidityDisplay",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitAnzeige",
+        "name": "humidityDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1360,10 +1360,10 @@
       }
     },
     {
-      "id": "Ventil1.Messwerte.LetzteBewaesserung",
+      "id": "valve1.measurements.lastWatering",
       "val": "",
       "common": {
-        "name": "LetzteBewaesserung",
+        "name": "lastWatering",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1372,10 +1372,10 @@
       }
     },
     {
-      "id": "Ventil1.Schwelle.FeuchtigkeitAktiv",
+      "id": "valve1.threshold.humidityActive",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitAktiv",
+        "name": "humidityActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1384,10 +1384,10 @@
       }
     },
     {
-      "id": "Ventil1.Schwelle.FeuchtigkeitWert",
+      "id": "valve1.threshold.humidityValue",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitWert",
+        "name": "humidityValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1396,10 +1396,10 @@
       }
     },
     {
-      "id": "Ventil1.Schwelle.TemperaturAktiv",
+      "id": "valve1.threshold.temperatureActive",
       "val": "",
       "common": {
-        "name": "TemperaturAktiv",
+        "name": "temperatureActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1408,10 +1408,10 @@
       }
     },
     {
-      "id": "Ventil1.Schwelle.TemperaturWert",
+      "id": "valve1.threshold.temperatureValue",
       "val": "",
       "common": {
-        "name": "TemperaturWert",
+        "name": "temperatureValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1420,10 +1420,10 @@
       }
     },
     {
-      "id": "Ventil1.Schwelle.Ueberschritten",
+      "id": "valve1.threshold.exceeded",
       "val": "",
       "common": {
-        "name": "Ueberschritten",
+        "name": "exceeded",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1432,10 +1432,10 @@
       }
     },
     {
-      "id": "Ventil1.Schwelle.Vergleich",
+      "id": "valve1.threshold.comparison",
       "val": "",
       "common": {
-        "name": "Vergleich",
+        "name": "comparison",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1444,10 +1444,10 @@
       }
     },
     {
-      "id": "Ventil1.Steuerung.Aktiv",
+      "id": "valve1.control.active",
       "val": "",
       "common": {
-        "name": "Aktiv",
+        "name": "active",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1456,7 +1456,7 @@
       }
     },
     {
-      "id": "Ventil1.Steuerung.Pause",
+      "id": "valve1.control.Pause",
       "val": "",
       "common": {
         "name": "Pause",
@@ -1468,10 +1468,10 @@
       }
     },
     {
-      "id": "Ventil1.Steuerung.Restzeit",
+      "id": "valve1.control.remainingTime",
       "val": "",
       "common": {
-        "name": "Restzeit",
+        "name": "remainingTime",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1480,10 +1480,10 @@
       }
     },
     {
-      "id": "Ventil1.Steuerung.RestzeitAnzeige",
+      "id": "valve1.control.remainingTimeDisplay",
       "val": "",
       "common": {
-        "name": "RestzeitAnzeige",
+        "name": "remainingTimeDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1492,10 +1492,10 @@
       }
     },
     {
-      "id": "Ventil1.Steuerung.SchwelleSperre",
+      "id": "valve1.control.thresholdLock",
       "val": "",
       "common": {
-        "name": "SchwelleSperre",
+        "name": "thresholdLock",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1504,7 +1504,7 @@
       }
     },
     {
-      "id": "Ventil1.Steuerung.Ventil1_AusAn",
+      "id": "valve1.control.valve1OffOn",
       "val": "",
       "common": {
         "name": "Ventil1 AusAn",
@@ -1516,10 +1516,10 @@
       }
     },
     {
-      "id": "Ventil1.Steuerung.WiederholungenAktuel",
+      "id": "valve1.control.currentRepetitions",
       "val": "",
       "common": {
-        "name": "WiederholungenAktuel",
+        "name": "currentRepetitions",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1528,10 +1528,10 @@
       }
     },
     {
-      "id": "Ventil1.Steuerung.Zustand",
+      "id": "valve1.control.state",
       "val": "",
       "common": {
-        "name": "Zustand",
+        "name": "state",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1540,10 +1540,10 @@
       }
     },
     {
-      "id": "Ventil2.Konfig.Aktiviert",
+      "id": "valve2.config.enabled",
       "val": "",
       "common": {
-        "name": "Aktiviert",
+        "name": "enabled",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1552,10 +1552,10 @@
       }
     },
     {
-      "id": "Ventil2.Konfig.Bewaesserungsdauer",
+      "id": "valve2.config.wateringDuration",
       "val": "",
       "common": {
-        "name": "Bewaesserungsdauer",
+        "name": "wateringDuration",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1564,10 +1564,10 @@
       }
     },
     {
-      "id": "Ventil2.Konfig.FeuchtigkeitSensor",
+      "id": "valve2.config.humiditySensor",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitSensor",
+        "name": "humiditySensor",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1576,10 +1576,10 @@
       }
     },
     {
-      "id": "Ventil2.Konfig.Temperatursensor",
+      "id": "valve2.config.temperatureSensor",
       "val": "",
       "common": {
-        "name": "Temperatursensor",
+        "name": "temperatureSensor",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1588,10 +1588,10 @@
       }
     },
     {
-      "id": "Ventil2.Konfig.Ventil2Ausgang",
+      "id": "valve2.config.valve2Output",
       "val": "",
       "common": {
-        "name": "Ventil2Ausgang",
+        "name": "valve2Output",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1600,10 +1600,10 @@
       }
     },
     {
-      "id": "Ventil2.Konfig.Wiederholungen",
+      "id": "valve2.config.repetitions",
       "val": "",
       "common": {
-        "name": "Wiederholungen",
+        "name": "repetitions",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1612,10 +1612,10 @@
       }
     },
     {
-      "id": "Ventil2.Messwerte.ExternTempAnzeige",
+      "id": "valve2.measurements.externalTemperatureDisplay",
       "val": "",
       "common": {
-        "name": "ExternTempAnzeige",
+        "name": "externalTemperatureDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1624,10 +1624,10 @@
       }
     },
     {
-      "id": "Ventil2.Messwerte.FeuchtigkeitAnzeige",
+      "id": "valve2.measurements.humidityDisplay",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitAnzeige",
+        "name": "humidityDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1636,10 +1636,10 @@
       }
     },
     {
-      "id": "Ventil2.Messwerte.LetzteBewaesserung",
+      "id": "valve2.measurements.lastWatering",
       "val": "",
       "common": {
-        "name": "LetzteBewaesserung",
+        "name": "lastWatering",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1648,10 +1648,10 @@
       }
     },
     {
-      "id": "Ventil2.Schwelle.FeuchtigkeitAktiv",
+      "id": "valve2.threshold.humidityActive",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitAktiv",
+        "name": "humidityActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1660,10 +1660,10 @@
       }
     },
     {
-      "id": "Ventil2.Schwelle.FeuchtigkeitWert",
+      "id": "valve2.threshold.humidityValue",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitWert",
+        "name": "humidityValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1672,10 +1672,10 @@
       }
     },
     {
-      "id": "Ventil2.Schwelle.TemperaturAktiv",
+      "id": "valve2.threshold.temperatureActive",
       "val": "",
       "common": {
-        "name": "TemperaturAktiv",
+        "name": "temperatureActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1684,10 +1684,10 @@
       }
     },
     {
-      "id": "Ventil2.Schwelle.TemperaturWert",
+      "id": "valve2.threshold.temperatureValue",
       "val": "",
       "common": {
-        "name": "TemperaturWert",
+        "name": "temperatureValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1696,10 +1696,10 @@
       }
     },
     {
-      "id": "Ventil2.Schwelle.Ueberschritten",
+      "id": "valve2.threshold.exceeded",
       "val": "",
       "common": {
-        "name": "Ueberschritten",
+        "name": "exceeded",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1708,10 +1708,10 @@
       }
     },
     {
-      "id": "Ventil2.Schwelle.Vergleich",
+      "id": "valve2.threshold.comparison",
       "val": "",
       "common": {
-        "name": "Vergleich",
+        "name": "comparison",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1720,10 +1720,10 @@
       }
     },
     {
-      "id": "Ventil2.Steuerung.Aktiv",
+      "id": "valve2.control.active",
       "val": "",
       "common": {
-        "name": "Aktiv",
+        "name": "active",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1732,7 +1732,7 @@
       }
     },
     {
-      "id": "Ventil2.Steuerung.Pause",
+      "id": "valve2.control.Pause",
       "val": "",
       "common": {
         "name": "Pause",
@@ -1744,10 +1744,10 @@
       }
     },
     {
-      "id": "Ventil2.Steuerung.Restzeit",
+      "id": "valve2.control.remainingTime",
       "val": "",
       "common": {
-        "name": "Restzeit",
+        "name": "remainingTime",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1756,10 +1756,10 @@
       }
     },
     {
-      "id": "Ventil2.Steuerung.RestzeitAnzeige",
+      "id": "valve2.control.remainingTimeDisplay",
       "val": "",
       "common": {
-        "name": "RestzeitAnzeige",
+        "name": "remainingTimeDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1768,10 +1768,10 @@
       }
     },
     {
-      "id": "Ventil2.Steuerung.SchwelleSperre",
+      "id": "valve2.control.thresholdLock",
       "val": "",
       "common": {
-        "name": "SchwelleSperre",
+        "name": "thresholdLock",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1780,7 +1780,7 @@
       }
     },
     {
-      "id": "Ventil2.Steuerung.Ventil2_AusAn",
+      "id": "valve2.control.valve2OffOn",
       "val": "",
       "common": {
         "name": "Ventil2 AusAn",
@@ -1792,10 +1792,10 @@
       }
     },
     {
-      "id": "Ventil2.Steuerung.WiederholungenAktuel",
+      "id": "valve2.control.currentRepetitions",
       "val": "",
       "common": {
-        "name": "WiederholungenAktuel",
+        "name": "currentRepetitions",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1804,10 +1804,10 @@
       }
     },
     {
-      "id": "Ventil2.Steuerung.Zustand",
+      "id": "valve2.control.state",
       "val": "",
       "common": {
-        "name": "Zustand",
+        "name": "state",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1816,10 +1816,10 @@
       }
     },
     {
-      "id": "Ventil3.Konfig.Aktiviert",
+      "id": "valve3.config.enabled",
       "val": "",
       "common": {
-        "name": "Aktiviert",
+        "name": "enabled",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1828,10 +1828,10 @@
       }
     },
     {
-      "id": "Ventil3.Konfig.Bewaesserungsdauer",
+      "id": "valve3.config.wateringDuration",
       "val": "",
       "common": {
-        "name": "Bewaesserungsdauer",
+        "name": "wateringDuration",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1840,10 +1840,10 @@
       }
     },
     {
-      "id": "Ventil3.Konfig.FeuchtigkeitSensor",
+      "id": "valve3.config.humiditySensor",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitSensor",
+        "name": "humiditySensor",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1852,10 +1852,10 @@
       }
     },
     {
-      "id": "Ventil3.Konfig.Temperatursensor",
+      "id": "valve3.config.temperatureSensor",
       "val": "",
       "common": {
-        "name": "Temperatursensor",
+        "name": "temperatureSensor",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1864,10 +1864,10 @@
       }
     },
     {
-      "id": "Ventil3.Konfig.Ventil3Ausgang",
+      "id": "valve3.config.valve3Output",
       "val": "",
       "common": {
-        "name": "Ventil3Ausgang",
+        "name": "valve3Output",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1876,10 +1876,10 @@
       }
     },
     {
-      "id": "Ventil3.Konfig.Wiederholungen",
+      "id": "valve3.config.repetitions",
       "val": "",
       "common": {
-        "name": "Wiederholungen",
+        "name": "repetitions",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1888,10 +1888,10 @@
       }
     },
     {
-      "id": "Ventil3.Messwerte.ExternTempAnzeige",
+      "id": "valve3.measurements.externalTemperatureDisplay",
       "val": "",
       "common": {
-        "name": "ExternTempAnzeige",
+        "name": "externalTemperatureDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1900,10 +1900,10 @@
       }
     },
     {
-      "id": "Ventil3.Messwerte.FeuchtigkeitAnzeige",
+      "id": "valve3.measurements.humidityDisplay",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitAnzeige",
+        "name": "humidityDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1912,10 +1912,10 @@
       }
     },
     {
-      "id": "Ventil3.Messwerte.LetzteBewaesserung",
+      "id": "valve3.measurements.lastWatering",
       "val": "",
       "common": {
-        "name": "LetzteBewaesserung",
+        "name": "lastWatering",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1924,10 +1924,10 @@
       }
     },
     {
-      "id": "Ventil3.Schwelle.FeuchtigkeitAktiv",
+      "id": "valve3.threshold.humidityActive",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitAktiv",
+        "name": "humidityActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1936,10 +1936,10 @@
       }
     },
     {
-      "id": "Ventil3.Schwelle.FeuchtigkeitWert",
+      "id": "valve3.threshold.humidityValue",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitWert",
+        "name": "humidityValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1948,10 +1948,10 @@
       }
     },
     {
-      "id": "Ventil3.Schwelle.TemperaturAktiv",
+      "id": "valve3.threshold.temperatureActive",
       "val": "",
       "common": {
-        "name": "TemperaturAktiv",
+        "name": "temperatureActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1960,10 +1960,10 @@
       }
     },
     {
-      "id": "Ventil3.Schwelle.TemperaturWert",
+      "id": "valve3.threshold.temperatureValue",
       "val": "",
       "common": {
-        "name": "TemperaturWert",
+        "name": "temperatureValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1972,10 +1972,10 @@
       }
     },
     {
-      "id": "Ventil3.Schwelle.Ueberschritten",
+      "id": "valve3.threshold.exceeded",
       "val": "",
       "common": {
-        "name": "Ueberschritten",
+        "name": "exceeded",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1984,10 +1984,10 @@
       }
     },
     {
-      "id": "Ventil3.Schwelle.Vergleich",
+      "id": "valve3.threshold.comparison",
       "val": "",
       "common": {
-        "name": "Vergleich",
+        "name": "comparison",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1996,10 +1996,10 @@
       }
     },
     {
-      "id": "Ventil3.Steuerung.Aktiv",
+      "id": "valve3.control.active",
       "val": "",
       "common": {
-        "name": "Aktiv",
+        "name": "active",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2008,7 +2008,7 @@
       }
     },
     {
-      "id": "Ventil3.Steuerung.Pause",
+      "id": "valve3.control.Pause",
       "val": "",
       "common": {
         "name": "Pause",
@@ -2020,10 +2020,10 @@
       }
     },
     {
-      "id": "Ventil3.Steuerung.Restzeit",
+      "id": "valve3.control.remainingTime",
       "val": "",
       "common": {
-        "name": "Restzeit",
+        "name": "remainingTime",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2032,10 +2032,10 @@
       }
     },
     {
-      "id": "Ventil3.Steuerung.RestzeitAnzeige",
+      "id": "valve3.control.remainingTimeDisplay",
       "val": "",
       "common": {
-        "name": "RestzeitAnzeige",
+        "name": "remainingTimeDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2044,10 +2044,10 @@
       }
     },
     {
-      "id": "Ventil3.Steuerung.SchwelleSperre",
+      "id": "valve3.control.thresholdLock",
       "val": "",
       "common": {
-        "name": "SchwelleSperre",
+        "name": "thresholdLock",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2056,7 +2056,7 @@
       }
     },
     {
-      "id": "Ventil3.Steuerung.Ventil3_AusAn",
+      "id": "valve3.control.valve3OffOn",
       "val": "",
       "common": {
         "name": "Ventil3 AusAn",
@@ -2068,10 +2068,10 @@
       }
     },
     {
-      "id": "Ventil3.Steuerung.WiederholungenAktuel",
+      "id": "valve3.control.currentRepetitions",
       "val": "",
       "common": {
-        "name": "WiederholungenAktuel",
+        "name": "currentRepetitions",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2080,10 +2080,10 @@
       }
     },
     {
-      "id": "Ventil3.Steuerung.Zustand",
+      "id": "valve3.control.state",
       "val": "",
       "common": {
-        "name": "Zustand",
+        "name": "state",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2092,10 +2092,10 @@
       }
     },
     {
-      "id": "Ventil4.Konfig.Aktiviert",
+      "id": "valve4.config.enabled",
       "val": "",
       "common": {
-        "name": "Aktiviert",
+        "name": "enabled",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2104,10 +2104,10 @@
       }
     },
     {
-      "id": "Ventil4.Konfig.Bewaesserungsdauer",
+      "id": "valve4.config.wateringDuration",
       "val": "",
       "common": {
-        "name": "Bewaesserungsdauer",
+        "name": "wateringDuration",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2116,10 +2116,10 @@
       }
     },
     {
-      "id": "Ventil4.Konfig.FeuchtigkeitSensor",
+      "id": "valve4.config.humiditySensor",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitSensor",
+        "name": "humiditySensor",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2128,10 +2128,10 @@
       }
     },
     {
-      "id": "Ventil4.Konfig.Temperatursensor",
+      "id": "valve4.config.temperatureSensor",
       "val": "",
       "common": {
-        "name": "Temperatursensor",
+        "name": "temperatureSensor",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2140,10 +2140,10 @@
       }
     },
     {
-      "id": "Ventil4.Konfig.Ventil4Ausgang",
+      "id": "valve4.config.valve4Output",
       "val": "",
       "common": {
-        "name": "Ventil4Ausgang",
+        "name": "valve4Output",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2152,10 +2152,10 @@
       }
     },
     {
-      "id": "Ventil4.Konfig.Wiederholungen",
+      "id": "valve4.config.repetitions",
       "val": "",
       "common": {
-        "name": "Wiederholungen",
+        "name": "repetitions",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2164,10 +2164,10 @@
       }
     },
     {
-      "id": "Ventil4.Messwerte.ExternTempAnzeige",
+      "id": "valve4.measurements.externalTemperatureDisplay",
       "val": "",
       "common": {
-        "name": "ExternTempAnzeige",
+        "name": "externalTemperatureDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2176,10 +2176,10 @@
       }
     },
     {
-      "id": "Ventil4.Messwerte.FeuchtigkeitAnzeige",
+      "id": "valve4.measurements.humidityDisplay",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitAnzeige",
+        "name": "humidityDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2188,10 +2188,10 @@
       }
     },
     {
-      "id": "Ventil4.Messwerte.LetzteBewaesserung",
+      "id": "valve4.measurements.lastWatering",
       "val": "",
       "common": {
-        "name": "LetzteBewaesserung",
+        "name": "lastWatering",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2200,10 +2200,10 @@
       }
     },
     {
-      "id": "Ventil4.Schwelle.FeuchtigkeitAktiv",
+      "id": "valve4.threshold.humidityActive",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitAktiv",
+        "name": "humidityActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2212,10 +2212,10 @@
       }
     },
     {
-      "id": "Ventil4.Schwelle.FeuchtigkeitWert",
+      "id": "valve4.threshold.humidityValue",
       "val": "",
       "common": {
-        "name": "FeuchtigkeitWert",
+        "name": "humidityValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2224,10 +2224,10 @@
       }
     },
     {
-      "id": "Ventil4.Schwelle.TemperaturAktiv",
+      "id": "valve4.threshold.temperatureActive",
       "val": "",
       "common": {
-        "name": "TemperaturAktiv",
+        "name": "temperatureActive",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2236,10 +2236,10 @@
       }
     },
     {
-      "id": "Ventil4.Schwelle.TemperaturWert",
+      "id": "valve4.threshold.temperatureValue",
       "val": "",
       "common": {
-        "name": "TemperaturWert",
+        "name": "temperatureValue",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2248,10 +2248,10 @@
       }
     },
     {
-      "id": "Ventil4.Schwelle.Ueberschritten",
+      "id": "valve4.threshold.exceeded",
       "val": "",
       "common": {
-        "name": "Ueberschritten",
+        "name": "exceeded",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2260,10 +2260,10 @@
       }
     },
     {
-      "id": "Ventil4.Schwelle.Vergleich",
+      "id": "valve4.threshold.comparison",
       "val": "",
       "common": {
-        "name": "Vergleich",
+        "name": "comparison",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2272,10 +2272,10 @@
       }
     },
     {
-      "id": "Ventil4.Steuerung.Aktiv",
+      "id": "valve4.control.active",
       "val": "",
       "common": {
-        "name": "Aktiv",
+        "name": "active",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2284,7 +2284,7 @@
       }
     },
     {
-      "id": "Ventil4.Steuerung.Pause",
+      "id": "valve4.control.Pause",
       "val": "",
       "common": {
         "name": "Pause",
@@ -2296,10 +2296,10 @@
       }
     },
     {
-      "id": "Ventil4.Steuerung.Restzeit",
+      "id": "valve4.control.remainingTime",
       "val": "",
       "common": {
-        "name": "Restzeit",
+        "name": "remainingTime",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2308,10 +2308,10 @@
       }
     },
     {
-      "id": "Ventil4.Steuerung.RestzeitAnzeige",
+      "id": "valve4.control.remainingTimeDisplay",
       "val": "",
       "common": {
-        "name": "RestzeitAnzeige",
+        "name": "remainingTimeDisplay",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2320,10 +2320,10 @@
       }
     },
     {
-      "id": "Ventil4.Steuerung.SchwelleSperre",
+      "id": "valve4.control.thresholdLock",
       "val": "",
       "common": {
-        "name": "SchwelleSperre",
+        "name": "thresholdLock",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2332,7 +2332,7 @@
       }
     },
     {
-      "id": "Ventil4.Steuerung.Ventil4_AusAn",
+      "id": "valve4.control.valve4OffOn",
       "val": "",
       "common": {
         "name": "Ventil4 AusAn",
@@ -2344,10 +2344,10 @@
       }
     },
     {
-      "id": "Ventil4.Steuerung.WiederholungenAktuel",
+      "id": "valve4.control.currentRepetitions",
       "val": "",
       "common": {
-        "name": "WiederholungenAktuel",
+        "name": "currentRepetitions",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2356,10 +2356,10 @@
       }
     },
     {
-      "id": "Ventil4.Steuerung.Zustand",
+      "id": "valve4.control.state",
       "val": "",
       "common": {
-        "name": "Zustand",
+        "name": "state",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2368,7 +2368,7 @@
       }
     },
     {
-      "id": "WassertankSteuerung.Anzeigen.Status",
+      "id": "waterTankControl.displays.Status",
       "val": "",
       "common": {
         "name": "Status",
@@ -2380,7 +2380,7 @@
       }
     },
     {
-      "id": "WassertankSteuerung.Anzeigen.TankIstwert_Anzeige",
+      "id": "waterTankControl.displays.tankActualValueDisplay",
       "val": "",
       "common": {
         "name": "TankIstwert Anzeige",
@@ -2392,7 +2392,7 @@
       }
     },
     {
-      "id": "WassertankSteuerung.Anzeigen.Tank_oben_Soll",
+      "id": "waterTankControl.displays.tankUpperTarget",
       "val": "",
       "common": {
         "name": "Tank oben Soll",
@@ -2404,7 +2404,7 @@
       }
     },
     {
-      "id": "WassertankSteuerung.Anzeigen.Tank_unten_Soll",
+      "id": "waterTankControl.displays.tankLowerTarget",
       "val": "",
       "common": {
         "name": "Tank unten Soll",
@@ -2416,10 +2416,10 @@
       }
     },
     {
-      "id": "WassertankSteuerung.Konfig.Brunnenpumpe",
+      "id": "waterTankControl.config.wellPump",
       "val": "",
       "common": {
-        "name": "Brunnenpumpe",
+        "name": "wellPump",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2428,10 +2428,10 @@
       }
     },
     {
-      "id": "WassertankSteuerung.Konfig.ManuellPumpe",
+      "id": "waterTankControl.config.manualPump",
       "val": "",
       "common": {
-        "name": "ManuellPumpe",
+        "name": "manualPump",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2440,7 +2440,7 @@
       }
     },
     {
-      "id": "WassertankSteuerung.Konfig.Tank_Obene_Schalter",
+      "id": "waterTankControl.config.tankUpperSwitch",
       "val": "",
       "common": {
         "name": "Tank Obene Schalter",
@@ -2452,7 +2452,7 @@
       }
     },
     {
-      "id": "WassertankSteuerung.Konfig.Tank_Untere_Schalter",
+      "id": "waterTankControl.config.tankLowerSwitch",
       "val": "",
       "common": {
         "name": "Tank Untere Schalter",
@@ -2464,7 +2464,7 @@
       }
     },
     {
-      "id": "WassertankSteuerung.Konfig.Tank_Wert_Aktuel",
+      "id": "waterTankControl.config.tankCurrentValue",
       "val": "",
       "common": {
         "name": "Tank Wert Aktuel",

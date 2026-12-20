@@ -4,10 +4,10 @@ updates:
   - package-ecosystem: npm
     directory: "/"
     schedule:
-      interval: monthly
-      time: "00:06"
+      interval: cron
+      cronjob: "17 5 1 * *"
       timezone: Europe/Berlin
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 15
     assignees:
       - Jochen-Lip
     versioning-strategy: increase
@@ -20,9 +20,9 @@ updates:
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: monthly
-      time: "00:06"
+      interval: cron
+      cronjob: "43 5 1 * *"
       timezone: Europe/Berlin
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 15
     assignees:
       - Jochen-Lip

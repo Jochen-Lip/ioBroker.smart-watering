@@ -8,7 +8,7 @@
                 bwVentilModeLoaded = false;
                 return;
             }
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.SchleifenSteuerung.Aktiv', function (e2, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.loopControl.active', function (e2, state) {
                 if (e2 || !state || !Object.prototype.hasOwnProperty.call(state, 'val')) {
                     bwVentilModeLoaded = false;
                     return;
@@ -65,7 +65,7 @@
         if (nr < 1) {
             nr = ventilIdentityNr(row, table);
         }
-        var kanal = nr ? (BW_ADAPTER_NS + '.Ventil' + nr) : '';
+        var kanal = nr ? (BW_ADAPTER_NS + '.valve' + nr) : '';
         if (raw && raw !== kanal) {
             return raw;
         }
@@ -117,11 +117,11 @@
     var bwWartungAt = 0;
 
     function wartungStateId(nr) {
-        return ventilDpId(nr, 'Konfig.Wartung');
+        return ventilDpId(nr, 'config.maintenance');
     }
 
     function wartungTabStateId(nr) {
-        return ventilDpId(nr, 'Konfig.InWartung');
+        return ventilDpId(nr, 'config.underMaintenance');
     }
 
     function stateIstAn(state) {
@@ -139,11 +139,11 @@
     }
 
     function parallelStateId(nr) {
-        return ventilDpId(nr, 'Konfig.Parallel');
+        return ventilDpId(nr, 'config.Parallel');
     }
 
     function parallelVentileStateId(nr) {
-        return ventilDpId(nr, 'Konfig.ParallelVentile');
+        return ventilDpId(nr, 'config.parallelValves');
     }
 
     function ensureWartungState(socket, nr, done) {
@@ -347,11 +347,11 @@
     var bwSpuelCache = {};
 
     function spuelStateId(nr) {
-        return ventilDpId(nr, 'Konfig.Spuelbetrieb');
+        return ventilDpId(nr, 'config.flushMode');
     }
 
     function sicherheitStateId(nr) {
-        return ventilDpId(nr, 'Schwelle.WasserAktiv');
+        return ventilDpId(nr, 'threshold.waterActive');
     }
 
     function ensureSpuelState(socket, nr, done) {
@@ -447,7 +447,7 @@
                     });
                     return;
                 }
-                setStateViaAdmin(socket, BW_ADAPTER_NS + '.Wartung.Direkt', oid + '\t' + (an ? '1' : '0'), function (err) {
+                setStateViaAdmin(socket, BW_ADAPTER_NS + '.maintenance.direct', oid + '\t' + (an ? '1' : '0'), function (err) {
                     if (done) {
                         done(err || null);
                     }
@@ -458,7 +458,7 @@
                 senden(oid);
                 return;
             }
-            getStateViaAdmin(socket, ventilDpId(nr, 'Konfig.Ventil' + nr + 'Ausgang'), function (err, state) {
+            getStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Ausgang'), function (err, state) {
                 var id = !err && state && state.val != null ? String(state.val).trim() : '';
                 senden(id);
             });
@@ -675,7 +675,7 @@
         var input = cell ? cell.querySelector('input, .MuiInputBase-input') : null;
         var name = input ? String(input.value || '').trim() : '';
         if (!name) {
-            name = 'Ventil' + nr;
+            name = 'valve' + nr;
         }
         return name;
     }
@@ -849,7 +849,7 @@
                         break;
                     }
                 }
-                namen.push(partner ? tab1VentilName(partner.row, table, pnr) : ('Ventil' + pnr));
+                namen.push(partner ? tab1VentilName(partner.row, table, pnr) : ('valve' + pnr));
             });
             titel[item.nr] = 'Parallelbetrieb: zusammen mit ' + namen.join(', ');
         });
@@ -1478,7 +1478,7 @@
             if (err || !socket) {
                 return;
             }
-            setStateViaAdmin(socket, BW_ADAPTER_NS + '.SchleifenSteuerung.Aktiv', !!zeitOn, function () {});
+            setStateViaAdmin(socket, BW_ADAPTER_NS + '.loopControl.active', !!zeitOn, function () {});
             if (!zeitOn) {
                 return;
             }
@@ -1583,7 +1583,7 @@
             }
             var wochentagCell = tab2 ? getWochentagCell(row, table) : null;
             var astroCell = tab2 ? getAstroCell(row, table) : null;
-            var zeitCell = tab2 ? getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt']) : null;
+            var zeitCell = tab2 ? getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']) : null;
             row.querySelectorAll(':scope > .MuiTableCell-root:not(:last-child), :scope > td:not(:last-child)').forEach(function (cell) {
                 cell.querySelectorAll('.MuiButton-root, .MuiIconButton-root').forEach(function (btn) {
                     if (tab2 && wochentagCell && wochentagCell.contains(btn)) {
@@ -1645,7 +1645,7 @@
             return 0;
         }
         var html = ch.innerHTML || '';
-        var m = html.match(/Ventil([1-4])\./);
+        var m = html.match(/valve([1-4])\./);
         if (m) {
             return parseInt(m[1], 10);
         }
@@ -1658,7 +1658,7 @@
             if (lt.length > 100) {
                 continue;
             }
-            hm = lt.match(/^Ventil\s+([1-4])\s+[–\-]\s+Bew/i) ||
+            hm = lt.match(/^valve\s+([1-4])\s+[–\-]\s+Bew/i) ||
                 lt.match(/^Valve\s+([1-4])\s+[–\-]\s+water/i);
             if (hm) {
                 return parseInt(hm[1], 10);

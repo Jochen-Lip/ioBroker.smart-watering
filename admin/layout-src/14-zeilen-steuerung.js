@@ -303,7 +303,7 @@
 
     function readRowDataFromDom(row, table) {
         var data = { enabled: false, sprinkleName: "", zeit: "", name: "", wochentag: "" };
-        var enabledCell = getCellByHeader(row, table, ["Aktiv", "Active"]);
+        var enabledCell = getCellByHeader(row, table, ["active", "Active"]);
         if (enabledCell) {
             if (isTab2VentilTable(table)) {
                 var cbTab2 = enabledCell.querySelector("input[type=\"checkbox\"]");
@@ -321,8 +321,8 @@
             }
         }
         var nameCell = isTab2VentilTable(table)
-            ? getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt'])
-            : getCellByHeader(row, table, ["Name", "Zeit"]);
+            ? getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt'])
+            : getCellByHeader(row, table, ["Name", "time"]);
         if (nameCell) {
             var nameInput = nameCell.querySelector("input, .MuiInputBase-input");
             if (nameInput) {
@@ -344,8 +344,8 @@
 
     function writeRowDataToDom(row, table, data) {
         var nameCell = isTab2VentilTable(table)
-            ? getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt'])
-            : getCellByHeader(row, table, ["Name", "Zeit"]);
+            ? getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt'])
+            : getCellByHeader(row, table, ["Name", "time"]);
         if (nameCell) {
             var textVal = isTab2VentilTable(table)
                 ? normalizeTab2ZeitValue(
@@ -384,7 +384,7 @@
                 }
             }
         }
-        var enabledCell = getCellByHeader(row, table, ["Aktiv", "Active"]);
+        var enabledCell = getCellByHeader(row, table, ["active", "Active"]);
         if (enabledCell && data.enabled != null) {
             var toggle = enabledCell.querySelector("[data-bw-active-toggle=\"1\"]");
             var isOn = false;
@@ -408,7 +408,7 @@
         }
         if (isTab2VentilTable(table)) {
             applyTab2ZeitRowHint(row, table, getVentilDataRows(table).indexOf(row));
-            var zeitCellHint = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt']);
+            var zeitCellHint = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
             if (zeitCellHint) {
                 restoreTab2ZeitDraftIfNeeded(
                     zeitCellHint,
@@ -593,7 +593,7 @@
             enabled: false
         });
         if (isTab2VentilTable(table)) {
-            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
             if (cell) {
                 cell.removeAttribute('data-bw-zeit-dp-synced');
                 cell.removeAttribute('data-bw-zeit-dp-value');
@@ -898,7 +898,7 @@
     }
 
     function nachrichtenStateId(suffix) {
-        return BW_ADAPTER_NS + '.Nachrichten.Konfig.' + suffix;
+        return BW_ADAPTER_NS + '.notifications.config.' + suffix;
     }
 
     function writeNachrichtenState(suffix, val) {
@@ -1058,11 +1058,11 @@
                 return;
             }
             var ids = [
-                BW_ADAPTER_NS + '.Steuerung.Status',
-                BW_ADAPTER_NS + '.SchleifenSteuerung.AktuellesVentil',
-                BW_ADAPTER_NS + '.Nachrichten.Anzeigen.Status',
-                BW_ADAPTER_NS + '.Nachrichten.Anzeigen.LetzterVersand',
-                BW_ADAPTER_NS + '.Nachrichten.Anzeigen.LetzteNachricht'
+                BW_ADAPTER_NS + '.control.Status',
+                BW_ADAPTER_NS + '.loopControl.currentValve',
+                BW_ADAPTER_NS + '.notifications.displays.Status',
+                BW_ADAPTER_NS + '.notifications.displays.lastSent',
+                BW_ADAPTER_NS + '.notifications.displays.lastMessage'
             ];
             var left = ids.length;
             var vals = {};
@@ -1356,39 +1356,39 @@
         }
         var dienst = box.getAttribute('data-bw-nachrichten-dienst') || '';
         var dienstNamen = { telegram: 'Telegram', email: 'E-Mail', whatsapp: 'WhatsApp', pushover: 'Pushover' };
-        var stilWert = String(feld('Stil') || 'normal');
+        var stilWert = String(feld('style') || 'normal');
         var stilNamen = { kurz: 'Kurz', normal: 'Normal', ausfuehrlich: 'Ausführlich', auswahl: 'Eigene Auswahl' };
-        var warten = parseInt(feld('WartenSekunden'), 10);
+        var warten = parseInt(feld('waitSeconds'), 10);
         if (!Number.isFinite(warten)) warten = 0;
         var namen = [];
         box.querySelectorAll('[data-bw-nachrichten-suffix^="Anzeige_"]').forEach(function (inp) {
             if (inp.type !== 'checkbox' || !inp.checked) return;
             var suffix = inp.getAttribute('data-bw-nachrichten-suffix') || '';
-            if (suffix === 'Anzeige_Frei_Aktiv') return;
+            if (suffix === 'showCustomActive') return;
             var span = inp.parentElement && inp.parentElement.querySelector('span');
             if (span && span.textContent) namen.push(String(span.textContent).trim());
         });
-        var freiText = String(feld('Anzeige_Frei') || '').replace(/\s+/g, ' ').trim();
+        var freiText = String(feld('showCustom') || '').replace(/\s+/g, ' ').trim();
         if (freiText.length > 28) freiText = freiText.slice(0, 28) + '…';
         var ziel = '—';
         var zielLabel = 'Empfänger';
         var zielSichtbar = dienst === 'telegram' || dienst === 'email';
         if (dienst === 'email') {
             zielLabel = 'Adresse';
-            ziel = String(feld('Email_Adresse') || '') || '—';
+            ziel = String(feld('emailAddress') || '') || '—';
         } else if (dienst === 'telegram') {
-            var user = String(feld('Telegram_User') || '');
-            var chat = String(feld('Telegram_ChatId') || '');
+            var user = String(feld('telegramUser') || '');
+            var chat = String(feld('telegramChatId') || '');
             ziel = user && chat ? (user + ' · ' + chat) : (user || chat || '—');
         }
         setze('dienst', dienstNamen[dienst] || '—', true);
         setze('ziel', ziel, zielSichtbar, zielLabel);
         setze('stil', stilNamen[stilWert] || stilWert, true);
         setze('warten', warten + ' s', true);
-        setze('still', 'Ein', feld('Still') === true);
-        setze('fehler', 'Ein', feld('NurFehler') === true);
+        setze('still', 'Ein', feld('silent') === true);
+        setze('fehler', 'Ein', feld('errorsOnly') === true);
         setze('auswahl', namen.length ? namen.join(', ') : '—', stilWert === 'auswahl');
-        setze('frei', freiText || 'Ein', feld('Anzeige_Frei_Aktiv') === true);
+        setze('frei', freiText || 'Ein', feld('showCustomActive') === true);
     }
 
     function ensureNachrichtenSettingsPanel(panel) {
@@ -1476,9 +1476,9 @@
             }
             target.appendChild(wrap);
         }
-        addControl({ label: 'Empfänger', caption: 'Telegram-Empfänger', suffix: 'Telegram_User', kind: 'text', service: 'telegram' }, specific);
-        addControl({ label: 'Chat-ID', caption: 'Telegram-Chat-ID', suffix: 'Telegram_ChatId', kind: 'text', service: 'telegram' }, specific);
-        addControl({ label: 'Adresse', caption: 'E-Mail-Adresse', suffix: 'Email_Adresse', kind: 'text', service: 'email' }, specific);
+        addControl({ label: 'Empfänger', caption: 'Telegram-Empfänger', suffix: 'telegramUser', kind: 'text', service: 'telegram' }, specific);
+        addControl({ label: 'Chat-ID', caption: 'Telegram-Chat-ID', suffix: 'telegramChatId', kind: 'text', service: 'telegram' }, specific);
+        addControl({ label: 'Adresse', caption: 'E-Mail-Adresse', suffix: 'emailAddress', kind: 'text', service: 'email' }, specific);
         box.appendChild(specific);
         var optionalHead = doc.createElement('div');
         optionalHead.className = 'bw-vip-col-head';
@@ -1507,7 +1507,7 @@
         var punkteWrap = null;
         var stilSelect = doc.createElement('select');
         stilSelect.className = 'bw-vip-input';
-        stilSelect.setAttribute('data-bw-nachrichten-suffix', 'Stil');
+        stilSelect.setAttribute('data-bw-nachrichten-suffix', 'style');
         var stilUmfang = doc.createElement('span');
         stilUmfang.className = 'bw-stil-umfang';
         function setzeStilText(wert) {
@@ -1530,14 +1530,14 @@
         if (stilSelect.value !== stilWert) stilSelect.value = 'normal';
         setzeStilText(stilSelect.value);
         stilSelect.addEventListener('change', function () {
-            syncNachrichtenNative(stilNative, stilSelect.value, 'Stil', false);
+            syncNachrichtenNative(stilNative, stilSelect.value, 'style', false);
             setzeStilText(stilSelect.value);
         });
         stilZeile.appendChild(stilSelect);
         stilZeile.appendChild(stilUmfang);
         stilBox.appendChild(stilZeile);
         optionalFields.appendChild(stilBox);
-        addControl({ label: 'Warten auf den Versand (Sekunden)', caption: 'Warten auf den Versand (Sekunden)', suffix: 'WartenSekunden', kind: 'number', service: 'optional' }, optionalFields);
+        addControl({ label: 'Warten auf den Versand (Sekunden)', caption: 'Warten auf den Versand (Sekunden)', suffix: 'waitSeconds', kind: 'number', service: 'optional' }, optionalFields);
         box.appendChild(optionalFields);
         punkteWrap = doc.createElement('div');
         punkteWrap.setAttribute('data-bw-eigene-punkte', '1');
@@ -1557,25 +1557,25 @@
         var extras = doc.createElement('div');
         extras.className = 'bw-vip-checks';
         extras.setAttribute('data-bw-field-service', 'optional');
-        addControl({ label: 'Nächster Start', caption: 'Nächster Start', suffix: 'Anzeige_Naechster', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Gerade angesteuert', caption: 'Gerade angesteuert', suffix: 'Anzeige_Aktuell', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Start', caption: 'Start', suffix: 'Anzeige_Start', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Stopp', caption: 'Stopp', suffix: 'Anzeige_Stopp', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Uhrzeit', caption: 'Uhrzeit', suffix: 'Anzeige_Uhrzeit', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Wassertank', caption: 'Wassertank', suffix: 'Anzeige_Tank', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil 1', caption: 'Ventil 1', suffix: 'Anzeige_Ventil1', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil 2', caption: 'Ventil 2', suffix: 'Anzeige_Ventil2', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil 3', caption: 'Ventil 3', suffix: 'Anzeige_Ventil3', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil 4', caption: 'Ventil 4', suffix: 'Anzeige_Ventil4', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Eingestellte Dauer', caption: 'Eingestellte Dauer', suffix: 'Anzeige_Dauer', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Schleife Wiederholungen', caption: 'Schleife Wiederholungen', suffix: 'Anzeige_Wiederholungen', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Tankanzeige', caption: 'Tankanzeige', suffix: 'Anzeige_Tankanzeige', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Pumpenstatus', caption: 'Pumpenstatus', suffix: 'Anzeige_Pumpe', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Zeitraum ohne Bewässerung', caption: 'Zeitraum ohne Bewässerung', suffix: 'Anzeige_Pause', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil-Einstellungen', caption: 'Ventil-Einstellungen', suffix: 'Anzeige_Ventil', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Astro', caption: 'Astro', suffix: 'Anzeige_Astro', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Schaltzeiten', caption: 'Schaltzeiten', suffix: 'Anzeige_Schaltzeit', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Wartung', caption: 'Wartung', suffix: 'Anzeige_Wartung', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Nächster Start', caption: 'Nächster Start', suffix: 'showNext', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Gerade angesteuert', caption: 'Gerade angesteuert', suffix: 'showCurrent', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Start', caption: 'Start', suffix: 'showStart', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Stopp', caption: 'Stopp', suffix: 'showStop', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Uhrzeit', caption: 'Uhrzeit', suffix: 'showTime', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Wassertank', caption: 'Wassertank', suffix: 'showTank', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil 1', caption: 'Ventil 1', suffix: 'showValve1', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil 2', caption: 'Ventil 2', suffix: 'showValve2', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil 3', caption: 'Ventil 3', suffix: 'showValve3', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil 4', caption: 'Ventil 4', suffix: 'showValve4', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Eingestellte Dauer', caption: 'Eingestellte Dauer', suffix: 'showDuration', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Schleife Wiederholungen', caption: 'Schleife Wiederholungen', suffix: 'showRepetitions', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Tankanzeige', caption: 'Tankanzeige', suffix: 'showTankDisplay', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Pumpenstatus', caption: 'Pumpenstatus', suffix: 'showPump', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Zeitraum ohne Bewässerung', caption: 'Zeitraum ohne Bewässerung', suffix: 'showPause', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil-Einstellungen', caption: 'Ventil-Einstellungen', suffix: 'showValve', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Astro', caption: 'Astro', suffix: 'showAstro', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'schedules', caption: 'schedules', suffix: 'showSchedule', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'maintenance', caption: 'maintenance', suffix: 'showMaintenance', kind: 'check', service: 'optional' }, extras);
         var freiAktivNative = parkNachrichtenNative(panel, 'Eigene Anzeige');
         var freiOn = !!(freiAktivNative && freiAktivNative.checked);
         var freiToggle = doc.createElement('label');
@@ -1585,11 +1585,11 @@
         var freiCheck = doc.createElement('input');
         freiCheck.type = 'checkbox';
         freiCheck.checked = freiOn;
-        freiCheck.setAttribute('data-bw-nachrichten-suffix', 'Anzeige_Frei_Aktiv');
+        freiCheck.setAttribute('data-bw-nachrichten-suffix', 'showCustomActive');
         var freiSpan = doc.createElement('span');
         freiSpan.textContent = 'Eigene Anzeige';
         freiCheck.addEventListener('change', function () {
-            syncNachrichtenNative(freiAktivNative, freiCheck.checked, 'Anzeige_Frei_Aktiv', true);
+            syncNachrichtenNative(freiAktivNative, freiCheck.checked, 'showCustomActive', true);
             freiWrap.setAttribute('data-bw-frei-offen', freiCheck.checked ? '1' : '0');
         });
         freiToggle.appendChild(freiCheck);
@@ -1603,19 +1603,19 @@
         freiWrap.setAttribute('data-bw-frei-offen', freiOn ? '1' : '0');
         var freiInput = doc.createElement('textarea');
         freiInput.className = 'bw-vip-input';
-        freiInput.setAttribute('data-bw-nachrichten-suffix', 'Anzeige_Frei');
+        freiInput.setAttribute('data-bw-nachrichten-suffix', 'showCustom');
         freiInput.setAttribute('rows', '3');
         freiInput.setAttribute('placeholder', 'Freier Text oder Objekt-ID, eine Zeile je Eintrag');
         var freiNative = parkNachrichtenNative(panel, 'Eigene Anzeige Text');
         freiInput.value = freiNative ? String(freiNative.value || '') : '';
         freiInput.addEventListener('change', function () {
-            syncNachrichtenNative(freiNative, freiInput.value, 'Anzeige_Frei', false);
+            syncNachrichtenNative(freiNative, freiInput.value, 'showCustom', false);
         });
         freiWrap.appendChild(freiInput);
         punkteWrap.appendChild(freiWrap);
         box.appendChild(punkteWrap);
-        addControl({ label: 'Stille Nachricht', caption: 'Stille Nachricht', suffix: 'Still', kind: 'check', service: 'optional' }, checks);
-        addControl({ label: 'Nachricht nur bei Fehler', caption: 'Nachricht nur bei Fehler', suffix: 'NurFehler', kind: 'check', service: 'optional' }, checks);
+        addControl({ label: 'Stille Nachricht', caption: 'Stille Nachricht', suffix: 'silent', kind: 'check', service: 'optional' }, checks);
+        addControl({ label: 'Nachricht nur bei Fehler', caption: 'Nachricht nur bei Fehler', suffix: 'errorsOnly', kind: 'check', service: 'optional' }, checks);
         box.appendChild(checks);
         var actions = doc.createElement('div');
         actions.className = 'bw-vip-actions';
@@ -1652,9 +1652,9 @@
         liveWrap.insertAdjacentHTML('beforeend', bwVipLiveAsideFromRows([
             { key: 'dienst', label: 'Dienst' },
             { key: 'ziel', label: 'Empfänger' },
-            { key: 'stil', label: 'Stil' },
+            { key: 'stil', label: 'style' },
             { key: 'warten', label: 'Warten' },
-            { key: 'still', label: 'Still' },
+            { key: 'still', label: 'silent' },
             { key: 'fehler', label: 'Nur Fehler' },
             { key: 'auswahl', label: 'Auswahl' },
             { key: 'frei', label: 'Eigene Anzeige' }
@@ -1712,7 +1712,7 @@
                 }
             }, true);
         }
-        var hide = ['Telegram-Empfänger', 'Telegram-Chat-ID', 'E-Mail-Adresse', 'Benachrichtigungsstil', 'Warten auf den Versand (Sekunden)', 'Stille Nachricht', 'Nachricht nur bei Fehler', 'Nächster Start', 'Gerade angesteuert', 'Start', 'Stopp', 'Uhrzeit', 'Wassertank', 'Ventil 1', 'Ventil 2', 'Ventil 3', 'Ventil 4', 'Eingestellte Dauer', 'Schleife Wiederholungen', 'Tankanzeige', 'Pumpenstatus', 'Zeitraum ohne Bewässerung', 'Ventil-Einstellungen', 'Astro', 'Schaltzeiten', 'Wartung', 'Eigene Anzeige', 'Eigene Anzeige Text'];
+        var hide = ['Telegram-Empfänger', 'Telegram-Chat-ID', 'E-Mail-Adresse', 'Benachrichtigungsstil', 'Warten auf den Versand (Sekunden)', 'Stille Nachricht', 'Nachricht nur bei Fehler', 'Nächster Start', 'Gerade angesteuert', 'Start', 'Stopp', 'Uhrzeit', 'Wassertank', 'Ventil 1', 'Ventil 2', 'Ventil 3', 'Ventil 4', 'Eingestellte Dauer', 'Schleife Wiederholungen', 'Tankanzeige', 'Pumpenstatus', 'Zeitraum ohne Bewässerung', 'Ventil-Einstellungen', 'Astro', 'schedules', 'maintenance', 'Eigene Anzeige', 'Eigene Anzeige Text'];
         for (i = 0; i < hide.length; i += 1) {
             parkNachrichtenNative(panel, hide[i]);
         }
@@ -1885,10 +1885,10 @@
         }
         panel.setAttribute('data-bw-nachrichten', '1');
         var services = [
-            { name: 'WhatsApp', state: 'WhatsApp_Aktiv', test: 'WhatsApp_TestSenden', fields: ['WhatsApp-Adapter'], adapters: ['whatsapp-cmb', 'whatsapp'], instance: 'WhatsApp-Adapter' },
-            { name: 'Telegram', state: 'Telegram_Aktiv', test: 'Telegram_TestSenden', fields: ['Telegram-Adapter'], adapters: ['telegram'], instance: 'Telegram-Adapter' },
-            { name: 'E-Mail', state: 'Email_Aktiv', test: 'Email_TestSenden', fields: ['E-Mail-Instanz'], adapters: ['email'], instance: 'E-Mail-Instanz' },
-            { name: 'Pushover', state: 'Pushover_Aktiv', test: 'Pushover_TestSenden', fields: ['Pushover-Instanz'], adapters: ['pushover'], instance: 'Pushover-Instanz' }
+            { name: 'WhatsApp', state: 'whatsAppActive', test: 'whatsAppSendTest', fields: ['WhatsApp-Adapter'], adapters: ['whatsapp-cmb', 'whatsapp'], instance: 'WhatsApp-Adapter' },
+            { name: 'Telegram', state: 'telegramActive', test: 'telegramSendTest', fields: ['Telegram-Adapter'], adapters: ['telegram'], instance: 'Telegram-Adapter' },
+            { name: 'E-Mail', state: 'emailActive', test: 'emailSendTest', fields: ['E-Mail-Instanz'], adapters: ['email'], instance: 'E-Mail-Instanz' },
+            { name: 'Pushover', state: 'pushoverActive', test: 'pushoverSendTest', fields: ['Pushover-Instanz'], adapters: ['pushover'], instance: 'Pushover-Instanz' }
         ];
         var i;
         for (i = 0; i < services.length; i += 1) {
@@ -1901,13 +1901,13 @@
             styleNachrichtenSwitch(input, services[i].name);
         }
         var texts = [
-            ['WhatsApp-Adapter', 'WhatsApp_Instanz'],
-            ['Telegram-Adapter', 'Telegram_Instanz'],
-            ['Telegram-Empfänger', 'Telegram_User'],
-            ['Telegram-Chat-ID', 'Telegram_ChatId'],
-            ['E-Mail-Instanz', 'Email_Instanz'],
-            ['E-Mail-Adresse', 'Email_Adresse'],
-            ['Pushover-Instanz', 'Pushover_Instanz']
+            ['WhatsApp-Adapter', 'whatsAppInstance'],
+            ['Telegram-Adapter', 'telegramInstance'],
+            ['Telegram-Empfänger', 'telegramUser'],
+            ['Telegram-Chat-ID', 'telegramChatId'],
+            ['E-Mail-Instanz', 'emailInstance'],
+            ['E-Mail-Adresse', 'emailAddress'],
+            ['Pushover-Instanz', 'pushoverInstance']
         ];
         for (i = 0; i < texts.length; i += 1) {
             var field = findConfigControl(panel, texts[i][0]);
@@ -2089,7 +2089,7 @@
                             paintWartungSwitch(self, !next);
                             return;
                         }
-                        setStateViaAdmin(socket, BW_ADAPTER_NS + '.Wartung.Direkt', oid + '\t' + (next ? '1' : '0'), function () {});
+                        setStateViaAdmin(socket, BW_ADAPTER_NS + '.maintenance.direct', oid + '\t' + (next ? '1' : '0'), function () {});
                     });
                 }, true);
             }
@@ -2174,8 +2174,8 @@
                     host.textContent = 'Ausgänge konnten nicht gelesen werden.';
                     return;
                 }
-                host.appendChild(buildWartungColumn(doc, 'Ventile', wartungRowsFromNative(native.events)));
-                host.appendChild(buildWartungColumn(doc, 'Pumpen', wartungRowsFromNative(native.pumpEvents)));
+                host.appendChild(buildWartungColumn(doc, 'valves', wartungRowsFromNative(native.events)));
+                host.appendChild(buildWartungColumn(doc, 'pumps', wartungRowsFromNative(native.pumpEvents)));
                 refreshWartungSwitches(host);
             });
         });

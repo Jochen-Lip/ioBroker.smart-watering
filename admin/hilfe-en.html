@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User guide</title>
+    <style>
+        html, body { margin: 0; background: #f4f7f4; color: #1d2a22; font: 17px/1.45 "Segoe UI", system-ui, sans-serif; }
+        .page { max-width: 980px; margin: 0 auto; padding: 18px 18px 36px; box-sizing: border-box; }
+        h1 { margin: 0 0 6px; font-size: 28px; color: #1b4332; }
+        h2 { margin: 28px 0 8px; font-size: 22px; color: #1b4332; }
+        p { margin: 0 0 10px; }
+        .lead { font-size: 18px; }
+        .example, .card, .step, .install { background: #fff; border: 1px solid #d7e3d8; border-radius: 12px; }
+        .example { background: #d8f3dc; border-color: #95d5b2; padding: 12px 14px; margin: 12px 0 4px; }
+        .install { padding: 12px 14px; margin: 12px 0 16px; }
+        .install ol { margin: 6px 0 0; padding-left: 22px; }
+        .install li { margin: 4px 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 10px; }
+        .card { display: flex; gap: 12px; align-items: flex-start; padding: 10px; }
+        .letter { width: 56px; height: 56px; flex: 0 0 56px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #d8f3dc; color: #1b4332; font-weight: 700; }
+        .card h3 { margin: 0 0 2px; font-size: 16px; }
+        .card p { margin: 0; font-size: 14px; color: #334038; }
+        code { font-family: ui-monospace, monospace; font-size: 13px; background: #e9f5ee; padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+        .step { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px; margin: 10px 0; }
+        .step img { width: 100%; max-width: 210px; height: 132px; object-fit: contain; background: #111; border-radius: 8px; }
+        .step h3 { margin: 0 0 4px; font-size: 18px; }
+        .number { display: inline-block; min-width: 1.4em; margin-right: 6px; color: #2d6a4f; }
+        @media (max-width: 720px) {
+            .page { padding: 12px 12px 28px; }
+            .step { grid-template-columns: 1fr; }
+            .step img { max-width: none; height: 160px; }
+            h1 { font-size: 24px; }
+            h2 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <h1>How to water your garden</h1>
+    <p class="lead">The adapter name is <strong>smart-watering</strong>; the package is <code>iobroker.smart-watering</code>.</p>
+    <p class="lead">Read the overview first, then configure valves, schedules, pumps and tanks. Each step includes a picture of the current page.</p>
+    <p class="example">The supplied visualization is a practical example. Adapt it to your garden: move cards, remove elements you do not need and use your own pictures. The object IDs remain unchanged.</p>
+
+    <h2>Installation</h2>
+    <div class="install"><ol>
+        <li>Open <strong>Adapters</strong> in ioBroker Admin.</li>
+        <li>Search for <strong>smart-watering</strong>.</li>
+        <li>Create and start an instance. Its connection indicator must be green.</li>
+    </ol></div>
+
+    <h2>Requirements</h2>
+    <p>Schedules, valves, pumps and tanks are handled by this adapter. You control them through ioBroker states, so any visualization can use them. The same functions are available through <code>sendTo</code>. VIS-2 is optional.</p>
+    <p>The built-in engine opens valves at the configured times. The JavaScript adapter is not required.</p>
+    <p>A holiday is represented by a boolean source state. <code>control.timer.holidayCalendar</code> remains empty until you enter the ID of a state that is true on a holiday. A particular holiday adapter is not required. Configure any third-party holiday adapter in its own configuration page; smart-watering never changes another adapter's configuration.</p>
+
+    <h2>The supplied VIS-2 view</h2>
+    <p>The web adapter serves the pages in a browser and is usually already installed; its adapter name is <code>web</code>.</p>
+    <p>The example uses <code>vis-timeandweather</code> for clock and date, and <code>vis-2-widgets-gauges</code> for the remaining-time circle. If you remove these elements, the corresponding widget adapters are not needed. Restart VIS-2 once after an update so all windows are loaded.</p>
+    <p>Valve cards and weather pictures are included with smart-watering.</p>
+
+    <h2>Weather values</h2>
+    <p>One weather service is enough. <code>open-meteo-weather</code> is the simple choice and needs no account. Existing <code>daswetter</code> or <code>weatherunderground</code> instances can also be used.</p>
+    <div class="grid"><article class="card"><div class="letter">W</div><div><h3>Open-Meteo weather</h3><p>Temperature, humidity and rain. Adapter name: <code>open-meteo-weather</code>.</p></div></article></div>
+
+    <h2>Optional phone notifications</h2>
+    <p>Skip the notification tab if you do not need messages. One service is sufficient.</p>
+    <div class="grid">
+        <article class="card"><div class="letter">Wa</div><div><h3>WhatsApp</h3><p>Use <code>whatsapp-cmb</code>; the older adapter name is <code>whatsapp</code>.</p></div></article>
+        <article class="card"><div class="letter">Tg</div><div><h3>Telegram</h3><p>Adapter name: <code>telegram</code>.</p></div></article>
+        <article class="card"><div class="letter">@</div><div><h3>E-mail</h3><p>Adapter name: <code>email</code>.</p></div></article>
+        <article class="card"><div class="letter">Po</div><div><h3>Pushover</h3><p>Adapter name: <code>pushover</code>.</p></div></article>
+    </div>
+
+    <h2>How watering runs</h2>
+    <p>Watering starts at the configured time. Valves run in ascending order. Without parallel operation, one valve runs while the others wait. With parallel operation, selected valves run together and the rest wait for that group.</p>
+    <p>Each valve remains open for its configured duration. Repetitions above one add further rounds for the same valve. A short pause separates valves. The total valve time is duration multiplied by repetitions, and the card shows the remaining time.</p>
+
+    <article class="step"><img src="./vis-bilder/seite-schwellen.png?v=3" alt="Thresholds"><div><h3>Pausing through thresholds</h3><p>Humidity, temperature or water level can pause an active run. The valve closes and its remaining time is retained. It resumes when the threshold clears.</p><p>If the tank level reaches the lower value, the selected pump runs until the upper value is reached. The interrupted valve then continues; other valves wait.</p><p>If a threshold already blocks a run, for example because of rain, the round does not start. A blocked valve is skipped while the others continue.</p></div></article>
+    <article class="step"><img src="./vis-bilder/seite-sperren.png?v=3" alt="Blocked valves"><div><h3>Why a valve is skipped</h3><p><strong>Repair</strong> keeps a valve closed and excludes it from watering. <strong>Maintenance</strong> opens it continuously for adjustment while excluding it from schedules. Pump night quiet and winter pause can hold the start.</p><p>The pump's active switch lets its output follow the controller. Output inversion reverses this signal. Switch-on and switch-off delays apply to the valves assigned to that pump.</p></div></article>
+
+    <h2>Restart and fail-safe behaviour</h2>
+    <p>If the adapter hangs, it cannot close valves or pumps itself. Outputs remain in their last state. Restart the adapter; close the water output directly at the device if necessary.</p>
+    <p>On shutdown and at the next start, open valves are closed, except valves in maintenance. Pumps are switched off during a clean shutdown. An interrupted round is not resumed. Schedules, time control and winter pause remain configured.</p>
+
+    <h2>Configuration</h2>
+    <p>Always select <strong>Save</strong> at the bottom left. In an editor dialog, select <strong>Apply</strong> as well.</p>
+    <article class="step"><img src="./vis-bilder/seite-einstellung-ventile.png?v=3" alt="Valve selection"><div><h3><span class="number">1</span>Valves</h3><p>Create one row per sprinkler with a display name and output object ID. The pencil opens duration, repetitions and thresholds. Green means watering, red means disabled, white means no threshold, orange means repair and light orange means maintenance.</p></div></article>
+    <article class="step"><img src="./vis-bilder/seite-einstellung-zeiten.png?v=3" alt="Time settings"><div><h3><span class="number">2</span>Schedules</h3><p>Leave time control enabled for automatic watering. Select weekdays and, if needed, holidays. Astro mode links a schedule to sunrise or sunset. Winter pause suspends automatic watering during the configured period.</p></div></article>
+    <article class="step"><img src="./vis-bilder/seite-einstellung-pumpen.png?v=3" alt="Pump control"><div><h3><span class="number">3</span>Pumps</h3><p>Active enables automatic operation. The pencil opens additional conditions. Valve-controlled selects the valves assigned to a pump. Additional control reveals thresholds, an analog switch, flow and timers. The current output state remains visible.</p></div></article>
+    <article class="step"><img src="./vis-bilder/seite-einstellung-nachrichten.png?v=3" alt="Notifications"><div><h3><span class="number">4</span>Notifications</h3><p>Leave all services disabled if you do not want messages. Otherwise enable one service and use <strong>Test</strong>. Messages can include the next start, current valve and errors. The e-mail subject is Watering.</p></div></article>
+    <article class="step"><img src="./vis-bilder/seite-einstellung-wassertank.png?v=3" alt="Water tank"><div><h3><span class="number">5</span>Tanks</h3><p>Configure one or more tanks and select the fill-level object ID. The pencil opens pump control and display options. The lower value switches the pump on and the upper value switches it off. Output and inversion remain in pump control.</p></div></article>
+
+    <h2>Reading the garden view</h2>
+    <article class="step"><img src="./vis-bilder/seite-uebersicht.png?v=3" alt="Overview"><div><h3><span class="number">6</span>Overview</h3><p>The top shows valves with names, humidity and switches. The upper-left switch pauses watering. Weather and sun are on the right; status, tank, line and pumps are below. The lower-right buttons open quick changes and history.</p></div></article>
+    <article class="step"><img src="./vis-bilder/seite-schnell.png?v=3" alt="Quick changes"><div><h3><span class="number">7</span>Quick changes</h3><p>Change automatic mode, winter pause, valve thresholds, pump night quiet and inversion. The All checkbox copies valve time and repetitions to every valve.</p></div></article>
+    <article class="step"><img src="./vis-bilder/seite-zeiten.png?v=3" alt="Schedules"><div><h3><span class="number">8</span>Schedules, thresholds and history</h3><p>Schedules lists planned times and their enabled state. Thresholds shows weather, valves and pumps. History lists recent runs and pump messages.</p></div></article>
+
+    <h2>Troubleshooting</h2>
+    <p><strong>No temperature or rain value:</strong> the weather service is missing or its instance is not connected.</p>
+    <p><strong>No remaining-time circle:</strong> the gauge widget is missing or the circle was removed from the view.</p>
+    <p><strong>No clock or date:</strong> the time-and-weather widget is missing or the clock was removed.</p>
+    <p><strong>A holiday does not stop watering:</strong> <code>holidayCalendar</code> is empty or its source state is not true.</p>
+    <p><strong>Valve cards are missing after an update:</strong> restart VIS-2 once.</p>
+    <p><strong>A deleted pump is still visible:</strong> restart smart-watering so its card is removed from the supplied view.</p>
+</div>
+</body>
+</html>

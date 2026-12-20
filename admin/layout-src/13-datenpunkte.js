@@ -1,9 +1,9 @@
     function ventilAusgangStateId(nr) {
-        return ventilDpId(nr, 'Konfig.Ventil' + nr + 'Ausgang');
+        return ventilDpId(nr, 'config.valve' + nr + 'Ausgang');
     }
 
     function ventilAktiviertStateId(nr) {
-        return ventilDpId(nr, 'Konfig.Aktiviert');
+        return ventilDpId(nr, 'config.enabled');
     }
 
     function syncVentilDefaultToDp(nr, enabled, done) {
@@ -114,7 +114,7 @@
     }
 
     function getNameCell(row, table) {
-        var nameCol = getColumnIndexByHeader(table, ["Name", "Zeit"]);
+        var nameCol = getColumnIndexByHeader(table, ["Name", "time"]);
         if (nameCol < 0) {
             nameCol = 2;
         } else {
@@ -824,11 +824,11 @@ function dedupeSprinkleNames(table) {
         if (!s) {
             return 0;
         }
-        var m = s.match(/(?:^|\.)Ventil(\d+)$/i);
+        var m = s.match(/(?:^|\.)valve(\d+)$/i);
         if (m) {
             return parseInt(m[1], 10);
         }
-        m = s.match(/(?:^|\.)Ventil(\d+)(?:\.|$)/i);
+        m = s.match(/(?:^|\.)valve(\d+)(?:\.|$)/i);
         if (m) {
             return parseInt(m[1], 10);
         }
@@ -1225,7 +1225,7 @@ function dedupeSprinkleNames(table) {
         var top = schaltzeitSlotChannelId(n);
         var rangeEnd = top + '.\uffff';
         var fixed = [];
-        ['Zeit', 'Aktiv', 'Astro', 'AstroTyp', 'AstroOffset', 'WeFeiertag', 'Anzeige'].concat(BW_ZS_TAG_SUFFIX).forEach(function (field) {
+        ['time', 'active', 'Astro', 'astroType', 'AstroOffset', 'weekendHoliday', 'display'].concat(BW_ZS_TAG_SUFFIX).forEach(function (field) {
             fixed.push(top + '.' + field);
         });
         if (fixed.indexOf(top) < 0) {
@@ -1406,13 +1406,13 @@ function dedupeSprinkleNames(table) {
         var astroTyp = n === 2 ? 'sunset' : 'sunrise';
         var base = schaltzeitSlotChannelId(n);
         return [
-            { id: base + '.Zeit', val: defaultZeit, common: { name: 'Zeit (HH:MM)', type: 'string', role: 'text', read: true, write: true, def: defaultZeit } },
-            { id: base + '.Aktiv', val: false, common: { name: 'Aktiv', type: 'boolean', role: 'switch', read: true, write: true, def: false, states: { false: 'Aus', true: 'Ein' } } },
+            { id: base + '.time', val: defaultZeit, common: { name: 'Zeit (HH:MM)', type: 'string', role: 'text', read: true, write: true, def: defaultZeit } },
+            { id: base + '.active', val: false, common: { name: 'active', type: 'boolean', role: 'switch', read: true, write: true, def: false, states: { false: 'Aus', true: 'Ein' } } },
             { id: base + '.Astro', val: false, common: { name: 'Astro', type: 'boolean', role: 'switch', read: true, write: true, def: false, states: { false: 'Fest', true: 'Astro' } } },
-            { id: base + '.AstroTyp', val: astroTyp, common: { name: 'Astro-Typ', type: 'string', role: 'text', read: true, write: true, def: astroTyp } },
+            { id: base + '.astroType', val: astroTyp, common: { name: 'Astro-Typ', type: 'string', role: 'text', read: true, write: true, def: astroTyp } },
             { id: base + '.AstroOffset', val: 0, common: { name: 'Astro-Verschiebung', type: 'number', role: 'level', read: true, write: true, def: 0, min: -180, max: 180, unit: 'min' } },
-            { id: base + '.WeFeiertag', val: false, common: { name: 'Wochenende/Feiertag', type: 'boolean', role: 'switch', read: true, write: true, def: false, states: { false: 'Aus', true: 'Ein' } } },
-            { id: base + '.Anzeige', val: '–', common: { name: 'Berechnet', type: 'string', role: 'text', read: true, write: false, def: '–' } }
+            { id: base + '.weekendHoliday', val: false, common: { name: 'Wochenende/Feiertag', type: 'boolean', role: 'switch', read: true, write: true, def: false, states: { false: 'Aus', true: 'Ein' } } },
+            { id: base + '.display', val: '–', common: { name: 'Berechnet', type: 'string', role: 'text', read: true, write: false, def: '–' } }
         ].concat(schaltzeitAdminTagBundle(base));
     }
 
@@ -1424,14 +1424,14 @@ function dedupeSprinkleNames(table) {
             }
             return;
         }
-        adminEnsureChannel(socket, BW_ADAPTER_NS + '.Steuerung', 'Steuerung', function (errSteuerung) {
+        adminEnsureChannel(socket, BW_ADAPTER_NS + '.control', 'control', function (errSteuerung) {
             if (errSteuerung) {
                 if (done) {
                     done(errSteuerung);
                 }
                 return;
             }
-            adminEnsureChannel(socket, BW_ADAPTER_NS + '.Steuerung.Zeitschaltuhr', 'Zeitschaltuhr', function (errZs) {
+            adminEnsureChannel(socket, BW_ADAPTER_NS + '.control.timer', 'timer', function (errZs) {
                 if (errZs) {
                     if (done) {
                         done(errZs);
@@ -1920,7 +1920,7 @@ function dedupeSprinkleNames(table) {
             return;
         }
         table._bwSchaltzeitDelDpBound = true;
-        /* Tab-2 wie Tab-1 (Ventil): Zeile N löschen → SchaltzeitN-DPs entfernen */
+        /* Tab-2 wie Tab-1 (valve): Zeile N löschen → scheduleN-DPs entfernen */
         table.addEventListener('click', function (e) {
             var target = findSchaltzeitDeleteTarget(e.target, table);
             if (!target) {
@@ -1975,7 +1975,7 @@ function dedupeSprinkleNames(table) {
                 }
                 return;
             }
-            var ventilRoot = BW_ADAPTER_NS + '.Ventil' + n;
+            var ventilRoot = BW_ADAPTER_NS + '.valve' + n;
             function finishAfterAdapter(stats) {
                 if (stats && stats.deleted > 0) {
                     if (done) {
@@ -2039,10 +2039,10 @@ function dedupeSprinkleNames(table) {
         if (!Number.isFinite(n) || n < 1) {
             return Promise.reject(new Error('Ungültige Ventil-Nr'));
         }
-        var top = BW_ADAPTER_NS + '.Ventil' + n;
+        var top = BW_ADAPTER_NS + '.valve' + n;
         var rangeEnd = top + '.\uffff';
         var fixed = [
-            BW_ADAPTER_NS + '.SchleifenSteuerung.Ventil' + n,
+            BW_ADAPTER_NS + '.loopControl.valve' + n,
             top
         ];
         var scans = [];
@@ -2197,20 +2197,20 @@ function dedupeSprinkleNames(table) {
             return;
         }
         var werte = {
-            'Konfig.Bewaesserungsdauer': '1',
-            'Konfig.Wiederholungen': '2',
-            'Schwelle.FeuchtigkeitUnten': '0',
-            'Schwelle.FeuchtigkeitWert': '40',
-            'Schwelle.TemperaturUnten': '0',
-            'Schwelle.TemperaturWert': '25',
-            'Schwelle.WasserUnten': '20',
-            'Schwelle.WasserOben': '90',
-            'Schwelle.WasserVerzoegerung': '0',
-            'Schwelle.WasserVerzoegerungAus': '0'
+            'config.wateringDuration': '1',
+            'config.repetitions': '2',
+            'threshold.humidityLower': '0',
+            'threshold.humidityValue': '40',
+            'threshold.temperatureLower': '0',
+            'threshold.temperatureValue': '25',
+            'threshold.waterLower': '20',
+            'threshold.waterUpper': '90',
+            'threshold.waterDelay': '0',
+            'threshold.waterDelayOff': '0'
         };
         panel.querySelectorAll('[data-bw-vip-path]').forEach(function (wrap) {
             var path = wrap.getAttribute('data-bw-vip-path') || '';
-            if (path === 'Konfig.FeuchtigkeitSensor' || path === 'Konfig.Temperatursensor' || path === 'Konfig.WasserSensor') {
+            if (path === 'config.humiditySensor' || path === 'config.temperatureSensor' || path === 'config.waterSensor') {
                 return;
             }
             var select = wrap.querySelector('select');
@@ -2282,7 +2282,7 @@ function dedupeSprinkleNames(table) {
                 commitJsonConfigAttr(oidInput, 'name', '');
             }
         }
-        var enabledCell = getCellByHeader(row, table, ['Aktiv', 'Active']);
+        var enabledCell = getCellByHeader(row, table, ['active', 'Active']);
         var cb = enabledCell ? enabledCell.querySelector('input[type="checkbox"]') : null;
         if (cb) {
             setNativeActiveChecked(enabledCell, cb.closest('.MuiCheckbox-root'), cb, false, true);
@@ -2297,22 +2297,22 @@ function dedupeSprinkleNames(table) {
         bwWartungCache[nr] = false;
         bwParallelCache[nr] = false;
         bwParallelAuswahlCache[nr] = [];
-        var kanal = BW_ADAPTER_NS + '.Ventil' + nr;
+        var kanal = BW_ADAPTER_NS + '.valve' + nr;
         var hw = rawOid && rawOid !== kanal ? rawOid : '';
         bwAusgangCache[hw] = false;
         var offIds = [
             hw,
-            ventilDpId(nr, 'Konfig.Aktiviert'),
-            ventilDpId(nr, 'Konfig.Wartung'),
-            ventilDpId(nr, 'Konfig.Parallel'),
-            ventilDpId(nr, 'Steuerung.Ventil' + nr + '_AusAn'),
-            ventilDpId(nr, 'Steuerung.Pause'),
-            ventilDpId(nr, 'Steuerung.Aktiv'),
-            ventilDpId(nr, 'Steuerung.SchwelleSperre'),
-            ventilDpId(nr, 'Schwelle.FeuchtigkeitAktiv'),
-            ventilDpId(nr, 'Schwelle.TemperaturAktiv'),
-            ventilDpId(nr, 'Schwelle.WasserAktiv'),
-            ventilDpId(nr, 'Schwelle.Ueberschritten'),
+            ventilDpId(nr, 'config.enabled'),
+            ventilDpId(nr, 'config.maintenance'),
+            ventilDpId(nr, 'config.Parallel'),
+            ventilDpId(nr, 'control.valve' + nr + '_AusAn'),
+            ventilDpId(nr, 'control.Pause'),
+            ventilDpId(nr, 'control.active'),
+            ventilDpId(nr, 'control.thresholdLock'),
+            ventilDpId(nr, 'threshold.humidityActive'),
+            ventilDpId(nr, 'threshold.temperatureActive'),
+            ventilDpId(nr, 'threshold.waterActive'),
+            ventilDpId(nr, 'threshold.exceeded'),
             schleifeVentilDpId(nr)
         ];
         getAdminSocketAsync(parentDoc(), function (err, socket) {
@@ -2327,16 +2327,16 @@ function dedupeSprinkleNames(table) {
                 seen[id] = true;
                 setStateViaAdmin(socket, id, false, function () {});
             });
-            setStateViaAdmin(socket, ventilDpId(nr, 'Konfig.Ventil' + nr + 'Ausgang'), '', function () {});
-            setStateViaAdmin(socket, ventilDpId(nr, 'Konfig.ParallelVentile'), '', function () {});
-            setStateViaAdmin(socket, ventilDpId(nr, 'Konfig.Bewaesserungsdauer'), 1, function () {});
-            setStateViaAdmin(socket, ventilDpId(nr, 'Konfig.Wiederholungen'), 2, function () {});
-            setStateViaAdmin(socket, ventilDpId(nr, 'Schwelle.FeuchtigkeitWert'), 40, function () {});
-            setStateViaAdmin(socket, ventilDpId(nr, 'Schwelle.TemperaturWert'), 25, function () {});
-            setStateViaAdmin(socket, ventilDpId(nr, 'Schwelle.Vergleich'), true, function () {});
-            setStateViaAdmin(socket, ventilDpId(nr, 'Steuerung.Zustand'), 1, function () {});
-            setStateViaAdmin(socket, ventilDpId(nr, 'Steuerung.WiederholungenAktuel'), 0, function () {});
-            setStateViaAdmin(socket, ventilDpId(nr, 'Steuerung.Restzeit'), 0, function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Ausgang'), '', function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'config.parallelValves'), '', function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'config.wateringDuration'), 1, function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'config.repetitions'), 2, function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'threshold.humidityValue'), 40, function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'threshold.temperatureValue'), 25, function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'threshold.comparison'), true, function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'control.state'), 1, function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'control.currentRepetitions'), 0, function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'control.remainingTime'), 0, function () {});
         });
         resetOpenVentilPanel(table, nr);
         if (typeof applyParallelRows === 'function') {
