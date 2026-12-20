@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.3",
+    "version": "0.3.4",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,10 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.4": {
+        "en": "Restores existing instance settings and forces installed VIS-2 projects with legacy bindings to update. Recovered native tables are written through the correct instance API, valve names are preserved and populated upgrade tests cover all supplied VIS views.",
+        "de": "Stellt vorhandene Instanzeinstellungen wieder her und aktualisiert installierte VIS-2-Projekte mit alten Bindings zwangsläufig. Wiederhergestellte native Tabellen werden über die korrekte Instanz-API geschrieben, Ventilnamen bleiben erhalten und Update-Tests mit gefüllten Werten decken alle mitgelieferten VIS-Ansichten ab."
+      },
       "0.3.3": {
         "en": "Update-safe configuration preservation and complete VIS-2 repair. Existing schedules, valve and pump settings, winter dates, state metadata and logging configurations are retained. All supplied VIS views now use canonical object IDs.",
         "de": "Updatesichere Konfigurationsübernahme und vollständige VIS-2-Reparatur. Zeitprogramme, Ventil- und Pumpeneinstellungen, Winterdaten, Datenpunktmetadaten und Logging-Konfigurationen bleiben erhalten. Alle mitgelieferten VIS-Ansichten verwenden kanonische Datenpunkt-IDs.",

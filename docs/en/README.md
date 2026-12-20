@@ -131,6 +131,13 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.4 (2026-12-20)
+
+- Restores Admin tables and scalar settings from existing runtime states even when native contains factory rows with the same row count.
+- Writes recovered instance settings through the foreign-object API, preserving valve names and VIS changes across restarts.
+- Forces installed VIS-2 projects with legacy bindings to update; earlier releases incorrectly kept template version 28 unchanged.
+- Verified all 204 original state definitions, 134 runtime bindings and all nine VIS views with populated upgrade data.
+
 ### 0.3.3 (2026-12-20)
 
 - Updates no longer delete schedule, valve or pump states because an Admin table is missing or stale.
