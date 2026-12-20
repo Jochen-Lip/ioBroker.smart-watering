@@ -519,7 +519,7 @@
     }
 
     function pumpRowAktiv(row, table) {
-        var cell = getCellByHeader(row, table, ['active', 'Active']);
+        var cell = getCellByHeader(row, table, ['Aktiv', 'active', 'Active']);
         if (!cell) return false;
         var toggle = cell.querySelector('[data-bw-active-toggle="1"]');
         if (toggle) return toggle.getAttribute('data-bw-active') === '1';

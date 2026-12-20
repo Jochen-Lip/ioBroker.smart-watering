@@ -303,7 +303,7 @@
 
     function readRowDataFromDom(row, table) {
         var data = { enabled: false, sprinkleName: "", zeit: "", name: "", wochentag: "" };
-        var enabledCell = getCellByHeader(row, table, ["active", "Active"]);
+        var enabledCell = getCellByHeader(row, table, ["Aktiv", "active", "Active"]);
         if (enabledCell) {
             if (isTab2VentilTable(table)) {
                 var cbTab2 = enabledCell.querySelector("input[type=\"checkbox\"]");
@@ -321,8 +321,8 @@
             }
         }
         var nameCell = isTab2VentilTable(table)
-            ? getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt'])
-            : getCellByHeader(row, table, ["Name", "time"]);
+            ? getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch'])
+            : getCellByHeader(row, table, ["Name", "Zeit", "time"]);
         if (nameCell) {
             var nameInput = nameCell.querySelector("input, .MuiInputBase-input");
             if (nameInput) {
@@ -344,8 +344,8 @@
 
     function writeRowDataToDom(row, table, data) {
         var nameCell = isTab2VentilTable(table)
-            ? getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt'])
-            : getCellByHeader(row, table, ["Name", "time"]);
+            ? getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch'])
+            : getCellByHeader(row, table, ["Name", "Zeit", "time"]);
         if (nameCell) {
             var textVal = isTab2VentilTable(table)
                 ? normalizeTab2ZeitValue(
@@ -384,7 +384,7 @@
                 }
             }
         }
-        var enabledCell = getCellByHeader(row, table, ["active", "Active"]);
+        var enabledCell = getCellByHeader(row, table, ["Aktiv", "active", "Active"]);
         if (enabledCell && data.enabled != null) {
             var toggle = enabledCell.querySelector("[data-bw-active-toggle=\"1\"]");
             var isOn = false;
@@ -408,7 +408,7 @@
         }
         if (isTab2VentilTable(table)) {
             applyTab2ZeitRowHint(row, table, getVentilDataRows(table).indexOf(row));
-            var zeitCellHint = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var zeitCellHint = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (zeitCellHint) {
                 restoreTab2ZeitDraftIfNeeded(
                     zeitCellHint,
@@ -593,7 +593,7 @@
             enabled: false
         });
         if (isTab2VentilTable(table)) {
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (cell) {
                 cell.removeAttribute('data-bw-zeit-dp-synced');
                 cell.removeAttribute('data-bw-zeit-dp-value');

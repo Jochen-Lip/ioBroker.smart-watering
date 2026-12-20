@@ -204,7 +204,7 @@
         table.querySelectorAll('.MuiTableHead-root .MuiTableCell-root, .MuiTableHead-root th').forEach(function (cell) {
             var label = (cell.textContent || '').replace(/\s+/g, ' ').trim();
             var tip = headerTips[label];
-            if (tab2 && (label === 'active' || label === 'Active')) {
+            if (tab2 && (label === 'Aktiv' || label === 'active' || label === 'Active')) {
                 if (seenClockAktivTip) {
                     tip = headerTips['Ein'] || headerTips['On'] || tip;
                 }

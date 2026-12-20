@@ -114,7 +114,7 @@
     }
 
     function getNameCell(row, table) {
-        var nameCol = getColumnIndexByHeader(table, ["Name", "time"]);
+        var nameCol = getColumnIndexByHeader(table, ["Name", "Zeit", "time"]);
         if (nameCol < 0) {
             nameCol = 2;
         } else {
@@ -2282,7 +2282,7 @@ function dedupeSprinkleNames(table) {
                 commitJsonConfigAttr(oidInput, 'name', '');
             }
         }
-        var enabledCell = getCellByHeader(row, table, ['active', 'Active']);
+        var enabledCell = getCellByHeader(row, table, ['Aktiv', 'active', 'Active']);
         var cb = enabledCell ? enabledCell.querySelector('input[type="checkbox"]') : null;
         if (cb) {
             setNativeActiveChecked(enabledCell, cb.closest('.MuiCheckbox-root'), cb, false, true);

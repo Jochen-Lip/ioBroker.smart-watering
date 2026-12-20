@@ -217,7 +217,7 @@
         if (!row || !isDataRow(row)) {
             return null;
         }
-        var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell || !cell.contains(e.target)) {
             return null;
         }
@@ -391,7 +391,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row) {
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell) {
                 return;
             }
@@ -405,7 +405,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row) {
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell) {
                 return;
             }
@@ -704,7 +704,7 @@
         var i;
         for (i = 0; i < heads.length; i += 1) {
             var label = (heads[i].textContent || '').replace(/\s+/g, ' ').trim();
-            if (label === 'active' || label === 'Active') {
+            if (label === 'Aktiv' || label === 'active' || label === 'Active') {
                 aktivCols.push(i);
             }
         }
@@ -1284,7 +1284,7 @@
         if (!row || !table || !isTab2VentilTable(table)) {
             return;
         }
-        var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return;
         }
@@ -1831,7 +1831,7 @@
                 return;
             }
         }
-        var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return;
         }
@@ -1904,7 +1904,7 @@
         });
         table.querySelectorAll('.MuiTableHead-root .MuiTableCell-root, .MuiTableHead-root th').forEach(function (cell) {
             var label = (cell.textContent || '').replace(/\s+/g, ' ').trim();
-            if (label.indexOf('time') !== 0 && label !== 'Time' && label !== 'Nächste Zeitschalt' && label !== 'Next switch') {
+            if (label.indexOf('Zeit') !== 0 && label.indexOf('time') !== 0 && label !== 'Time' && label !== 'Nächste Zeitschalt' && label !== 'Next switch') {
                 return;
             }
             cell.querySelectorAll('[title], [aria-label]').forEach(function (el) {
@@ -1925,7 +1925,7 @@
             if (isAddRow(row)) {
                 return;
             }
-            var zeitCell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!zeitCell) {
                 return;
             }
@@ -1957,7 +1957,7 @@
         }
         removeTab2StandaloneClockButtons(table);
         getVentilDataRows(table).forEach(function (row, rowIndex) {
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell) {
                 return;
             }
@@ -1986,7 +1986,7 @@
         if (!row || !table || !isTab2VentilTable(table)) {
             return;
         }
-        var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return;
         }
@@ -2170,7 +2170,7 @@
             commitTab2ZeitFromRow(row, table);
         }
         function scheduleCommit() {
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             applyTab2ZeitAutoFormat(input);
             var current = readTab2ZeitCellValue(row, table);
             if (cell) {
@@ -2219,7 +2219,7 @@
             var cells = [];
             doc.querySelectorAll('.MuiTable-root[data-bw-tab2-events-table="1"]').forEach(function (table) {
                 getVentilDataRows(table).forEach(function (row) {
-                    var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+                    var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
                     if (cell) {
                         cells.push({ cell: cell, row: row, table: table });
                     }
@@ -2248,7 +2248,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row, idx) {
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell || cell.getAttribute('data-bw-zeit-dp-synced') === '1') {
                 return;
             }
@@ -2285,7 +2285,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row) {
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (cell) {
                 cell.removeAttribute('data-bw-zeit-draft');
             }
@@ -2326,7 +2326,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row, idx) {
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell) {
                 return;
             }
@@ -2360,7 +2360,7 @@
                 flushPendingTab2ZeitToDp(table);
             }
             rows.forEach(function (row, idx) {
-                var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+                var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
                 function afterRefresh() {
                     applyTab2ZeitRowHint(row, table, idx);
                     rowDone();
@@ -2386,7 +2386,7 @@
             if (!row || !isDataRow(row)) {
                 return null;
             }
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell || !cell.contains(e.target)) {
                 return null;
             }
@@ -2398,7 +2398,7 @@
             if (!row || !isDataRow(row)) {
                 return;
             }
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell || !cell.contains(e.target)) {
                 return;
             }
@@ -2517,7 +2517,7 @@
             if (!row || !isDataRow(row)) {
                 return;
             }
-            var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell || !cell.contains(e.target)) {
                 return;
             }
@@ -3906,7 +3906,7 @@
         function preSaveTab2Zeit() {
             configDoc.querySelectorAll('.MuiTable-root[data-bw-tab2-events-table="1"]').forEach(function (table) {
                 getVentilDataRows(table).forEach(function (row) {
-                    var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+                    var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
                     if (cell && isTab2ZeitCellEditing(cell)) {
                         applyTab2ZeitAutoFormat(cell.querySelector('input, .MuiInputBase-input'));
                     }
@@ -4098,7 +4098,7 @@
         if (!row || !table) {
             return '';
         }
-        var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return '';
         }
@@ -4122,14 +4122,14 @@
             astroOffset: 0,
             astro: serializeAstroField(defaultAstroTypForSlot(slot), 0, slot)
         };
-        var zeitCell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (zeitCell) {
             var draft = readTab2ZeitDraft(zeitCell, zeitCell.querySelector('input, .MuiInputBase-input'));
             if (draft) {
                 state.zeit = draft;
             }
         }
-        var enabledCell = getCellByHeader(row, table, ['active', 'Active']);
+        var enabledCell = getCellByHeader(row, table, ['Aktiv', 'active', 'Active']);
         if (enabledCell) {
             state.enabled = readActiveChecked(enabledCell);
         }
@@ -4286,7 +4286,7 @@
             enabled: !!domState.enabled,
             zeit: domState.zeit != null ? domState.zeit : ''
         });
-        var zeitCell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (zeitCell) {
             zeitCell.removeAttribute('data-bw-zeit-dp-synced');
             zeitCell.removeAttribute('data-bw-zeit-dp-value');
@@ -4399,7 +4399,7 @@
         }
         var idx = getTimeRowIndex(row, table);
         var zVal = resolveTab2ZeitCommitValue(readTab2ZeitCellValue(row, table), idx);
-        var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (zVal === null) {
             return;
         }
@@ -4442,7 +4442,7 @@
             }
             return;
         }
-        var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         markActiveUserChange(row);
         if (!opts || !opts.skipNative) {
             markTab2SchaltzeitNativeFromRow(row, table, { zeit: zVal });

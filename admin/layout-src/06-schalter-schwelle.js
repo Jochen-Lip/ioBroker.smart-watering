@@ -221,7 +221,7 @@
             return false;
         }
         if (isTab2VentilTable(table)) {
-            var zeitCell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (zeitCell === cell) {
                 return false;
             }
@@ -441,7 +441,7 @@
     }
 
     function ensureTab2ZeitClockEndButton(row, table, rowIndex) {
-        var cell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return;
         }
@@ -1557,7 +1557,7 @@
             if (label === 'Nr' || label === 'No.' || label === 'No') {
                 cell.setAttribute('data-bw-col-kind', 'nr');
                 alignTab2NrCell(cell);
-            } else if (label === 'active' || label === 'Active' || label === 'Ein' || label === 'On') {
+            } else if (label === 'Aktiv' || label === 'active' || label === 'Active' || label === 'Ein' || label === 'On') {
                 if (label === 'Ein' || label === 'On' || seenClockAktiv) {
                     cell.setAttribute('data-bw-col-kind', 'ein');
                     alignTab2AstroEinCell(cell);
@@ -1598,7 +1598,7 @@
             if (activeCell) {
                 alignTab2AktivCell(activeCell);
             }
-            var zeitCell = getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']);
+            var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (zeitCell) {
                 alignTab2ZeitCell(zeitCell);
             }

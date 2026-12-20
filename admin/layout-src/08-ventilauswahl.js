@@ -1583,7 +1583,7 @@
             }
             var wochentagCell = tab2 ? getWochentagCell(row, table) : null;
             var astroCell = tab2 ? getAstroCell(row, table) : null;
-            var zeitCell = tab2 ? getCellByHeader(row, table, ['time', 'Time', 'Nächste Zeitschalt']) : null;
+            var zeitCell = tab2 ? getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']) : null;
             row.querySelectorAll(':scope > .MuiTableCell-root:not(:last-child), :scope > td:not(:last-child)').forEach(function (cell) {
                 cell.querySelectorAll('.MuiButton-root, .MuiIconButton-root').forEach(function (btn) {
                     if (tab2 && wochentagCell && wochentagCell.contains(btn)) {
