@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.2": {
+        "en": "Restored the German time schedule controls: time inputs, weekday and holiday selection, Astro switches and Astro settings.",
+        "de": "Deutsche Zeitsteuerung wiederhergestellt: Zeiteingaben, Wochentag- und Feiertagsauswahl, Astro-Schalter und Astro-Einstellungen.",
+        "ru": "Восстановлены элементы немецкой таблицы расписания: ввод времени, выбор будней и праздников, переключатели и настройки астрономического таймера.",
+        "pt": "Controlos de horários em alemão restaurados: introdução de horas, seleção de dias da semana e feriados, interruptores e definições astronómicas.",
+        "nl": "Duitse tijdschakelaars hersteld: tijdinvoer, weekdag- en feestdagselectie, astroschakelaars en astro-instellingen.",
+        "fr": "Commandes horaires allemandes restaurées : saisie des heures, sélection des jours de semaine et fériés, interrupteurs et réglages astro.",
+        "it": "Controlli orari tedeschi ripristinati: inserimento degli orari, selezione dei giorni feriali e festivi, interruttori e impostazioni astronomiche.",
+        "es": "Controles horarios alemanes restaurados: introducción de horas, selección de días laborables y festivos, interruptores y ajustes astronómicos.",
+        "pl": "Przywrócono niemieckie sterowanie harmonogramem: wprowadzanie czasu, wybór dni tygodnia i świąt, przełączniki oraz ustawienia astronomiczne.",
+        "uk": "Відновлено німецькі елементи розкладу: введення часу, вибір буднів і свят, перемикачі та налаштування астрономічного таймера.",
+        "zh-cn": "已恢复德语时间计划控件：时间输入、工作日和节假日选择、天文定时开关及设置。"
+      },
       "0.3.1": {
         "en": "Repository admission maintenance: added the historical changelog link and enabled trusted npm publishing with provenance.",
         "de": "Wartung für die Repository-Aufnahme: Link zum älteren Changelog ergänzt und vertrauenswürdige npm-Veröffentlichung mit Provenance aktiviert.",
@@ -96,19 +109,6 @@
         "pl": "Notatki zawierają tylko bieżące wersje, a lokalny plik sources-dist.json został usunięty.",
         "uk": "У нотатках лишилися лише поточні версії, локальний файл sources-dist.json видалено.",
         "zh-cn": "说明只保留当前版本，本地的 sources-dist.json 已删除。"
-      },
-      "0.2.28": {
-        "en": "The visible name is smart-watering in titles, logs and the supplied script.",
-        "de": "Der sichtbare Name ist smart-watering, in Titeln, Protokollen und im mitgelieferten Skript.",
-        "ru": "Видимое имя — smart-watering: в заголовках, журнале и поставляемом скрипте.",
-        "pt": "O nome visível é smart-watering, nos títulos, nos registos e no script fornecido.",
-        "nl": "De zichtbare naam is smart-watering, in titels, logboeken en het meegeleverde script.",
-        "fr": "Le nom visible est smart-watering, dans les titres, les journaux et le script fourni.",
-        "it": "Il nome visibile è smart-watering, nei titoli, nei registri e nello script fornito.",
-        "es": "El nombre visible es smart-watering, en los títulos, los registros y el script incluido.",
-        "pl": "Widoczna nazwa to smart-watering, w tytułach, dziennikach i dołączonym skrypcie.",
-        "uk": "Видима назва — smart-watering, у заголовках, журналах і доданому скрипті.",
-        "zh-cn": "可见名称统一为 smart-watering，包括标题、日志和随附脚本。"
       }
     },
     "desc": {

@@ -131,6 +131,12 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.2 (2026-12-20)
+
+- Restored the time schedule controls in the German Admin interface.
+- Time inputs, weekday/holiday buttons, Astro switches and Astro settings are available again.
+- No adapter runtime or object-ID changes.
+
 ### 0.3.1 (2026-12-20)
 
 - Added the historical changelog link required for repository admission.
