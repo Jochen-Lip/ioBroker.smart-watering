@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.1": {
+        "en": "Repository admission maintenance: added the historical changelog link and enabled trusted npm publishing with provenance.",
+        "de": "Wartung für die Repository-Aufnahme: Link zum älteren Changelog ergänzt und vertrauenswürdige npm-Veröffentlichung mit Provenance aktiviert.",
+        "ru": "Подготовка к включению в репозиторий: добавлена ссылка на архив изменений и включена доверенная публикация npm с подтверждением происхождения.",
+        "pt": "Manutenção para admissão no repositório: adicionada ligação ao histórico de alterações e ativada publicação npm fiável com proveniência.",
+        "nl": "Onderhoud voor repositoryopname: link naar het oudere changelog toegevoegd en vertrouwde npm-publicatie met herkomstbewijs ingeschakeld.",
+        "fr": "Maintenance pour l’admission au dépôt : lien vers l’ancien journal des modifications ajouté et publication npm de confiance avec provenance activée.",
+        "it": "Manutenzione per l’ammissione al repository: aggiunto il collegamento al changelog storico e attivata la pubblicazione npm attendibile con provenance.",
+        "es": "Mantenimiento para la admisión en el repositorio: añadido el enlace al historial de cambios anterior y activada la publicación npm de confianza con procedencia.",
+        "pl": "Utrzymanie związane z przyjęciem do repozytorium: dodano łącze do starszego dziennika zmian i włączono zaufane publikowanie npm z potwierdzeniem pochodzenia.",
+        "uk": "Підготовка до включення в репозиторій: додано посилання на архів змін і ввімкнено довірену публікацію npm із підтвердженням походження.",
+        "zh-cn": "仓库收录维护：添加历史更新日志链接，并启用带出处证明的可信 npm 发布。"
+      },
       "0.3.0": {
         "en": "Canonical English object IDs with automatic migration of values and custom History/SQL/InfluxDB settings. Protected object deletion, English logs, translated help, responsive admin dialogs and no changes to other adapters' configuration.",
         "de": "Einheitliche englische Objekt-IDs mit automatischer Migration von Werten und Custom-Einstellungen für History/SQL/InfluxDB. Geschütztes Löschen, englische Logs, übersetzte Hilfe, responsive Admin-Dialoge und keine Änderungen mehr an fremden Adapterkonfigurationen.",

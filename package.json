@@ -1,6 +1,6 @@
 {
   "name": "iobroker.smart-watering",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "smart-watering for ioBroker: loop mode, weather data, tank control. The number of valves follows the setup.",
   "author": {
     "name": "Jochen-Lip",
@@ -23,7 +23,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Jochen-Lip/ioBroker.smart-watering.git"
+    "url": "git+https://github.com/Jochen-Lip/ioBroker.smart-watering.git"
   },
   "engines": {
     "node": ">= 22"

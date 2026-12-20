@@ -131,6 +131,12 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.1 (2026-12-20)
+
+- Added the historical changelog link required for repository admission.
+- Release through GitHub Actions trusted publishing to provide npm provenance.
+- No adapter runtime changes compared with 0.3.0.
+
 ### 0.3.0 (2026-12-20)
 
 - Canonical English object IDs across adapter, Admin and supplied VIS-2 view.
@@ -174,6 +180,8 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 ### 0.2.27
 
 - The adapter name is smart-watering. New instances use `smart-watering.0`.
+
+Older changelog entries are available in [CHANGELOG_OLD.md](../../CHANGELOG_OLD.md).
 
 ## License
 
