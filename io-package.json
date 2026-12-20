@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.10",
+    "version": "0.3.11",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,10 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.11": {
+        "en": "Fixes manual repair activation for valve 2 and all other valves. config.maintenance is no longer reset when no output is configured; an existing output is still closed. The separate underMaintenance output test retains its output, night-rest and repair safety requirements.",
+        "de": "Korrigiert die manuelle Reparaturaktivierung für Ventil 2 und alle anderen Ventile. config.maintenance wird ohne konfigurierten Ausgang nicht mehr zurückgesetzt; ein vorhandener Ausgang wird weiterhin geschlossen. Der separate underMaintenance-Ausgangstest behält seine Ausgangs-, Nachtruhe- und Reparatursicherheitsbedingungen."
+      },
       "0.3.10": {
         "en": "Fixes configured pumps during manual valve runs. Pumps follow only their active assigned valves and honor on/off delays from the first control pass. Dry-run contacts and flow-meter stops now also protect valve-controlled manual operation. Inversion, repair, maintenance and night rest retain their priorities.",
         "de": "Korrigiert konfigurierte Pumpen im manuellen Ventilbetrieb. Pumpen folgen nur ihren aktiv zugeordneten Ventilen und beachten Ein-/Ausschaltverzögerungen ab dem ersten Steuerungsdurchlauf. Trockenlaufkontakte und Durchflussstopp schützen jetzt auch den ventilgesteuerten Handbetrieb. Invertierung, Reparatur, Wartung und Nachtruhe behalten ihre Priorität."

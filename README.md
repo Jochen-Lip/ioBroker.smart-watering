@@ -131,6 +131,12 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.11 (2026-12-21)
+
+- Fixes manual activation of `valveN.config.maintenance`, including valve 2: repair mode is no longer reset when the valve has no configured output.
+- Repair remains manually switchable during startup and closes an existing output as required.
+- The separate `config.underMaintenance` output test still requires an output and remains subject to night-rest and repair safety locks.
+
 ### 0.3.10 (2026-12-21)
 
 - Fixes configured pumps in manual valve operation: the pump follows the active assigned valve, never a waiting valve, and switches off after the run.
