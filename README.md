@@ -131,6 +131,12 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.8 (2026-12-21)
+
+* Fixes single-valve loops: configured parallel partners outside the current loop queue no longer open.
+* Allows previously unselected valves to join a running manual loop and keeps their VIS On/Off state acknowledged until their turn.
+* Applies the same manual enable handling to both runtimes while preserving repair, maintenance, threshold and safety locks.
+
 ### 0.3.7 (2026-12-21)
 
 - Restores the required loop order: automatic mode runs all selected valves in sequence; a direct manual run starts with the first switched valve and then continues with the selected valves.

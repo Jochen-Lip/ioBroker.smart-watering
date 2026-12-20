@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.7",
+    "version": "0.3.8",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,10 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.8": {
+        "en": "Fixes single-valve loops so parallel partners outside the current queue stay closed. Previously unselected valves can join a running manual loop, keep their VIS On/Off state and start on their turn. Both runtimes preserve repair, maintenance, threshold and safety locks.",
+        "de": "Korrigiert Ein-Ventil-Schleifen: Parallel partner außerhalb der aktuellen Queue bleiben geschlossen. Zuvor nicht ausgewählte Ventile können einer laufenden Handschleife beitreten, behalten ihren VIS-Aus/An-Zustand und starten an ihrer Reihe. Beide Laufzeiten bewahren Reparatur-, Wartungs-, Schwellen- und Sicherheitssperren."
+      },
       "0.3.7": {
         "en": "Restores automatic and first-switched manual loop order with selected follow-up valves. Parallel groups and flush cycling work in both runtimes; flush timers cannot reopen paused valves. Repair, maintenance output testing, all-valve presets and thresholds are covered by regression tests through valve 32.",
         "de": "Stellt die Automatikfolge und den Handstart ab dem zuerst eingeschalteten Ventil mit den gewählten Folgeventilen wieder her. Parallelgruppen und Spültakt funktionieren in beiden Laufzeiten; Spültimer öffnen pausierte Ventile nicht. Reparatur, Wartungs-Ausgangstest, Ventilvorgaben und Schwellen sind bis Ventil 32 regressionstestiert."
