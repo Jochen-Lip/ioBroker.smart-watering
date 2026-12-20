@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.5",
+    "version": "0.3.6",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,10 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.6": {
+        "en": "Fixes loop control for up to 32 valves. Automatic and global manual runs use only selected valves; direct manual starts no longer fall through to another valve. Hardware output and sequence tests cover every valve 1–32.",
+        "de": "Korrigiert die Schleifensteuerung für bis zu 32 Ventile. Automatik und globaler Manuelstart verwenden nur ausgewählte Ventile; direkte Einzelstarts weichen nicht mehr auf ein anderes Ventil aus. Hardware-Ausgänge und Reihenfolgen sind für alle Ventile 1–32 getestet."
+      },
       "0.3.5": {
         "en": "Fixes repeated adapter restarts caused by startup writes to the instance object in 0.3.4. Runtime recovery is now read-only as in the original startup behavior, while the VIS-2 update remains active.",
         "de": "Behebt wiederholte Adapter-Neustarts durch Schreibzugriffe auf das Instanzobjekt beim Start in 0.3.4. Die Laufzeit-Wiederherstellung arbeitet jetzt wieder schreibfrei wie im ursprünglichen Startverhalten; die VIS-2-Aktualisierung bleibt aktiv."

@@ -131,6 +131,13 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.6 (2026-12-21)
+
+- Fixes loop queues for up to 32 valves: automatic and global manual runs use only selected valves.
+- A direct manual start is restricted to the requested valve; a blocked valve 2 can no longer fall through to valve 3.
+- Every requested start 1–32 is tested against its own hardware output, including the selected sequence 2 → 4 → 32.
+- Restores complete water-time threshold field names and avoids four phantom default valves in the JavaScript runtime.
+
 ### 0.3.5 (2026-12-20)
 
 - Fixes repeated adapter restarts caused by 0.3.4 writing recovered settings to `system.adapter.*` during startup.
