@@ -617,10 +617,7 @@ if (process.argv.includes('--install')) {
 	} catch (e) {
 		console.error(`Adapterkarte: ${e.message || e}`);
 	}
-	process.exit(0);
-}
-
-if (require.main !== module) {
+} else if (require.main !== module) {
 	module.exports = startAdapter;
 } else {
 	startAdapter();
