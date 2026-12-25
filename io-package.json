@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.13",
+    "version": "0.3.14",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,18 +19,18 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
-      "0.3.13": {
-        "en": "Fixes migration of legacy irrigation schedules: time, activation, weekdays, astro settings and holidays are preserved without replacing existing schedule channels.",
-        "de": "Korrigiert die Migration alter Bewässerungszeiten: Uhrzeit, Aktivierung, Wochentage, Astro-Einstellungen und Feiertage bleiben erhalten, ohne vorhandene Schaltzeit-Kanäle zu ersetzen.",
-        "ru": "Исправлена миграция старых расписаний полива: время, активация, дни недели, настройки астрономии и праздники сохраняются без замены существующих каналов расписания.",
-        "pt": "Corrige a migração de horários antigos de rega: hora, ativação, dias da semana, definições astronómicas e feriados são preservados sem substituir os canais existentes.",
-        "nl": "Corrigeert de migratie van oude beregeningstijden: tijd, activering, weekdagen, astro-instellingen en feestdagen blijven behouden zonder bestaande kanalen te vervangen.",
-        "fr": "Corrige la migration des anciens horaires d’arrosage : heure, activation, jours de semaine, réglages astronomiques et jours fériés sont conservés sans remplacer les canaux existants.",
-        "it": "Corregge la migrazione dei vecchi programmi di irrigazione: orario, attivazione, giorni della settimana, impostazioni astronomiche e festività vengono mantenuti senza sostituire i canali esistenti.",
-        "es": "Corrige la migración de los horarios antiguos de riego: se conservan la hora, la activación, los días de la semana, los ajustes astronómicos y los festivos sin sustituir los canales existentes.",
-        "pl": "Naprawia migrację starych harmonogramów nawadniania: godzina, aktywacja, dni tygodnia, ustawienia astronomiczne i święta są zachowywane bez zastępowania istniejących kanałów.",
-        "uk": "Виправлено міграцію старих розкладів поливу: час, активація, дні тижня, астрономічні налаштування та свята зберігаються без заміни наявних каналів розкладу.",
-        "zh-cn": "修复旧灌溉计划的迁移：保留时间、启用状态、星期、天文设置和节假日，不再替换现有计划通道。"
+      "0.3.14": {
+        "en": "Fixes schedule synchronization after saving or restarting: newer Admin settings take precedence over stale states, while later VIS changes remain preserved.",
+        "de": "Korrigiert die Synchronisation der Schaltzeiten nach Speichern oder Neustart: Neuere Admin-Einstellungen haben Vorrang vor veralteten Datenpunkten, spätere VIS-Änderungen bleiben erhalten.",
+        "ru": "Исправлена синхронизация расписаний после сохранения или перезапуска: новые настройки Admin имеют приоритет над устаревшими состояниями, а последующие изменения VIS сохраняются.",
+        "pt": "Corrige a sincronização dos horários após guardar ou reiniciar: as definições mais recentes do Admin prevalecem sobre estados desatualizados e as alterações posteriores no VIS são preservadas.",
+        "nl": "Corrigeert de synchronisatie van schakeltijden na opslaan of herstarten: nieuwere Admin-instellingen gaan voor op verouderde statussen en latere VIS-wijzigingen blijven behouden.",
+        "fr": "Corrige la synchronisation des horaires après enregistrement ou redémarrage : les réglages Admin plus récents priment sur les états obsolètes et les modifications VIS ultérieures sont conservées.",
+        "it": "Corregge la sincronizzazione degli orari dopo il salvataggio o il riavvio: le impostazioni Admin più recenti prevalgono sugli stati obsoleti e le successive modifiche VIS vengono mantenute.",
+        "es": "Corrige la sincronización de horarios tras guardar o reiniciar: los ajustes más recientes de Admin prevalecen sobre los estados obsoletos y se conservan los cambios posteriores de VIS.",
+        "pl": "Naprawia synchronizację harmonogramów po zapisaniu lub ponownym uruchomieniu: nowsze ustawienia Admin mają pierwszeństwo przed nieaktualnymi stanami, a późniejsze zmiany VIS są zachowywane.",
+        "uk": "Виправлено синхронізацію розкладів після збереження або перезапуску: новіші налаштування Admin мають пріоритет над застарілими станами, а пізніші зміни VIS зберігаються.",
+        "zh-cn": "修复保存或重启后的计划同步：较新的 Admin 设置优先于过期状态，同时保留之后的 VIS 更改。"
       }
     },
     "desc": {
