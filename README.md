@@ -131,6 +131,12 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.13 (2026-12-25)
+
+- Fixes migration of legacy flat and grouped irrigation schedules.
+- Preserves configured times, activation, weekdays, astro settings and holidays without replacing existing schedule channels.
+- Adds regression tests for migrated timer values and existing schedule channels.
+
 ### 0.3.12 (2026-12-25)
 
 - Improves tank filling: running valves pause during filling and resume with their exact remaining time in manual and automatic operation.

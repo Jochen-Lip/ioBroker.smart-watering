@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.12",
+    "version": "0.3.13",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,18 +19,18 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
-      "0.3.12": {
-        "en": "Improves tank filling and resumes paused watering with the exact remaining time. Fixes VIS-2 winter pause, night quiet and valve-name synchronization. Expands German and English help.",
-        "de": "Verbessert die Tankbefüllung und setzt pausierte Bewässerung mit der exakten Restzeit fort. Korrigiert Winterpause, Nachtruhe und Ventilnamen in VIS-2. Erweitert die deutsche und englische Hilfe.",
-        "ru": "Улучшено наполнение бака и возобновление полива с точным оставшимся временем. Исправлены зимняя пауза, ночной режим и имена клапанов в VIS-2. Расширена справка на немецком и английском языках.",
-        "pt": "Melhora o enchimento do depósito e retoma a rega pausada com o tempo restante exato. Corrige a pausa de inverno, o descanso noturno e os nomes das válvulas no VIS-2. Amplia a ajuda em alemão e inglês.",
-        "nl": "Verbetert het vullen van de tank en hervat gepauzeerde beregening met de exacte resttijd. Corrigeert winterpauze, nachtrust en klepnamen in VIS-2. Breidt de Duitse en Engelse help uit.",
-        "fr": "Améliore le remplissage du réservoir et reprend l’arrosage en pause avec le temps restant exact. Corrige la pause hivernale, le repos nocturne et les noms des vannes dans VIS-2. Développe l’aide en allemand et en anglais.",
-        "it": "Migliora il riempimento del serbatoio e riprende l’irrigazione in pausa con il tempo residuo esatto. Corregge pausa invernale, riposo notturno e nomi delle valvole in VIS-2. Amplia la guida in tedesco e inglese.",
-        "es": "Mejora el llenado del depósito y reanuda el riego pausado con el tiempo restante exacto. Corrige la pausa invernal, el descanso nocturno y los nombres de las válvulas en VIS-2. Amplía la ayuda en alemán e inglés.",
-        "pl": "Ulepsza napełnianie zbiornika i wznawia wstrzymane nawadnianie z dokładnym pozostałym czasem. Naprawia przerwę zimową, ciszę nocną i nazwy zaworów w VIS-2. Rozszerza pomoc niemiecką i angielską.",
-        "uk": "Покращує наповнення бака та відновлює призупинений полив із точним залишком часу. Виправляє зимову паузу, нічний спокій і назви клапанів у VIS-2. Розширює довідку німецькою та англійською.",
-        "zh-cn": "改进水箱注水，并按精确剩余时间恢复暂停的灌溉。修复 VIS-2 的冬季暂停、夜间静默和阀门名称同步。扩充德语和英语帮助。"
+      "0.3.13": {
+        "en": "Fixes migration of legacy irrigation schedules: time, activation, weekdays, astro settings and holidays are preserved without replacing existing schedule channels.",
+        "de": "Korrigiert die Migration alter Bewässerungszeiten: Uhrzeit, Aktivierung, Wochentage, Astro-Einstellungen und Feiertage bleiben erhalten, ohne vorhandene Schaltzeit-Kanäle zu ersetzen.",
+        "ru": "Исправлена миграция старых расписаний полива: время, активация, дни недели, настройки астрономии и праздники сохраняются без замены существующих каналов расписания.",
+        "pt": "Corrige a migração de horários antigos de rega: hora, ativação, dias da semana, definições astronómicas e feriados são preservados sem substituir os canais existentes.",
+        "nl": "Corrigeert de migratie van oude beregeningstijden: tijd, activering, weekdagen, astro-instellingen en feestdagen blijven behouden zonder bestaande kanalen te vervangen.",
+        "fr": "Corrige la migration des anciens horaires d’arrosage : heure, activation, jours de semaine, réglages astronomiques et jours fériés sont conservés sans remplacer les canaux existants.",
+        "it": "Corregge la migrazione dei vecchi programmi di irrigazione: orario, attivazione, giorni della settimana, impostazioni astronomiche e festività vengono mantenuti senza sostituire i canali esistenti.",
+        "es": "Corrige la migración de los horarios antiguos de riego: se conservan la hora, la activación, los días de la semana, los ajustes astronómicos y los festivos sin sustituir los canales existentes.",
+        "pl": "Naprawia migrację starych harmonogramów nawadniania: godzina, aktywacja, dni tygodnia, ustawienia astronomiczne i święta są zachowywane bez zastępowania istniejących kanałów.",
+        "uk": "Виправлено міграцію старих розкладів поливу: час, активація, дні тижня, астрономічні налаштування та свята зберігаються без заміни наявних каналів розкладу.",
+        "zh-cn": "修复旧灌溉计划的迁移：保留时间、启用状态、星期、天文设置和节假日，不再替换现有计划通道。"
       }
     },
     "desc": {
