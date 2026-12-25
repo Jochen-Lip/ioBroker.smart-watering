@@ -596,19 +596,19 @@
                     done();
                 }
             }
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.active', function (e, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.active', function (e, state) {
                 if (!e && state && Object.prototype.hasOwnProperty.call(state, 'val')) {
                     bwPause.aktiv = state.val === true || state.val === 1 || String(state.val).toLowerCase() === 'true';
                 }
                 fin();
             });
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.from', function (e, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.from', function (e, state) {
                 if (!e && state && state.val) {
                     bwPause.von = String(state.val);
                 }
                 fin();
             });
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.to', function (e, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.to', function (e, state) {
                 if (!e && state && state.val) {
                     bwPause.bis = String(state.val);
                 }
@@ -634,9 +634,9 @@
                 }
                 return;
             }
-            setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.from', bwPause.von || '', function () {
-                setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.to', bwPause.bis || '', function () {
-                    setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.active', !!bwPause.aktiv, function () {
+            setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.from', bwPause.von || '', function () {
+                setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.to', bwPause.bis || '', function () {
+                    setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.active', !!bwPause.aktiv, function () {
                         if (done) {
                             done(null);
                         }
@@ -664,7 +664,7 @@
         panel.setAttribute('data-bw-saison-panel', '1');
         panel.innerHTML = '<h3>Winterpause</h3>' +
             '<p>Im festgelegten Zeitraum wird nicht bewässert. Danach läuft die Zeitschaltung wieder so, wie sie oben eingerichtet ist.</p>';
-        var felder = [['von', 'from'], ['bis', 'to']];
+        var felder = [['von', 'Von'], ['bis', 'Bis']];
         var inputs = {};
         var fokus = 'von';
         var calHost = doc.createElement('div');

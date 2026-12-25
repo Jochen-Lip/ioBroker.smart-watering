@@ -5,9 +5,9 @@ const C = require('./constants');
 /**
  * Überträgt native.events (Ventilauswahl-Admin) auf die Laufzeit-Datenpunkte.
  * Zuordnung pro Zeile i (0-basiert), Ventil nr = i + 1:
- *   enabled      → Ventil{nr}.Konfig.Aktiviert (+ SchleifenSteuerung.Ventil{nr} parallel)
- *   name         → Ventil{nr}.Konfig.Ventil{nr}Ausgang
- *   wateringTime → Ventil{nr}.Konfig.Bewaesserungsdauer
+ *   enabled      → Ventil{nr}.config.enabled (+ loopControl.valve{nr} parallel)
+ *   name         → Ventil{nr}.config.Ventil{nr}Ausgang
+ *   wateringTime → Ventil{nr}.config.wateringDuration
  *
  * @param adapter
  */
@@ -26,13 +26,13 @@ async function syncEventsFromConfig(adapter) {
 		const base = P.ventilBase(nr);
 
 		if (typeof row.enabled === 'boolean') {
-			await adapter.setStateAsync(`${base}.Konfig.Aktiviert`, row.enabled, true);
-			await adapter.setStateAsync(`${P.SCHLEIFE_BASE}.Ventil${nr}`, row.enabled, true);
+			await adapter.setStateAsync(`${base}.config.enabled`, row.enabled, true);
+			await adapter.setStateAsync(`${P.SCHLEIFE_BASE}.valve${nr}`, row.enabled, true);
 			count += 2;
 		}
 
 		if (row.name !== undefined && row.name !== null) {
-			await adapter.setStateAsync(`${base}.Konfig.Ventil${nr}Ausgang`, String(row.name), true);
+			await adapter.setStateAsync(`${base}.config.valve${nr}Ausgang`, String(row.name), true);
 			count++;
 		}
 
@@ -40,7 +40,7 @@ async function syncEventsFromConfig(adapter) {
 		if (dauer !== undefined && dauer !== null && dauer !== '') {
 			const min = Number(dauer);
 			if (!Number.isNaN(min) && min > 0) {
-				await adapter.setStateAsync(`${base}.Konfig.Bewaesserungsdauer`, min, true);
+				await adapter.setStateAsync(`${base}.config.wateringDuration`, min, true);
 				count++;
 			}
 		}

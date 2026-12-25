@@ -1,6 +1,6 @@
     var STYLE_ID = 'smart-watering-admin-css';
     var BW_CSS_VER = '1493';
-    var BW_LAYOUT_VER = 1686;
+    var BW_LAYOUT_VER = 1685;
     var TAB2_ANALOG_CLOCK_URL = '/adapter/smart-watering/tab2-analog-clock.html?v=' + BW_CSS_VER;
     var TAB2_ASTRO_SETTINGS_URL = '/adapter/smart-watering/tab2-astro-settings.html?v=1495';
     var TAB2_ZEIT_HINT = 'HH:MM';
@@ -161,11 +161,11 @@
         zeitOn: 'Zeitsteuerung ist aktiv – klicken zum Deaktivieren',
         zeitOff: 'Zeitsteuerung ist inaktiv – klicken zum Aktivieren',
         zeit: 'HH:MM eintippen oder Uhr-Symbol / Doppelklick für digitale Zeitauswahl.',
-        wochentag: 'Wochentage Mo–So je Schaltzeit (scheduleN.monday … TagSo)',
+        wochentag: 'Wochentage Mo–So je Schaltzeit (SchaltzeitN.monday … TagSo)',
         wochentagFt: 'Feiertage: Fenster für Bundesland oder Land und den Feiertags-Datenpunkt',
         astroEinOn: 'Astro-Zeit ist aktiv – feste Uhrzeit ist aus. Klicken schaltet Astro aus.',
         astroEinOff: 'Astro-Zeit ist aus – klicken schaltet auf Astro und die Uhrzeit aus.',
-        astroTyp: 'Astro-Ereignis (scheduleN.astroType)',
+        astroTyp: 'Astro-Ereignis (SchaltzeitN.astroType)',
         astroOffset: 'Verschiebung in Minuten (SchaltzeitN.AstroOffset)',
         astroSettings: 'Astro-Typ und Verschiebung einstellen',
         clear: 'Zeit-Eingabe löschen',
@@ -175,7 +175,7 @@
         'An/Aus': 'Ventil aktivieren oder deaktivieren',
         'An / Aus': 'Ventil aktivieren oder deaktivieren',
         'On / Off': 'Ventil aktivieren oder deaktivieren',
-        'active': 'Ventil aktivieren oder deaktivieren',
+        'Aktiv': 'Ventil aktivieren oder deaktivieren',
         'Name': 'Name der Bewässerungszone / des Ventils',
         'Objekt-ID-Sprinkler': 'Datenpunkt zum Magnetventil oder Aktor',
         'Objekt-ID': 'Datenpunkt zum Magnetventil oder Aktor',
@@ -183,14 +183,14 @@
     };
     var TAB2_HEADER_TIPS = {
         'Nr': 'Laufende Nummer der Schaltzeit',
-        'active': 'Schaltzeit ein- oder ausschalten (SchaltzeitNAktiv)',
+        'Aktiv': 'Schaltzeit ein- oder ausschalten (SchaltzeitNAktiv)',
         'Active': 'Schaltzeit ein- oder ausschalten (SchaltzeitNAktiv)',
-        'time': 'Feste Uhrzeit (HH:MM) für SchaltzeitN',
+        'Zeit': 'Feste Uhrzeit (HH:MM) für SchaltzeitN',
         'Time': 'Fixed time (HH:MM) for SchaltzeitN',
         'Nächste Zeitschalt': 'Feste Uhrzeit oder nächste Astro-Schaltzeit (24h)',
         'Wochentag?': 'Mo–So und FT (Feiertage) je Schaltzeit',
         'Wochentage/Feiertage': 'Mo–So und Feiertage je Schaltzeit',
-        'Weekday?': 'Applies on Mo–Su for this Schaltzeit (scheduleN.monday…TagSo)',
+        'Weekday?': 'Applies on Mo–Su for this Schaltzeit (SchaltzeitN.monday…TagSo)',
         'Weekdays/Holidays': 'Weekdays and holidays for this Schaltzeit',
         'Ein': 'Astro-Zeitschaltuhr ein/aus (SchaltzeitN.Astro)',
         'On': 'Astro time switch on/off (SchaltzeitN.Astro)',

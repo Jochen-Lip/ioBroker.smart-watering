@@ -110,7 +110,7 @@ vis.binds['smart-watering'].tank = function (el, data) {
         data-vis-set="smart-watering"
         data-vis-type="static"
         data-vis-name="Wassertank"
-        data-vis-attrs="tank[1];oid[smart-watering.0.waterTankControl.Tank1.displays.Fuellstand];level_min[0];level_max[100]">
+        data-vis-attrs="tank[1];oid[smart-watering.0.waterTankControl.Tank1.displays.level];level_min[0];level_max[100]">
     <div class="vis-widget <%== this.data.attr('class') %>" id="<%= this.data.attr('wid') %>" style="width: 150px; height: 211px;">
         <div class="vis-widget-body" <%= (el) -> vis.binds['smart-watering'].tank(el, data) %>>
             <div class="bw-tank">
@@ -286,6 +286,1690 @@ vis.binds['smart-watering'].tank = function (el, data) {
 		<%= (el) -> vis.binds['vis-inventwo'].universalButton2(el, this.data,'universal') %>
 		<%= (el) -> vis.binds['vis-inventwo'].hideImgFilterFields(el) %>
 	</div>
+</script>
+
+<style>
+    .MuiAccordionSummary-content,
+    .MuiAccordionSummary-content.Mui-expanded {
+        font-weight: 700 !important;
+    }
+    .uw {
+        box-sizing: border-box;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        color: #fff;
+        font-family: "Arial Black", "Arial Narrow", Impact, sans-serif;
+        user-select: none;
+        overflow: visible;
+        background: transparent;
+    }
+    .uw-uhr {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        gap: 2%;
+        padding: 0 5%;
+    }
+    .uw-uhr.uw-3d,
+    .uw-balken {
+        overflow: visible;
+    }
+    .uw-uhr .uw-zahl,
+    .uw-sek .uw-zahl,
+    .uw-balken .uw-gross {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+    .uw-frei {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        z-index: 3;
+    }
+    .uw-3d {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 22px;
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 32%),
+            linear-gradient(180deg, #5a5a5a 0%, #2a2a2a 38%, #101010 72%, #050505 100%);
+        box-shadow:
+            0 16px 26px rgba(0, 0, 0, 0.55),
+            inset 0 2px 0 rgba(255, 255, 255, 0.7),
+            inset 0 -10px 16px rgba(0, 0, 0, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        overflow: hidden;
+    }
+    .uw-uhr.ohne,
+    .uw-sek.ohne {
+        background: none !important;
+        box-shadow: none !important;
+        border-color: transparent !important;
+    }
+    .uw-uhr .uw-zahl {
+        overflow: visible;
+        white-space: nowrap;
+    }
+    .uw-zahl {
+        position: relative;
+        z-index: 1;
+        font-weight: 900;
+        line-height: 0.85;
+        letter-spacing: -0.04em;
+        color: #f7f7f7;
+        text-shadow:
+            0 1px 0 #ffffff,
+            0 2px 0 #e4e4e4,
+            0 3px 0 #c8c8c8,
+            0 4px 0 #a3a3a3,
+            0 5px 0 #7a7a7a,
+            0 7px 0 #4a4a4a,
+            0 10px 14px rgba(0, 0, 0, 0.6);
+    }
+    .uw-punkte {
+        position: absolute;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+    }
+    .uw-punkt {
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 30%, #ffffff, #d8d8d8 38%, #6a6a6a 78%);
+        box-shadow:
+            0 1px 0 #ffffff,
+            0 3px 0 #3a3a3a,
+            0 5px 6px rgba(0, 0, 0, 0.5);
+    }
+    .uw-punkte.aus { visibility: hidden; }
+    .uw-sek {
+        z-index: 5;
+        overflow: visible;
+        padding: 0;
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.05) 22%, rgba(255, 255, 255, 0) 40%),
+            linear-gradient(180deg, #8a8a8a 0%, #4c4c4c 16%, #222 46%, #070707 78%, #161616 100%);
+        box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.45),
+            0 7px 0 #050505,
+            0 14px 18px rgba(0, 0, 0, 0.6),
+            inset 0 2px 0 rgba(255, 255, 255, 0.95),
+            inset 0 -14px 16px rgba(0, 0, 0, 0.8),
+            inset 4px 0 8px rgba(255, 255, 255, 0.12),
+            inset -4px 0 8px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .uw-sek .uw-zahl {
+        letter-spacing: 0;
+        text-shadow:
+            0 1px 0 #dedede,
+            0 2px 0 #8d8d8d,
+            0 3px 0 #2e2e2e;
+    }
+    .uw-wetter { z-index: 4; display: flex; align-items: center; justify-content: center; }
+    .uw-icon-slot { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .uw-icon-slot .uw-icon,
+    .uw-icon-slot .uw-vsvg,
+    .uw-icon-slot .uw-vicon { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .uw-pfeilbox {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+    .uw-pfeil {
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+        color: #d0d0d0;
+        transform-origin: 50% 63%;
+    }
+    /* Zustandsspezifische Pfeilbilder (fertig gezeichnet) — ohne Drehen/Umfärben. */
+    .uw-pfeil-foto {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+        object-position: center;
+        transform: none;
+    }
+    /* Legacy: ein PNG für alle Zustände — Form per Luminanz-Maske, Farbe/Drehung per Klasse. */
+    .uw-pfeil-bild {
+        width: 100%;
+        height: 100%;
+        display: block;
+        transform-origin: 50% 50%;
+        background-color: #d0d0d0;
+        -webkit-mask-image: var(--uw-pfeil);
+        mask-image: var(--uw-pfeil);
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-source-type: luminance;
+        mask-mode: luminance;
+    }
+    .uw-pfeil-schatten { fill: #050505; fill-rule: evenodd; }
+    .uw-pfeil-koerper { fill: currentColor; fill-rule: evenodd; }
+    .uw-pfeil-licht { fill-rule: evenodd; }
+    .uw-pfeil-kante { fill: none; stroke: #ffffff; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; opacity: 0.7; }
+    .uw-pfeil.hoch { color: #3adf2a; transform: none; }
+    .uw-pfeil.runter { color: #ff2a1a; transform: rotate(180deg); }
+    .uw-pfeil.gleich.links,
+    .uw-pfeil.mitte.links { color: #d0d0d0; transform: rotate(90deg); }
+    .uw-pfeil.gleich.rechts,
+    .uw-pfeil.mitte.rechts { color: #d0d0d0; transform: rotate(-90deg); }
+    /* Custom: links.png/rechts.png sind horizontal; Tendenz dreht und färbt. */
+    .uw-pfeil-bild.hoch { background-color: #3adf2a; }
+    .uw-pfeil-bild.runter { background-color: #ff2a1a; }
+    .uw-pfeil-bild.gleich,
+    .uw-pfeil-bild.mitte { background-color: #d0d0d0; }
+    .uw-pfeil-bild.hoch.links { transform: rotate(90deg); }
+    .uw-pfeil-bild.hoch.rechts { transform: rotate(-90deg); }
+    .uw-pfeil-bild.runter.links { transform: rotate(-90deg); }
+    .uw-pfeil-bild.runter.rechts { transform: rotate(90deg); }
+    /* gleich: PNGs zeigen von Haus aus nach außen → 180° = zur Uhr (innen). */
+    .uw-pfeil-bild.gleich.links,
+    .uw-pfeil-bild.mitte.links,
+    .uw-pfeil-bild.gleich.rechts,
+    .uw-pfeil-bild.mitte.rechts { transform: rotate(180deg); }
+    .uw-tag, .uw-datum {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 700;
+        white-space: nowrap;
+        z-index: 4;
+        -webkit-font-smoothing: auto;
+        text-shadow:
+            1px 1px 0 #4a4a4a,
+            0 1px 0 #ffffff;
+    }
+    .uw-balken {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: visible;
+        z-index: 2;
+    }
+    .uw-gruen { border-radius: 999px 0 0 999px; }
+    .uw-rot { border-radius: 0 999px 999px 0; }
+    .uw-balken-klar:before { display: none; }
+    .uw-balken:before {
+        content: "";
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        top: 8%;
+        height: 38%;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+        pointer-events: none;
+    }
+    .uw-gross {
+        position: relative;
+        z-index: 1;
+        line-height: 0.85;
+        letter-spacing: -0.04em;
+        text-shadow: none;
+    }
+    .uw-einheit {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        width: 1.7em;
+        height: 1.7em;
+        transform: translateY(-50%);
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.62em;
+        font-weight: 700;
+    }
+    .uw-einheit-links { left: 3%; }
+    .uw-einheit-rechts { right: 3%; }
+    .uw-vorhersage {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        z-index: 6;
+    }
+    .uw-vtag {
+        width: 18%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.08em;
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+    .uw-vsvg, .uw-vicon { width: 100%; height: auto; display: block; }
+    .uw-vorhersage.vertikal {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0.35em;
+    }
+    .uw-vorhersage.vertikal .uw-vtag {
+        width: auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0.45em;
+    }
+    .uw-vorhersage.vertikal .uw-vsvg,
+    .uw-vorhersage.vertikal .uw-vicon {
+        width: 2.4em;
+        flex: 0 0 2.4em;
+    }
+    .uw-vmax { line-height: 1; }
+    .uw-vmin { font-size: 0.82em; line-height: 1; opacity: 0.9; }
+    .uw-mond {
+        z-index: 4;
+        border-radius: 50%;
+        box-shadow: 0 8px 14px rgba(0, 0, 0, 0.45);
+        background: transparent center / cover no-repeat;
+    }
+</style>
+<script type="text/javascript">
+if (vis.editMode) {
+    $.extend(true, systemDictionary, {
+        'Uhr/Wetter': { en: 'Clock/Weather', de: 'Uhr/Wetter' },
+        'group_common': { en: 'Background', de: 'Hintergrund' },
+        'group_uhr': { en: 'Clock', de: 'Uhr' },
+        'group_uhr-position': { en: 'Clock position', de: 'Uhr — Position' },
+        'group_uhr-hintergrund': { en: 'Clock background', de: 'Uhr — Hintergrund' },
+        'group_uhr-knopf': { en: 'Clock button', de: 'Uhr — Knopf' },
+        'group_uhr-schrift': { en: 'Clock font', de: 'Uhr — Schrift' },
+        'group_uhr-lage': { en: 'Hours/minutes position', de: 'Uhr — Stunden/Minuten-Lage' },
+        'group_uhr-punkte': { en: 'Blinking colon', de: 'Uhr — Doppelpunkt' },
+        'group_sekunden': { en: 'Seconds', de: 'Sekunden' },
+        'group_wochentag': { en: 'Weekday', de: 'Wochentag' },
+        'group_datum': { en: 'Date', de: 'Datum' },
+        'group_pfeile': { en: 'Arrows', de: 'Pfeile' },
+        'group_temperatur': { en: 'Temperature', de: 'Temperatur' },
+        'group_luftdruck': { en: 'Air pressure', de: 'Luftdruck' },
+        'group_mond': { en: 'Moon', de: 'Mond' },
+        'group_wetter': { en: 'Weather', de: 'Wetter' },
+        'group_vorhersage': { en: '5-day forecast', de: 'Vorhersage 5 Tage' },
+        'hintergrund': { en: 'Background', de: 'Hintergrund' },
+        'farbiger-hintergrund': { en: 'Colored tendency background', de: 'Farbiger Hintergrund (Tendenzfarbe)' },
+        'zahlen-farbe': { en: 'Number color (if colored background off)', de: 'Zahlenfarbe (wenn farbiger Hintergrund aus)' },
+        'Hell': { en: 'Light', de: 'Hell' },
+        'Dunkel': { en: 'Dark', de: 'Dunkel' },
+        'uhr-x': { en: 'Clock from left (%)', de: 'Uhr von links (%)' },
+        'uhr-y': { en: 'Clock from top (%)', de: 'Uhr von oben (%)' },
+        'uhr-breite': { en: 'Hours and minutes background width (%)', de: 'Hintergrund Stunden/Minuten Breite (%)' },
+        'uhr-hoehe': { en: 'Hours and minutes background height (%)', de: 'Hintergrund Stunden/Minuten Höhe (%)' },
+        'uhr-hintergrund': { en: 'Clock button', de: 'Knopf der Uhr' },
+        'sekunden-hintergrund': { en: 'Seconds button', de: 'Knopf der Sekunden' },
+        'stunden-breite': { en: 'Hour character width (%), 100 is normal', de: 'Zeichenbreite Stunden (%, 100 ist normal)' },
+        'minuten-breite': { en: 'Minute character width (%), 100 is normal', de: 'Zeichenbreite Minuten (%, 100 ist normal)' },
+        'punkte': { en: 'Blinking dots', de: 'Doppelpunkt blinkend' },
+        'punkte-groesse': { en: 'Colon size (%)', de: 'Größe des Doppelpunkts (%)' },
+        'punkte-x': { en: 'Colon from left (%)', de: 'Doppelpunkt von links (%)' },
+        'punkte-y': { en: 'Colon from top (%)', de: 'Doppelpunkt von oben (%)' },
+        'uhr-schrift': { en: 'Clock font', de: 'Schrift der Uhr' },
+        'uhr-groesse': { en: 'Clock text size (%)', de: 'Schriftgröße der Uhr (%)' },
+        'uhr-stil': { en: 'Clock text style', de: 'Schriftstil der Uhr' },
+        'stunden-x': { en: 'Hours from left on the clock (%)', de: 'Stunden auf der Uhr von links (%)' },
+        'stunden-y': { en: 'Hours from top on the clock (%)', de: 'Stunden auf der Uhr von oben (%)' },
+        'minuten-x': { en: 'Minutes from left on the clock (%)', de: 'Minuten auf der Uhr von links (%)' },
+        'minuten-y': { en: 'Minutes from top on the clock (%)', de: 'Minuten auf der Uhr von oben (%)' },
+        'ArialBlack': { en: 'Arial Black', de: 'Arial Black' },
+        'Impact': { en: 'Impact', de: 'Impact' },
+        'Arial': { en: 'Arial', de: 'Arial' },
+        'Verdana': { en: 'Verdana', de: 'Verdana' },
+        'Courier': { en: 'Digital', de: 'Digital' },
+        'Georgia': { en: 'Serif', de: 'Serif' },
+        'Normal': { en: 'Normal', de: 'Normal' },
+        'Fett': { en: 'Bold', de: 'Fett' },
+        'sekunden': { en: 'Seconds', de: 'Sekunden' },
+        'sekunden-schrift': { en: 'Seconds font', de: 'Schrift der Sekunden' },
+        'sekunden-breite': { en: 'Seconds background width (%)', de: 'Hintergrund Sekunden Breite (%)' },
+        'sekunden-hoehe': { en: 'Seconds background height (%)', de: 'Hintergrund Sekunden Höhe (%)' },
+        'sekunden-groesse': { en: 'Seconds text size (%)', de: 'Schriftgröße der Sekunden (%)' },
+        'sekunden-stil': { en: 'Seconds text style', de: 'Schriftstil der Sekunden' },
+        'sek-zahl-x': { en: 'Seconds digits from left on the button (%)', de: 'Sekundenziffer auf dem Knopf von links (%)' },
+        'sek-zahl-y': { en: 'Seconds digits from top on the button (%)', de: 'Sekundenziffer auf dem Knopf von oben (%)' },
+        'sekunden-x': { en: 'Seconds from left (%)', de: 'Sekunden von links (%)' },
+        'sekunden-y': { en: 'Seconds from top (%)', de: 'Sekunden von oben (%)' },
+        'wochentag-schrift': { en: 'Weekday font', de: 'Schrift des Wochentags' },
+        'wochentag-groesse': { en: 'Weekday text size (%)', de: 'Schriftgröße Wochentag (%)' },
+        'wochentag-stil': { en: 'Weekday text style', de: 'Schriftstil des Wochentags' },
+        'wochentag-x': { en: 'Weekday from left (%)', de: 'Wochentag von links (%)' },
+        'wochentag-y': { en: 'Weekday from top (%)', de: 'Wochentag von oben (%)' },
+        'datum-schrift': { en: 'Date font', de: 'Schrift des Datums' },
+        'datum-groesse': { en: 'Date text size (%)', de: 'Schriftgröße Datum (%)' },
+        'datum-stil': { en: 'Date text style', de: 'Schriftstil des Datums' },
+        'datum-x': { en: 'Date from left (%)', de: 'Datum von links (%)' },
+        'datum-y': { en: 'Date from top (%)', de: 'Datum von oben (%)' },
+        'pfeil-groesse': { en: 'Arrow size (%)', de: 'Größe der Pfeile (%)' },
+        'balken-breite': { en: 'Both windows width (%)', de: 'Fensterbreite beide (%)' },
+        'balken-hoehe': { en: 'Both windows height (%)', de: 'Fensterhöhe beide (%)' },
+        'temp-fenster-breite': { en: 'Temperature window width (%)', de: 'Fensterbreite Temperatur (%)' },
+        'temp-fenster-hoehe': { en: 'Temperature window height (%)', de: 'Fensterhöhe Temperatur (%)' },
+        'druck-fenster-breite': { en: 'Air pressure window width (%)', de: 'Fensterbreite Luftdruck (%)' },
+        'druck-fenster-hoehe': { en: 'Air pressure window height (%)', de: 'Fensterhöhe Luftdruck (%)' },
+        'vorhersage': { en: '5-day forecast', de: 'Vorhersage 5 Tage' },
+        'vorhersage-richtung': { en: 'Forecast layout', de: 'Darstellung der Vorhersage' },
+        'Horizontal': { en: 'Horizontal', de: 'Horizontal' },
+        'Vertikal': { en: 'Vertical', de: 'Vertikal' },
+        'vorhersage-groesse': { en: 'Forecast width (%)', de: 'Breite der Vorhersage (%)' },
+        'vorhersage-schrift': { en: 'Forecast font', de: 'Schrift der Vorhersage' },
+        'vorhersage-stil': { en: 'Forecast text style', de: 'Schriftstil der Vorhersage' },
+        'vorhersage-x': { en: 'Forecast from left (%)', de: 'Vorhersage von links (%)' },
+        'vorhersage-y': { en: 'Forecast from top (%)', de: 'Vorhersage von oben (%)' },
+        'vorhersage-oid': { en: 'Forecast object ID', de: 'Vorhersage — Objekt-ID wählen' },
+        'pfeil-links': { en: 'Temperature arrow', de: 'Pfeil Temperatur' },
+        'pfeil-temp-gleich-bild': { en: 'Temperature arrow — steady', de: 'Pfeil Temperatur — gleich' },
+        'pfeil-temp-hoch-bild': { en: 'Temperature arrow — rising', de: 'Pfeil Temperatur — steigend' },
+        'pfeil-temp-runter-bild': { en: 'Temperature arrow — falling', de: 'Pfeil Temperatur — fallend' },
+        'pfeil-links-bild': { en: 'Temperature arrow graphic (legacy fallback)', de: 'Pfeil Temperatur — Fallback (alt, optional)' },
+        'temp-tendenz-min': { en: 'Temperature query interval (min). Comparison value is kept 50% longer.', de: 'Abfragezeit Temperatur-Tendenz (Minuten). Vergleichswert +50 %.' },
+        'pfeil-links-x': { en: 'Temperature arrow from left (%)', de: 'Pfeil Temperatur von links (%)' },
+        'pfeil-links-y': { en: 'Temperature arrow from top (%)', de: 'Pfeil Temperatur von oben (%)' },
+        'pfeil-rechts': { en: 'Air pressure arrow', de: 'Pfeil Luftdruck' },
+        'pfeil-druck-gleich-bild': { en: 'Air pressure arrow — steady', de: 'Pfeil Luftdruck — gleich' },
+        'pfeil-druck-hoch-bild': { en: 'Air pressure arrow — rising', de: 'Pfeil Luftdruck — steigend' },
+        'pfeil-druck-runter-bild': { en: 'Air pressure arrow — falling', de: 'Pfeil Luftdruck — fallend' },
+        'pfeil-rechts-bild': { en: 'Air pressure arrow graphic (legacy fallback)', de: 'Pfeil Luftdruck — Fallback (alt, optional)' },
+        'druck-tendenz-min': { en: 'Air pressure query interval (min). Comparison value is kept 50% longer.', de: 'Abfragezeit Luftdruck-Tendenz (Minuten). Vergleichswert +50 %.' },
+        'pfeil-rechts-x': { en: 'Air pressure arrow from left (%)', de: 'Pfeil Luftdruck von links (%)' },
+        'pfeil-rechts-y': { en: 'Air pressure arrow from top (%)', de: 'Pfeil Luftdruck von oben (%)' },
+        'temperatur': { en: 'Temperature', de: 'Temperatur' },
+        'temperatur-x': { en: 'Temperature from left (%)', de: 'Temperatur von links (%)' },
+        'temperatur-y': { en: 'Temperature from top (%)', de: 'Temperatur von oben (%)' },
+        'temp-zahl-x': { en: 'Temperature digits from left (%)', de: 'Temperaturzahl auf dem Balken von links (%)' },
+        'temp-schrift': { en: 'Temperature font', de: 'Schrift der Temperatur' },
+        'temp-groesse': { en: 'Temperature text size (%)', de: 'Schriftgröße der Temperatur (%)' },
+        'temp-stil': { en: 'Temperature text style', de: 'Schriftstil der Temperatur' },
+        'temp-zahl-y': { en: 'Temperature digits from top (%)', de: 'Temperaturzahl auf dem Balken von oben (%)' },
+        'temp-oid': { en: 'Temperature object ID', de: 'Temperatur — Objekt-ID wählen' },
+        'luftdruck': { en: 'Air pressure', de: 'Luftdruck' },
+        'luftdruck-x': { en: 'Air pressure from left (%)', de: 'Luftdruck von links (%)' },
+        'luftdruck-y': { en: 'Air pressure from top (%)', de: 'Luftdruck von oben (%)' },
+        'druck-zahl-x': { en: 'Pressure digits from left (%)', de: 'Luftdruckzahl auf dem Balken von links (%)' },
+        'druck-schrift': { en: 'Air pressure font', de: 'Schrift des Luftdrucks' },
+        'druck-groesse': { en: 'Air pressure text size (%)', de: 'Schriftgröße des Luftdrucks (%)' },
+        'druck-stil': { en: 'Air pressure text style', de: 'Schriftstil des Luftdrucks' },
+        'druck-zahl-y': { en: 'Pressure digits from top (%)', de: 'Luftdruckzahl auf dem Balken von oben (%)' },
+        'druck-oid': { en: 'Air pressure object ID', de: 'Luftdruck — Objekt-ID wählen' },
+        'mond': { en: 'Moon phase', de: 'Mondphase' },
+        'mond-groesse': { en: 'Moon size (%)', de: 'Größe der Mondphase (%)' },
+        'mond-x': { en: 'Moon from left (%)', de: 'Mond von links (%)' },
+        'mond-y': { en: 'Moon from top (%)', de: 'Mond von oben (%)' },
+        'mond-oid': { en: 'Moon phase object ID', de: 'Mondphase — Objekt-ID wählen' },
+        'wetter': { en: 'Weather icon', de: 'Wetter-Icon' },
+        'wetter-groesse': { en: 'Weather icon size (%)', de: 'Größe des Wetter-Icons (%)' },
+        'wetter-x': { en: 'Weather from left (%)', de: 'Wetter von links (%)' },
+        'wetter-y': { en: 'Weather from top (%)', de: 'Wetter von oben (%)' },
+        'wetter-tag-oid': { en: 'Day icon object ID', de: 'Icon Tag — Objekt-ID wählen' },
+        'wetter-nacht-oid': { en: 'Night icon object ID (optional)', de: 'Icon Nacht — Objekt-ID wählen (optional)' },
+        'tag-nacht': { en: 'Day/night switch (only if both icons are set)', de: 'Tag/Nacht umschalten (nur bei zwei Icon-Objekt-IDs)' },
+        'aufgang-oid': { en: 'Sunrise object ID (optional)', de: 'Sonnenaufgang — Objekt-ID (optional)' },
+        'untergang-oid': { en: 'Sunset object ID (optional)', de: 'Sonnenuntergang — Objekt-ID (optional)' },
+        'aufgang-zeit': { en: 'Fixed time only without object ID, e.g. 7:30', de: 'Uhrzeit nur ohne Objekt-ID, z. B. 7:30 oder 07:30' },
+        'untergang-zeit': { en: 'Fixed time only without object ID, e.g. 20:15', de: 'Uhrzeit nur ohne Objekt-ID, z. B. 20:15' }
+    });
+    for (var tagNr = 1; tagNr <= 5; tagNr++) {
+        systemDictionary['tag' + tagNr + '-icon-oid'] = { en: 'Day ' + tagNr + ' icon object ID', de: 'Tag ' + tagNr + ' Icon — Objekt-ID wählen' };
+        systemDictionary['tag' + tagNr + '-temp-oid'] = { en: 'Day ' + tagNr + ' temperature object ID', de: 'Tag ' + tagNr + ' Temperatur — Objekt-ID' };
+        systemDictionary['tag' + tagNr + '-min-oid'] = { en: 'Day ' + tagNr + ' low object ID', de: 'Tag ' + tagNr + ' Tiefstwert — Objekt-ID' };
+    }
+}
+
+vis.binds['uhr-wetter'] = vis.binds['uhr-wetter'] || {};
+vis.binds['uhr-wetter'].start = function (view, wid, data) {
+    var edit = !!(window.vis && vis.editMode);
+    var el;
+    if (view && view.querySelector) {
+        el = view;
+        data = wid;
+    } else if (edit) {
+        el = document.getElementById('rx_' + wid) || document.getElementById(wid);
+        if (!el) return;
+    } else {
+        el = document.getElementById(wid);
+        if (!el) {
+            var parent = document.getElementById('visview_' + view);
+            if (!parent) return;
+            el = document.createElement('div');
+            el.id = wid;
+            el.className = 'vis-widget';
+            parent.appendChild(el);
+        }
+    }
+    var root = el.querySelector(':scope > .uw') || el.querySelector('.uw');
+    if (!root) {
+        root = document.createElement('div');
+        root.className = 'uw';
+        el.appendChild(root);
+    }
+    if (root._uwStop) root._uwStop();
+    var roh = data || {};
+    var schriften = {
+        ArialBlack: '"Arial Black", Impact, sans-serif',
+        Impact: 'Impact, "Arial Narrow", sans-serif',
+        Arial: 'Arial, Helvetica, sans-serif',
+        Verdana: 'Verdana, Geneva, sans-serif',
+        Courier: '"Courier New", Courier, monospace',
+        Georgia: 'Georgia, "Times New Roman", serif'
+    };
+    function schriftart(name, standard) {
+        return schriften[data[name]] || schriften[standard];
+    }
+    function schriftstil(name) {
+        return data[name] === 'Normal' ? '400' : '700';
+    }
+    var namen = ['hintergrund','farbiger-hintergrund','zahlen-farbe','uhr-x','uhr-y','uhr-breite','uhr-hoehe','uhr-hintergrund','stunden-breite','minuten-breite','punkte','punkte-groesse','punkte-x','punkte-y','uhr-schrift','uhr-groesse','uhr-stil','stunden-x','stunden-y','minuten-x','minuten-y','sekunden','sekunden-hintergrund','sekunden-schrift','sekunden-mass','sekunden-breite','sekunden-hoehe','sekunden-groesse','sekunden-stil','sek-zahl-x','sek-zahl-y','sekunden-x','sekunden-y','wochentag-schrift','wochentag-groesse','wochentag-stil','wochentag-x','wochentag-y','datum-schrift','datum-groesse','datum-stil','datum-x','datum-y','pfeile','pfeil-groesse','pfeil-links','pfeil-temp-gleich-bild','pfeil-temp-hoch-bild','pfeil-temp-runter-bild','pfeil-links-bild','temp-tendenz-min','pfeil-links-x','pfeil-links-y','pfeil-rechts','pfeil-druck-gleich-bild','pfeil-druck-hoch-bild','pfeil-druck-runter-bild','pfeil-rechts-bild','druck-tendenz-min','pfeil-rechts-x','pfeil-rechts-y','balken-breite','balken-hoehe','temp-fenster-breite','temp-fenster-hoehe','temperatur','temp-schrift','temp-groesse','temp-stil','vorhersage','vorhersage-richtung','vorhersage-groesse','vorhersage-schrift','vorhersage-stil','vorhersage-x','vorhersage-y','vorhersage-oid','temperatur-x','temperatur-y','temp-zahl-x','temp-zahl-y','temp-oid','luftdruck','druck-fenster-breite','druck-fenster-hoehe','druck-schrift','druck-groesse','druck-stil','luftdruck-x','luftdruck-y','druck-zahl-x','druck-zahl-y','druck-oid','mond','mond-groesse','mond-x','mond-y','mond-oid','wetter','wetter-groesse','wetter-x','wetter-y','wetter-tag-oid','wetter-nacht-oid','tag-nacht','nacht-oid','aufgang-oid','untergang-oid','aufgang-zeit','untergang-zeit'];
+    for (var tagNr = 1; tagNr <= 5; tagNr++) {
+        namen.push('tag' + tagNr + '-icon-oid', 'tag' + tagNr + '-temp-oid', 'tag' + tagNr + '-min-oid');
+    }
+    data = {};
+    namen.forEach(function (name) {
+        data[name] = typeof roh.attr === 'function' ? roh.attr(name) : roh[name];
+    });
+    var tage = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+
+    function an(name, standard) {
+        var wert = data[name];
+        if (wert === undefined || wert === null || wert === '') return standard;
+        return !(wert === false || wert === 0 || wert === '0' || wert === 'false');
+    }
+
+    function zustand(oid) {
+        if (!oid || !vis.states) return undefined;
+        return vis.states[oid + '.val'];
+    }
+
+    function zustandTs(oid) {
+        if (!oid || !vis.states) return 0;
+        var lc = vis.states[oid + '.lc'];
+        var ts = vis.states[oid + '.ts'];
+        var n = parseInt(lc != null ? lc : ts, 10);
+        return isFinite(n) ? n : 0;
+    }
+
+    function zustandText(oid) {
+        var ausOid = zustand(oid);
+        if (ausOid == null || ausOid === '') return '';
+        var text = String(ausOid).trim();
+        if (!text || text === 'Keine Daten' || text === 'null' || text === 'undefined') return '';
+        return text;
+    }
+
+    function bildMitCache(url, ts) {
+        var text = normalisiereBildUrl(url);
+        if (!istBildQuelle(text)) return '';
+        if (!ts) return text;
+        if (/^(data:|blob:)/i.test(text)) return text;
+        return text + (text.indexOf('?') >= 0 ? '&' : '?') + '_uw=' + ts;
+    }
+
+    function istObjektId(text) {
+        var t = String(text || '').trim();
+        if (!t || /[\/\\]/.test(t) || /\s/.test(t)) return false;
+        // z. B. 0_userdata.0.visualisierung.wetter_animation_tag_1
+        return /^[a-zA-Z0-9_-]+\.\d+\.[a-zA-Z0-9_.-]+$/.test(t);
+    }
+
+    function dateiAdapterName() {
+        try {
+            if (typeof vis !== 'undefined' && vis.adapter) {
+                var a = String(vis.adapter);
+                if (a.indexOf('.') >= 0) return a;
+                var i = vis.instance != null ? String(vis.instance) : '0';
+                return a + '.' + i;
+            }
+        } catch (eAd) {}
+        return 'vis-2.0';
+    }
+
+    function projektName() {
+        try {
+            if (typeof vis !== 'undefined') {
+                if (vis.project) return String(vis.project);
+                if (vis.activeProject) return String(vis.activeProject);
+                if (vis.projectName) return String(vis.projectName);
+                if (vis.projectPrefix) {
+                    var pp = String(vis.projectPrefix).replace(/^\/+/, '').replace(/\/+$/, '');
+                    var teile = pp.split('/');
+                    if (teile.length >= 2) return teile[teile.length - 1];
+                    if (pp) return pp;
+                }
+            }
+        } catch (ePr) {}
+        try {
+            var search = window.location.search || '';
+            var m = search.match(/[?&]project=([^&#]+)/i);
+            if (m) return decodeURIComponent(m[1]);
+            // /vis-2/?tab50_Fertig#UhrWetter
+            m = search.match(/^\?([^&#=]+)(?:&|#|$)/);
+            if (m && m[1] && m[1] !== 'edit') return decodeURIComponent(m[1]);
+        } catch (eUrl) {}
+        // Aus bereits gesetzten Bildpfaden ableiten (vis-2.0/tab50_Fertig/…)
+        try {
+            var keys = ['pfeil-temp-gleich-bild', 'pfeil-temp-hoch-bild', 'pfeil-temp-runter-bild', 'pfeil-druck-gleich-bild', 'pfeil-druck-hoch-bild', 'pfeil-druck-runter-bild', 'pfeil-links-bild', 'pfeil-rechts-bild'];
+            for (var ki = 0; ki < keys.length; ki++) {
+                var roh = data[keys[ki]] == null ? '' : String(data[keys[ki]]);
+                var treffer = roh.match(/(?:^|\/)[a-zA-Z0-9_-]+\.\d+\/([^/]+)\//);
+                if (treffer && treffer[1] && treffer[1] !== '_PRJ_NAME') return treffer[1];
+            }
+        } catch (eData) {}
+        return '';
+    }
+
+    function projektDateiPrefix() {
+        var proj = projektName();
+        if (!proj) return '/' + dateiAdapterName() + '/';
+        return '/' + dateiAdapterName() + '/' + proj + '/';
+    }
+
+    function normalisiereBildUrl(text) {
+        var t = String(text || '').trim();
+        if (!t || t === 'Keine Daten' || t === 'null' || t === 'undefined') return '';
+        if (/^(https?:|data:|blob:|file:)/i.test(t)) return t;
+        // vis-2 speichert Projektbilder als _PRJ_NAME/datei.png → /vis-2.0/<Projekt>/datei.png
+        if (/^\/?_PRJ_NAME\//i.test(t)) {
+            return projektDateiPrefix() + t.replace(/^\/?_PRJ_NAME\//i, '');
+        }
+        // Relativ wie vis-2 intern: ../vis-2.0/Projekt/datei.png
+        if (/^\.\.\//.test(t)) {
+            return '/' + t.replace(/^\.\.\//, '');
+        }
+        // ioBroker-Dateien: sowohl /files/0_userdata.0/... als auch /0_userdata.0/... zulassen
+        if (/^\/files\//i.test(t)) return t;
+        if (/^\/[a-zA-Z0-9_-]+\.\d+\//.test(t)) return t;
+        // Explizit gewählter Adapter-Pfad: vis-2.0/tab50_Fertig/Pfeif_neu_rot.png
+        if (/^[a-zA-Z0-9_-]+\.\d+\//.test(t)) return '/' + t;
+        // Nur Dateiname → aktuelles Projekt
+        if (/^[^/\\]+\.(png|jpe?g|gif|svg|webp|bmp|ico|avif|apng|tiff?|jfif|pjpeg|pjp|mng)(\?|#|$)/i.test(t)) {
+            return projektDateiPrefix() + t;
+        }
+        if (t.charAt(0) !== '/' && t.charAt(0) !== '.' && /\.(png|jpe?g|gif|svg|webp|bmp|ico|avif|apng|tiff?|jfif|pjpeg|pjp|mng)(\?|#|$)/i.test(t)) {
+            return '/' + t.replace(/^\/+/, '');
+        }
+        return t;
+    }
+
+    function iconAusFeld(name) {
+        var eingabe = data[name] == null ? '' : String(data[name]).trim();
+        if (!eingabe || eingabe === 'null' || eingabe === 'undefined') return '';
+        if (istObjektId(eingabe)) {
+            var wert = zustandText(eingabe);
+            return wert ? normalisiereBildUrl(wert) : '';
+        }
+        // Manuelle Direkt-Eingabe einer URL / eines Dateipfads im Feld
+        return normalisiereBildUrl(eingabe);
+    }
+
+    function iconStandAusFeld(name) {
+        var eingabe = data[name] == null ? '' : String(data[name]).trim();
+        if (!eingabe || eingabe === 'null' || eingabe === 'undefined') {
+            return { wert: '', ts: 0, oid: '' };
+        }
+        if (istObjektId(eingabe)) {
+            return {
+                wert: zustandText(eingabe) ? normalisiereBildUrl(zustandText(eingabe)) : '',
+                ts: zustandTs(eingabe),
+                oid: eingabe
+            };
+        }
+        return { wert: normalisiereBildUrl(eingabe), ts: 0, oid: '' };
+    }
+
+    function pfeilSvg(idSuffix) {
+        return '<svg class="uw-pfeil gleich" data-uw="pfeil-' + idSuffix + '" viewBox="0 0 80 124" aria-hidden="true"><defs><linearGradient id="uw-pfeil-licht-' + idSuffix + '" x1="40" y1="4" x2="40" y2="116" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity="0.82"/><stop offset="0.38" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="1" stop-color="#000000" stop-opacity="0.42"/></linearGradient></defs><path class="uw-pfeil-schatten" transform="translate(0,6)" d="M40 4 L72 116 L8 116 Z M40 40 L58 98 L22 98 Z"/><path class="uw-pfeil-koerper" d="M40 4 L72 116 L8 116 Z M40 40 L58 98 L22 98 Z"/><path class="uw-pfeil-licht" fill="url(#uw-pfeil-licht-' + idSuffix + ')" d="M40 4 L72 116 L8 116 Z M40 40 L58 98 L22 98 Z"/><polyline class="uw-pfeil-kante" points="12,110 40,12 68,110"/></svg>';
+    }
+
+    function pfeilZustandKey(stand) {
+        if (stand === 'hoch') return 'hoch';
+        if (stand === 'runter') return 'runter';
+        return 'gleich';
+    }
+
+    function pfeilBildFeldName(seite, stand) {
+        var kanal = seite === 'temp' ? 'temp' : 'druck';
+        return 'pfeil-' + kanal + '-' + pfeilZustandKey(stand) + '-bild';
+    }
+
+    function pfeilLegacyFeldName(seite) {
+        return seite === 'temp' ? 'pfeil-links-bild' : 'pfeil-rechts-bild';
+    }
+
+    function pfeilGrafikAusFeld(feld) {
+        var grafik = data[feld] == null ? '' : String(data[feld]).trim();
+        if (!grafik || grafik === 'null' || grafik === 'undefined') return '';
+        var stand = iconStandAusFeld(feld);
+        if (stand.wert && istBildQuelle(stand.wert)) return bildMitCache(stand.wert, stand.ts);
+        if (istObjektId(grafik)) {
+            var live = zustandText(grafik);
+            return live ? normalisiereBildUrl(live) : '';
+        }
+        var src = normalisiereBildUrl(grafik);
+        return istBildQuelle(src) ? src : '';
+    }
+
+    function pfeilSrcFuerZustand(seite, stand) {
+        var speziell = pfeilGrafikAusFeld(pfeilBildFeldName(seite, stand));
+        if (speziell) return { src: speziell, modus: 'zustand' };
+        var legacy = pfeilGrafikAusFeld(pfeilLegacyFeldName(seite));
+        if (legacy) return { src: legacy, modus: 'legacy' };
+        return { src: '', modus: 'svg' };
+    }
+
+    function pfeilFotoHtml(seite, src) {
+        return '<img class="uw-pfeil-foto" data-uw="pfeil-' + seite + '" data-uw-src="' + String(src).replace(/"/g, '&quot;') + '" data-uw-modus="zustand" src="' + String(src).replace(/"/g, '&quot;') + '" alt="" />';
+    }
+
+    function pfeilBildHtml(seite, src) {
+        var lage = seite === 'temp' ? 'links' : 'rechts';
+        var safe = String(src).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        return '<div class="uw-pfeil-bild gleich ' + lage + '" data-uw="pfeil-' + seite + '" data-uw-src="' + String(src).replace(/"/g, '&quot;') + '" data-uw-modus="legacy" style="--uw-pfeil:url(&quot;' + safe + '&quot;)"></div>';
+    }
+
+    function pfeilHtml(seite) {
+        var info = pfeilSrcFuerZustand(seite, 'gleich');
+        if (info.modus === 'zustand') return pfeilFotoHtml(seite, info.src);
+        if (info.modus === 'legacy') return pfeilBildHtml(seite, info.src);
+        return pfeilSvg(seite);
+    }
+
+    function minuten(wert) {
+        if (wert == null || wert === '' || wert === 'Keine Daten') return null;
+        if (typeof wert === 'number' && isFinite(wert)) {
+            if (wert >= 0 && wert < 24) return Math.round(wert * 60);
+            if (wert >= 0 && wert < 1440) return Math.round(wert);
+        }
+        var text = String(wert).trim();
+        var treffer = text.match(/(\d{1,2})[:.\-](\d{2})(?::\d{2})?/);
+        if (treffer) {
+            var h = parseInt(treffer[1], 10);
+            var m = parseInt(treffer[2], 10);
+            if (h >= 0 && h < 24 && m >= 0 && m < 60) return h * 60 + m;
+        }
+        var nur = text.match(/^(\d{1,2})$/);
+        if (nur) {
+            var stunde = parseInt(nur[1], 10);
+            if (stunde >= 0 && stunde < 24) return stunde * 60;
+        }
+        return null;
+    }
+
+    // Exklusiv: Datenpunkt ODER feste Uhrzeit — nie beides gleichzeitig.
+    function sonnenZeit(oidName, festName, standard) {
+        var oid = data[oidName];
+        if (oid) {
+            var ausOid = minuten(zustand(oid));
+            return ausOid != null ? ausOid : standard;
+        }
+        var fest = minuten(data[festName]);
+        return fest != null ? fest : standard;
+    }
+
+    function istNacht() {
+        var schalter = zustand(data['nacht-oid']);
+        if (schalter === true || schalter === 1 || schalter === '1' || schalter === 'true' || schalter === 'night' || schalter === 'nacht') return true;
+        if (schalter === false || schalter === 0 || schalter === '0' || schalter === 'false' || schalter === 'day' || schalter === 'tag') return false;
+        var auf = sonnenZeit('aufgang-oid', 'aufgang-zeit', 7 * 60);
+        var unter = sonnenZeit('untergang-oid', 'untergang-zeit', 20 * 60);
+        var jetzt = new Date();
+        var aktuell = jetzt.getHours() * 60 + jetzt.getMinutes();
+        if (unter === auf) return false;
+        if (unter > auf) return aktuell < auf || aktuell >= unter;
+        return aktuell >= unter && aktuell < auf;
+    }
+
+    function istBildQuelle(text) {
+        if (text == null) return false;
+        var t = String(text).trim();
+        if (!t || t === 'Keine Daten' || t === 'null' || t === 'undefined') return false;
+        if (istObjektId(t)) return false;
+        if (/^(https?:|data:|blob:|file:)/i.test(t)) return true;
+        if (/^(\/|\.\/|\.\.\/|[A-Za-z]:[\\/]|\\\\)/.test(t)) return true;
+        if (t.indexOf('/') >= 0 || t.indexOf('\\') >= 0) return true;
+        // Alle gängigen Raster-/Vektorformate inkl. GIF
+        if (/\.(png|jpe?g|gif|svg|webp|bmp|ico|avif|apng|tiff?|jfif|pjpeg|pjp|mng)(\?|#|$)/i.test(t)) return true;
+        return false;
+    }
+
+    function bild(oidOderName, fest) {
+        var text = '';
+        if (oidOderName && data[oidOderName] !== undefined) text = iconAusFeld(oidOderName);
+        else if (oidOderName) text = normalisiereBildUrl(zustandText(oidOderName));
+        if (istBildQuelle(text)) return text;
+        text = fest == null || fest === '' ? '' : normalisiereBildUrl(fest);
+        return istBildQuelle(text) ? text : '';
+    }
+
+    function wetterAlsBild(wert) {
+        if (wert == null || wert === '') return '';
+        var text = normalisiereBildUrl(wert);
+        if (!text) return '';
+        if (istBildQuelle(text)) {
+            return '<img class="uw-icon" alt="" src="' + text.replace(/"/g, '&quot;') + '">';
+        }
+        // Kurze Wettercodes (01d, regen, …) → SVG; keine Objekt-IDs als Bild vortäuschen
+        if (istObjektId(String(wert).trim())) return '';
+        return iconHtml(text);
+    }
+
+    function prozent(name, standard) {
+        var n = parseFloat(data[name]);
+        if (!isFinite(n)) return standard;
+        if (n < 0) return 0;
+        if (n > 100) return 100;
+        return n;
+    }
+
+    function zahl(name, standard, min, max) {
+        var n = parseFloat(data[name]);
+        if (!isFinite(n)) n = standard;
+        if (n < min) return min;
+        if (n > max) return max;
+        return n;
+    }
+
+    function phaseAusWert(wert) {
+        if (wert === undefined || wert === null || wert === '' || wert === 'Keine Daten') return null;
+        var text = String(wert).trim().toLowerCase();
+        var namenPhase = {
+            neumond: 0, new: 0,
+            'zunehmende sichel': 0.125,
+            'erstes viertel': 0.25,
+            'zunehmender mond': 0.375,
+            vollmond: 0.5, full: 0.5,
+            'abnehmender mond': 0.625,
+            'letztes viertel': 0.75,
+            'abnehmende sichel': 0.875
+        };
+        if (namenPhase[text] != null) return namenPhase[text];
+        var zahl = parseFloat(text.replace(',', '.').replace('%', ''));
+        if (!isFinite(zahl)) return null;
+        if (zahl >= 0 && zahl <= 1) return zahl;
+        if (zahl > 1 && zahl <= 100) return zahl / 100;
+        return ((zahl % 29.53058867) + 29.53058867) % 29.53058867 / 29.53058867;
+    }
+
+    function mondHeute(datum) {
+        var neu = Date.UTC(2000, 0, 6, 18, 14);
+        var anteil = ((datum.getTime() - neu) / 86400000) % 29.53058867;
+        if (anteil < 0) anteil += 29.53058867;
+        return anteil / 29.53058867;
+    }
+
+    function zeichneMond(canvas, phase) {
+        var ctx = canvas.getContext('2d');
+        var w = canvas.width;
+        var h = canvas.height;
+        var cx = w / 2;
+        var cy = h / 2;
+        var radius = Math.min(w, h) / 2 - 1;
+        var anteil = ((phase % 1) + 1) % 1;
+        var bogen = Math.cos(anteil * Math.PI * 2);
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.fillStyle = '#121216';
+        ctx.fillRect(0, 0, w, h);
+        var licht = ctx.createRadialGradient(cx - radius * 0.32, cy - radius * 0.36, radius * 0.08, cx, cy, radius);
+        licht.addColorStop(0, '#ffffff');
+        licht.addColorStop(0.62, '#d8d8d8');
+        licht.addColorStop(1, '#a3a3a3');
+        ctx.fillStyle = licht;
+        ctx.beginPath();
+        if (anteil <= 0.5) {
+            ctx.arc(cx, cy, radius, -Math.PI / 2, Math.PI / 2, false);
+            ctx.ellipse(cx, cy, Math.max(Math.abs(bogen) * radius, 0.4), radius, 0, Math.PI / 2, -Math.PI / 2, bogen < 0);
+        } else {
+            ctx.arc(cx, cy, radius, Math.PI / 2, -Math.PI / 2, false);
+            ctx.ellipse(cx, cy, Math.max(Math.abs(bogen) * radius, 0.4), radius, 0, -Math.PI / 2, Math.PI / 2, bogen > 0);
+        }
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-atop';
+        ctx.fillStyle = 'rgba(70, 70, 70, 0.45)';
+        [[-0.22, -0.08, 0.13], [0.24, 0.22, 0.16], [0.04, -0.32, 0.07], [-0.06, 0.3, 0.09]].forEach(function (krater) {
+            ctx.beginPath();
+            ctx.arc(cx + krater[0] * radius, cy + krater[1] * radius, krater[2] * radius, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        ctx.restore();
+    }
+
+    function rgbAus(hex) {
+        var h = String(hex || '').replace('#', '');
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+
+    function hexAus(r, g, b) {
+        return '#' + [r, g, b].map(function (n) {
+            n = Math.max(0, Math.min(255, Math.round(n)));
+            return (n < 16 ? '0' : '') + n.toString(16);
+        }).join('');
+    }
+
+    function mischst(hex, ziel, anteil) {
+        var a = rgbAus(hex);
+        var z = rgbAus(ziel);
+        return hexAus(a[0] + (z[0] - a[0]) * anteil, a[1] + (z[1] - a[1]) * anteil, a[2] + (z[2] - a[2]) * anteil);
+    }
+
+    function verlauf(hex) {
+        return 'linear-gradient(180deg, ' + mischst(hex, '#ffffff', 0.42) + ' 0%, ' + hex + ' 46%, ' + mischst(hex, '#000000', 0.34) + ' 100%)';
+    }
+
+    function lesbar(hex) {
+        var c = rgbAus(hex);
+        var hell = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+        return hell > 0.64 ? '#161616' : '#ffffff';
+    }
+
+    function tempFarbe(wert) {
+        if (wert == null) return '#8d8d8d';
+        if (wert < 0) return '#2f6bff';
+        if (wert < 8) return '#7ec8ff';
+        if (wert < 15) return '#2ec4b6';
+        if (wert < 22) return '#3adf2a';
+        if (wert < 28) return '#ffe14a';
+        if (wert < 34) return '#ff9a32';
+        return '#ff3b30';
+    }
+
+    function druckFarbe(wert) {
+        if (wert == null) return '#8d8d8d';
+        if (wert < 985) return '#7a3dff';
+        if (wert < 1000) return '#2f6bff';
+        if (wert < 1005) return '#5ad8f0';
+        if (wert <= 1025) return (wert >= 1010 && wert <= 1020) ? '#3adf2a' : '#e8e8e8';
+        if (wert < 1035) return '#ffe14a';
+        if (wert < 1045) return '#ff9a32';
+        return '#ff3b30';
+    }
+
+    function druckAnzeige(wert) {
+        if (wert === undefined || wert === null || wert === '' || wert === 'Keine Daten') return { text: '–', lang: false };
+        var zahl = parseFloat(String(wert).replace(',', '.'));
+        if (!isFinite(zahl)) return { text: '–', lang: false };
+        var text = String(Math.abs(Math.round(zahl)));
+        if (text.length > 4) text = text.slice(0, 4);
+        return { text: text, lang: text.length >= 4 };
+    }
+
+    function tempAnzeige(wert) {
+        if (wert === undefined || wert === null || wert === '' || wert === 'Keine Daten') return { text: '–', lang: false };
+        var text = String(wert).trim();
+        if (!text || text === 'null' || text === 'undefined') return { text: '–', lang: false };
+        var zahl = parseFloat(text.replace(',', '.'));
+        if (!isFinite(zahl)) return { text: text.slice(0, 4), lang: text.length > 4 };
+        var gerundet = String(Math.round(zahl));
+        if (gerundet.length > 4) gerundet = gerundet.slice(0, 4);
+        var mitKomma = zahl.toFixed(1).replace('.', ',');
+        if (mitKomma.length > 4) return { text: gerundet, lang: gerundet.length >= 4 };
+        return { text: mitKomma, lang: false };
+    }
+
+    function balkenFarbe(el, basis) {
+        if (!el) return;
+        var schrift = lesbar(basis);
+        el.classList.remove('uw-balken-klar');
+        el.style.background = verlauf(basis);
+        el.style.boxShadow = '';
+        var zahlEl = el.querySelector('.uw-gross');
+        if (zahlEl) {
+            zahlEl.style.color = schrift;
+            zahlEl.style.textShadow = schrift === '#ffffff' ? '0 2px 0 rgba(0,0,0,0.28)' : 'none';
+        }
+        el.querySelectorAll('.uw-einheit').forEach(function (kreis) {
+            kreis.style.color = schrift;
+            kreis.style.borderColor = schrift;
+        });
+    }
+
+    function balkenOhneFarbe(el) {
+        if (!el) return;
+        var hell = String(data['zahlen-farbe'] || 'Hell') !== 'Dunkel';
+        var schrift = hell ? '#f2f2f2' : '#161616';
+        el.classList.add('uw-balken-klar');
+        el.style.background = 'transparent';
+        el.style.boxShadow = 'none';
+        var zahlEl = el.querySelector('.uw-gross');
+        if (zahlEl) {
+            zahlEl.style.color = schrift;
+            zahlEl.style.textShadow = hell ? '0 2px 0 rgba(0,0,0,0.35)' : '0 1px 0 rgba(255,255,255,0.35)';
+        }
+        el.querySelectorAll('.uw-einheit').forEach(function (kreis) {
+            kreis.style.color = schrift;
+            kreis.style.borderColor = schrift;
+        });
+    }
+
+    function farbigerHintergrundAn() {
+        return an('farbiger-hintergrund', true);
+    }
+
+    function tendenzMinuten(key) {
+        var name = key === 'druck' ? 'druck-tendenz-min' : 'temp-tendenz-min';
+        return zahl(name, 10, 1, 180);
+    }
+
+    function anzeige(wert) {
+        if (wert === undefined || wert === null || wert === '') return { text: '–', lang: false };
+        var text = String(wert).trim();
+        if (!text || text === 'Keine Daten' || text === 'null' || text === 'undefined') return { text: '–', lang: false };
+        var zahl = parseFloat(text.replace(',', '.'));
+        if (!isFinite(zahl)) return { text: text, lang: text.length > 4 };
+        if (Math.abs(zahl - Math.round(zahl)) < 0.05) return { text: String(Math.round(zahl)), lang: false };
+        return { text: zahl.toFixed(1).replace('.', ','), lang: false };
+    }
+
+    function stellen(knoten, wert) {
+        if (!knoten) return;
+        var neu = String(wert);
+        if (knoten.textContent !== neu) {
+            knoten.textContent = neu;
+            knoten.classList.remove('uw-tick');
+            void knoten.offsetWidth;
+            knoten.classList.add('uw-tick');
+        }
+    }
+
+    function pfeilAn(name) {
+        if (data[name] === undefined || data[name] === null || data[name] === '') return an('pfeile', true);
+        return an(name, true);
+    }
+
+    function lege(el, xName, xStd, yName, yStd) {
+        if (!el) return;
+        el.style.left = prozent(xName, xStd) + '%';
+        el.style.top = prozent(yName, yStd) + '%';
+    }
+
+    function legeZahl(el, xName, xStd, yName, yStd) {
+        if (!el) return;
+        el.style.left = zahl(xName, xStd, 0, 100) + '%';
+        el.style.top = zahl(yName, yStd, 0, 100) + '%';
+    }
+
+    function schnapp(el, xProzent, yProzent) {
+        var parent = el && el.parentNode;
+        if (!parent || !parent.clientWidth || !parent.clientHeight) return;
+        el.style.transform = 'none';
+        el.style.left = Math.round(parent.clientWidth * xProzent / 100 - el.offsetWidth / 2) + 'px';
+        el.style.top = Math.round(parent.clientHeight * yProzent / 100 - el.offsetHeight / 2) + 'px';
+    }
+
+    function ecke(el, xProzent, yProzent) {
+        var parent = el && el.parentNode;
+        if (!parent || !parent.clientWidth || !parent.clientHeight) return;
+        el.style.transform = 'none';
+        el.style.left = Math.round(parent.clientWidth * xProzent / 100) + 'px';
+        el.style.top = Math.round(parent.clientHeight * yProzent / 100) + 'px';
+    }
+
+    function geruest() {
+        var html = '';
+        var beide = an('temperatur', true) && an('luftdruck', true);
+        var farbe = data.hintergrund;
+        root.style.background = (!farbe || farbe === 'transparent') ? 'transparent' : farbe;
+        html += '<div class="uw-uhr uw-3d" data-uw="pos-uhr"><div class="uw-zahl" data-uw="hh"></div><div class="uw-punkte" data-uw="punkte"><span class="uw-punkt"></span><span class="uw-punkt"></span></div><div class="uw-zahl" data-uw="mm"></div></div>';
+        if (an('wetter', true)) {
+            html += '<div class="uw-frei uw-wetter" data-uw="pos-wetter"><div class="uw-icon-slot" data-uw="icon-slot"></div></div>';
+        }
+        if (pfeilAn('pfeil-links')) {
+            html += '<div class="uw-frei uw-pfeilbox" data-uw="pos-links">' + pfeilHtml('temp') + '</div>';
+        }
+        if (pfeilAn('pfeil-rechts')) {
+            html += '<div class="uw-frei uw-pfeilbox" data-uw="pos-rechts">' + pfeilHtml('druck') + '</div>';
+        }
+        html += '<div class="uw-frei uw-tag" data-uw="pos-tag"></div>';
+        html += '<div class="uw-frei uw-datum" data-uw="pos-datum"></div>';
+        if (an('sekunden', true)) html += '<div class="uw-frei uw-3d uw-sek" data-uw="pos-sek"><div class="uw-zahl" data-uw="ss"></div></div>';
+        if (an('temperatur', true)) html += '<div class="uw-frei uw-balken uw-gruen" data-uw="pos-temp"><span class="uw-einheit uw-einheit-links">°C</span><span class="uw-gross" data-uw="temp"></span></div>';
+        if (an('luftdruck', true)) html += '<div class="uw-frei uw-balken uw-rot" data-uw="pos-druck"><span class="uw-gross" data-uw="druck"></span><span class="uw-einheit uw-einheit-rechts">hPa</span></div>';
+        if (an('mond', true)) html += '<canvas class="uw-frei uw-mond" data-uw="pos-mond" width="160" height="160"></canvas>';
+        if (an('vorhersage', false)) html += '<div class="uw-frei uw-vorhersage" data-uw="pos-vorhersage"></div>';
+        root.innerHTML = html;
+        if (!beide) root.querySelectorAll('.uw-balken').forEach(function (el) { el.style.borderRadius = '999px'; });
+        lege(root.querySelector('[data-uw="pos-uhr"]'), 'uhr-x', 50, 'uhr-y', 41);
+        lege(root.querySelector('[data-uw="pos-wetter"]'), 'wetter-x', 50, 'wetter-y', 8);
+        lege(root.querySelector('[data-uw="pos-links"]'), 'pfeil-links-x', 4, 'pfeil-links-y', 38);
+        lege(root.querySelector('[data-uw="pos-rechts"]'), 'pfeil-rechts-x', 96, 'pfeil-rechts-y', 38);
+        lege(root.querySelector('[data-uw="pos-tag"]'), 'wochentag-x', 24, 'wochentag-y', 62);
+        lege(root.querySelector('[data-uw="pos-datum"]'), 'datum-x', 76, 'datum-y', 62);
+        lege(root.querySelector('[data-uw="pos-sek"]'), 'sekunden-x', 50, 'sekunden-y', 70);
+        lege(root.querySelector('[data-uw="pos-temp"]'), 'temperatur-x', 25, 'temperatur-y', 88);
+        lege(root.querySelector('[data-uw="pos-druck"]'), 'luftdruck-x', 75, 'luftdruck-y', 88);
+        lege(root.querySelector('[data-uw="pos-mond"]'), 'mond-x', 50, 'mond-y', 88);
+        lege(root.querySelector('[data-uw="pos-vorhersage"]'), 'vorhersage-x', 50, 'vorhersage-y', 96);
+        masse();
+    }
+
+    function masse() {
+        var basis = root.clientHeight || 0;
+        var breite = root.clientWidth || 0;
+        if (basis) root.style.fontSize = Math.max(12, Math.round(basis / 22)) + 'px';
+        var tag = root.querySelector('[data-uw="pos-tag"]');
+        var datum = root.querySelector('[data-uw="pos-datum"]');
+        if (basis && tag) {
+            tag.style.fontSize = Math.round(basis * zahl('wochentag-groesse', 6, 2, 16) / 100) + 'px';
+            tag.style.fontFamily = schriftart('wochentag-schrift', 'Arial');
+            tag.style.fontWeight = schriftstil('wochentag-stil');
+            tag.style.webkitFontSmoothing = 'auto';
+            schnapp(tag, prozent('wochentag-x', 24), prozent('wochentag-y', 62));
+        }
+        if (basis && datum) {
+            datum.style.fontSize = Math.round(basis * zahl('datum-groesse', 6, 2, 16) / 100) + 'px';
+            datum.style.fontFamily = schriftart('datum-schrift', 'Arial');
+            datum.style.fontWeight = schriftstil('datum-stil');
+            datum.style.webkitFontSmoothing = 'auto';
+            schnapp(datum, prozent('datum-x', 76), prozent('datum-y', 62));
+        }
+        var uhrEl = root.querySelector('.uw-uhr');
+        if (uhrEl && breite && basis) {
+            uhrEl.style.width = Math.round(breite * zahl('uhr-breite', 84, 30, 100) / 100) + 'px';
+            uhrEl.style.height = Math.round(basis * zahl('uhr-hoehe', 58, 20, 90) / 100) + 'px';
+        }
+        var hintergrundB = (uhrEl && uhrEl.clientWidth) || breite;
+        var wetter = root.querySelector('.uw-wetter');
+        if (wetter && hintergrundB) {
+            var wetterB = Math.round(hintergrundB * zahl('wetter-groesse', 64, 20, 100) / 100);
+            wetter.style.width = wetterB + 'px';
+            wetter.style.height = Math.round(wetterB * 0.5) + 'px';
+        }
+        var mondEl = root.querySelector('.uw-mond');
+        if (mondEl && hintergrundB) {
+            var mondPx = Math.round(hintergrundB * zahl('mond-groesse', 34, 12, 70) / 100);
+            mondEl.style.width = mondPx + 'px';
+            mondEl.style.height = mondPx + 'px';
+            var scharf = Math.max(220, mondPx * 2);
+            if (mondEl.width !== scharf) {
+                mondEl.width = scharf;
+                mondEl.height = scharf;
+                mondEl.removeAttribute('data-phase');
+            }
+        }
+        if (uhrEl && uhrEl.clientHeight) {
+            var schrift = Math.round(uhrEl.clientHeight * zahl('uhr-groesse', 72, 30, 110) / 100) + 'px';
+            var familie = schriftart('uhr-schrift', 'ArialBlack');
+            var gewicht = schriftstil('uhr-stil');
+            uhrEl.style.fontFamily = familie;
+            uhrEl.classList.toggle('ohne', !an('uhr-hintergrund', true));
+            root.querySelectorAll('.uw-uhr .uw-zahl').forEach(function (feld) {
+                feld.style.fontSize = schrift;
+                feld.style.fontFamily = familie;
+                feld.style.fontWeight = gewicht;
+                feld.style.width = 'auto';
+                var zeichen = zahl(feld.getAttribute('data-uw') === 'hh' ? 'stunden-breite' : 'minuten-breite', 100, 50, 100) / 100;
+                feld.style.transformOrigin = '50% 50%';
+                feld.style.transform = 'translate(-50%, -50%) scaleX(' + zeichen + ')';
+            });
+            var punkte = root.querySelector('[data-uw="punkte"]');
+            if (punkte) {
+                var dot = Math.max(4, Math.round(uhrEl.clientHeight * zahl('punkte-groesse', 9, 3, 28) / 100));
+                punkte.style.left = zahl('punkte-x', 50, 20, 80) + '%';
+                punkte.style.top = zahl('punkte-y', 50, 15, 85) + '%';
+                punkte.style.transform = 'translate(-50%, -50%)';
+                punkte.style.gap = Math.round(dot * 0.7) + 'px';
+                punkte.querySelectorAll('.uw-punkt').forEach(function (punkt) {
+                    punkt.style.width = dot + 'px';
+                    punkt.style.height = dot + 'px';
+                });
+            }
+        }
+        var sek = root.querySelector('.uw-sek');
+        if (sek && breite) {
+            var sekBasis = zahl('sekunden-mass', 13, 4, 70);
+            var sekB = Math.round(breite * zahl('sekunden-breite', sekBasis, 4, 70) / 100);
+            var sekH = Math.round(breite * zahl('sekunden-hoehe', sekBasis, 4, 70) / 100);
+            var sekZahl = sek.querySelector('.uw-zahl');
+            var sekSchrift = Math.round(Math.min(sekB, sekH) * zahl('sekunden-groesse', 52, 30, 90) / 100) + 'px';
+            var sekFamilie = schriftart('sekunden-schrift', 'ArialBlack');
+            var sekGewicht = schriftstil('sekunden-stil');
+            var lip = Math.max(2, Math.round(Math.min(sekB, sekH) * 0.08));
+            sek.style.width = sekB + 'px';
+            sek.style.height = sekH + 'px';
+            sek.style.borderRadius = Math.max(8, Math.round(Math.min(sekB, sekH) * 0.18)) + 'px';
+            sek.style.fontFamily = sekFamilie;
+            var sekKnopf = an('sekunden-hintergrund', true);
+            sek.classList.toggle('ohne', !sekKnopf);
+            sek.style.background = sekKnopf ? '' : 'none';
+            sek.style.boxShadow = sekKnopf ? '0 1px 0 rgba(255,255,255,0.5), 0 ' + lip + 'px 0 #111, inset 0 1px 0 #fff, inset 0 -' + Math.max(1, lip - 1) + 'px 0 rgba(0,0,0,0.55)' : 'none';
+            sek.style.borderColor = sekKnopf ? '' : 'transparent';
+            if (sekZahl) {
+                sekZahl.style.fontSize = sekSchrift;
+                sekZahl.style.fontFamily = sekFamilie;
+                sekZahl.style.fontWeight = sekGewicht;
+                sekZahl.style.webkitFontSmoothing = 'auto';
+            }
+            schnapp(sek, prozent('sekunden-x', 50), prozent('sekunden-y', 70));
+            if (sekZahl) ecke(sekZahl, zahl('sek-zahl-x', 50, 0, 100), zahl('sek-zahl-y', 50, 0, 100));
+        }
+        if (breite && basis) {
+            pfeilMasse();
+            root.querySelectorAll('.uw-balken').forEach(function (balken) {
+                var istTemp = balken.classList.contains('uw-gruen');
+                var fensterB = zahl(istTemp ? 'temp-fenster-breite' : 'druck-fenster-breite', zahl('balken-breite', 50, 8, 100), 8, 100);
+                var fensterH = zahl(istTemp ? 'temp-fenster-hoehe' : 'druck-fenster-hoehe', zahl('balken-hoehe', 18, 4, 80), 4, 80);
+                var balkenB = Math.round(breite * fensterB / 100);
+                var balkenH = Math.round(basis * fensterH / 100);
+                var familie = schriftart(istTemp ? 'temp-schrift' : 'druck-schrift', 'ArialBlack');
+                var gewicht = schriftstil(istTemp ? 'temp-stil' : 'druck-stil');
+                var zahlPx = Math.round(balkenH * zahl(istTemp ? 'temp-groesse' : 'druck-groesse', 78) / 100);
+                var einheit = Math.round(balkenH * 0.42);
+                balken.style.width = balkenB + 'px';
+                balken.style.height = balkenH + 'px';
+                balken.style.fontFamily = familie;
+                balken.querySelectorAll('.uw-einheit').forEach(function (kreis) {
+                    kreis.style.width = einheit + 'px';
+                    kreis.style.height = einheit + 'px';
+                    kreis.style.fontSize = Math.round(einheit * 0.38) + 'px';
+                    kreis.style.fontFamily = familie;
+                    kreis.style.fontWeight = gewicht;
+                });
+                var feld = balken.querySelector('.uw-gross');
+                if (feld) {
+                    feld.style.fontSize = zahlPx + 'px';
+                    feld.style.fontFamily = familie;
+                    feld.style.fontWeight = gewicht;
+                }
+            });
+            var vor = root.querySelector('.uw-vorhersage');
+            if (vor) {
+                var vorB = Math.round(breite * zahl('vorhersage-groesse', 78, 20, 100) / 100);
+                vor.style.width = vorB + 'px';
+                vor.style.fontSize = Math.max(11, Math.round(vorB / 22)) + 'px';
+                vor.style.fontFamily = schriftart('vorhersage-schrift', 'Arial');
+                vor.style.fontWeight = schriftstil('vorhersage-stil');
+                vor.classList.toggle('vertikal', data['vorhersage-richtung'] === 'Vertikal');
+            }
+        }
+        legeZahl(root.querySelector('[data-uw="hh"]'), 'stunden-x', 28, 'stunden-y', 50);
+        legeZahl(root.querySelector('[data-uw="mm"]'), 'minuten-x', 72, 'minuten-y', 50);
+        legeZahl(root.querySelector('[data-uw="temp"]'), 'temp-zahl-x', 50, 'temp-zahl-y', 50);
+        legeZahl(root.querySelector('[data-uw="druck"]'), 'druck-zahl-x', 50, 'druck-zahl-y', 50);
+    }
+
+    function vorhersageTage(roh) {
+        var daten = roh;
+        if (typeof roh === 'string') {
+            var text = roh.trim();
+            if (!text || text === 'Keine Daten') return [];
+            try { daten = JSON.parse(text); } catch (e) { return []; }
+        }
+        if (!daten || typeof daten !== 'object') return [];
+        var liste = Array.isArray(daten) ? daten : (daten.days || daten.tage || daten.forecast || daten.list || daten.data || null);
+        if (!Array.isArray(liste)) {
+            liste = Object.keys(daten).sort().map(function (name) { return daten[name]; }).filter(function (wert) { return wert && typeof wert === 'object'; });
+        }
+        return liste.slice(0, 5).map(function (tag) {
+            var temp = tag.temp && typeof tag.temp === 'object' ? tag.temp : null;
+            return {
+                icon: tag.icon || tag.iconUrl || tag.bild || tag.symbol || tag.img || tag.image || '',
+                max: tag.max != null ? tag.max : (tag.tempMax != null ? tag.tempMax : (tag.tmax != null ? tag.tmax : (tag.high != null ? tag.high : (tag.temperatureMax != null ? tag.temperatureMax : (temp ? temp.max : null))))),
+                min: tag.min != null ? tag.min : (tag.tempMin != null ? tag.tempMin : (tag.tmin != null ? tag.tmin : (tag.low != null ? tag.low : (tag.temperatureMin != null ? tag.temperatureMin : (temp ? temp.min : null)))))
+            };
+        });
+    }
+
+    function tagRoh(name) {
+        var oid = data[name];
+        if (!oid) return undefined;
+        var text = zustandText(oid);
+        if (!text) return null;
+        return text;
+    }
+
+    function vorhersageJetzt() {
+        var ausJson = vorhersageTage(zustand(data['vorhersage-oid']));
+        var liste = [];
+        for (var i = 1; i <= 5; i++) {
+            var basis = ausJson[i - 1] || { icon: '', max: null, min: null };
+            var icon = iconAusFeld('tag' + i + '-icon-oid') || normalisiereBildUrl(basis.icon || '');
+            var temp = tagRoh('tag' + i + '-temp-oid');
+            var tief = tagRoh('tag' + i + '-min-oid');
+            liste.push({
+                icon: icon,
+                max: temp === undefined ? basis.max : temp,
+                min: tief === undefined ? basis.min : tief
+            });
+        }
+        return liste;
+    }
+
+    function grad(wert) {
+        if (wert && typeof wert === 'object') wert = wert.val != null ? wert.val : (wert.value != null ? wert.value : null);
+        if (wert == null || wert === '') return '–';
+        var n = parseFloat(String(wert).replace(',', '.'));
+        return isFinite(n) ? Math.round(n) + '°' : '–';
+    }
+
+    function iconArt(text) {
+        var t = String(text || '').toLowerCase();
+        if (!t) return 'wolke';
+        if (istBildQuelle(t)) return 'bild';
+        if (/01|sun|clear|sonnig|heiter/.test(t)) return 'sonne';
+        if (/11|storm|gewitter|thunder/.test(t)) return 'gewitter';
+        if (/13|snow|schnee/.test(t)) return 'schnee';
+        if (/09|10|rain|regen|schauer/.test(t)) return 'regen';
+        if (/50|fog|mist|nebel/.test(t)) return 'nebel';
+        return 'wolke';
+    }
+
+    function iconHtml(icon) {
+        var art = iconArt(icon);
+        if (art === 'bild') return '<img class="uw-vicon" alt="" src="' + String(icon).replace(/"/g, '&quot;') + '">';
+        var pfad = {
+            sonne: '<circle cx="32" cy="32" r="11" fill="#ffe14a"/><g stroke="#ffe14a" stroke-width="3" stroke-linecap="round"><path d="M32 8v7M32 49v7M8 32h7M49 32h7M14 14l5 5M45 45l5 5M14 50l5-5M45 19l5-5"/></g>',
+            wolke: '<ellipse cx="26" cy="40" rx="14" ry="10" fill="#d5e4f5"/><ellipse cx="40" cy="36" rx="16" ry="12" fill="#f4f8fc"/>',
+            regen: '<ellipse cx="28" cy="30" rx="14" ry="10" fill="#d5e4f5"/><ellipse cx="40" cy="28" rx="14" ry="11" fill="#f4f8fc"/><path d="M24 46l-3 8M34 46l-3 8M44 46l-3 8" stroke="#7ec8ff" stroke-width="3" stroke-linecap="round"/>',
+            schnee: '<ellipse cx="32" cy="28" rx="16" ry="11" fill="#f4f8fc"/><g fill="#fff"><circle cx="24" cy="48" r="2.2"/><circle cx="34" cy="50" r="2.2"/><circle cx="44" cy="47" r="2.2"/></g>',
+            gewitter: '<ellipse cx="32" cy="26" rx="16" ry="11" fill="#c5d0dc"/><path d="M30 36l-6 12h8l-4 12 12-16h-8z" fill="#ffe14a"/>',
+            nebel: '<g stroke="#d5e4f5" stroke-width="4" stroke-linecap="round"><path d="M12 24h40M8 34h48M14 44h36"/></g>'
+        };
+        return '<svg class="uw-vsvg" viewBox="0 0 64 64" aria-hidden="true">' + (pfad[art] || pfad.wolke) + '</svg>';
+    }
+
+    var trendMemory = {};
+    // Gemeinsame Vergleichswerte auf dem Server (Desktop + Fully). Temp und Druck getrennt.
+    var TREND_OID = '0_userdata.0.Wetter.UhrWetterTrend';
+
+    function pfeilMasse() {
+        var breite = root.clientWidth || 0;
+        if (!breite) return;
+        var pfeilPx = Math.round(breite * zahl('pfeil-groesse', 8, 3, 30) / 100);
+        var pfeilH = Math.round(pfeilPx * 229 / 301);
+        root.querySelectorAll('.uw-pfeilbox').forEach(function (box) {
+            box.style.width = pfeilPx + 'px';
+            box.style.height = pfeilH + 'px';
+            box.querySelectorAll('.uw-pfeil, .uw-pfeil-bild, .uw-pfeil-foto').forEach(function (bild) {
+                bild.style.width = '100%';
+                bild.style.height = '100%';
+                if (bild.classList.contains('uw-pfeil-foto') || (bild.tagName && bild.tagName.toLowerCase() === 'img')) {
+                    bild.style.objectFit = 'contain';
+                    bild.style.objectPosition = 'center';
+                }
+            });
+        });
+    }
+
+    function trendParse(roh) {
+        if (roh == null || roh === '') return null;
+        try {
+            var gelesen = typeof roh === 'string' ? JSON.parse(roh) : roh;
+            if (gelesen && typeof gelesen === 'object' && !Array.isArray(gelesen)) return gelesen;
+        } catch (e) {}
+        return null;
+    }
+
+    function trendServerBereit() {
+        return !!(vis.states && Object.prototype.hasOwnProperty.call(vis.states, TREND_OID + '.val'));
+    }
+
+    function trendEintrag(speicher, key) {
+        var roh = (speicher && speicher[key]) || {};
+        var basis = roh.basis != null ? roh.basis : roh.wert;
+        var seit = roh.seit != null ? roh.seit : roh.zeit;
+        var richt = roh.richtung === 'mitte' ? 'gleich' : roh.richtung;
+        return {
+            basis: isFinite(basis) ? Number(basis) : NaN,
+            seit: isFinite(seit) ? Number(seit) : NaN,
+            richtung: richt === 'hoch' || richt === 'runter' ? richt : 'gleich'
+        };
+    }
+
+    // Lokal und Server zusammenführen: neuerer „seit“ gewinnt — verhindert, dass ein
+    // noch nicht angekommener setValue die frische Vergleichsbasis mit Altwerten überschreibt.
+    function trendZusammen(lokal, server) {
+        var out = {};
+        var keys = {};
+        [lokal, server].forEach(function (quelle) {
+            if (!quelle) return;
+            Object.keys(quelle).forEach(function (k) { keys[k] = true; });
+        });
+        Object.keys(keys).forEach(function (k) {
+            var a = trendEintrag(lokal || {}, k);
+            var b = trendEintrag(server || {}, k);
+            var nimmLokal = isFinite(a.seit) && (!isFinite(b.seit) || a.seit >= b.seit);
+            var gewaehlt = nimmLokal ? a : b;
+            if (!isFinite(gewaehlt.seit) && !isFinite(gewaehlt.basis)) return;
+            out[k] = {
+                basis: gewaehlt.basis,
+                wert: gewaehlt.basis,
+                seit: gewaehlt.seit,
+                zeit: gewaehlt.seit,
+                richtung: gewaehlt.richtung
+            };
+        });
+        return out;
+    }
+
+    function trendAktuell() {
+        var vomServer = trendParse(zustand(TREND_OID));
+        trendMemory = trendZusammen(trendMemory, vomServer);
+        return trendMemory;
+    }
+
+    function trendSchreibenFrisch(key, eintrag) {
+        var speicher = trendAktuell();
+        var neu = {};
+        Object.keys(speicher).forEach(function (k) { neu[k] = speicher[k]; });
+        neu[key] = {
+            basis: eintrag.basis,
+            wert: eintrag.basis,
+            seit: eintrag.seit,
+            zeit: eintrag.seit,
+            richtung: eintrag.richtung
+        };
+        trendMemory = neu;
+        var text = JSON.stringify(neu);
+        try {
+            if (typeof vis.setValue === 'function') {
+                vis.setValue(TREND_OID, text);
+            } else if (vis.conn && typeof vis.conn.setState === 'function') {
+                vis.conn.setState(TREND_OID, { val: text, ack: false });
+            }
+        } catch (eSet) {}
+    }
+
+    function sensorZahl(oid) {
+        var roh = zustand(oid);
+        if (roh && typeof roh === 'object') {
+            roh = roh.val != null ? roh.val : (roh.value != null ? roh.value : roh);
+        }
+        var text = roh == null ? '' : String(roh).trim();
+        if (!text || text === 'Keine Daten' || text === 'null' || text === 'undefined') return NaN;
+        var wert = parseFloat(text.replace(',', '.'));
+        return isFinite(wert) ? wert : NaN;
+    }
+
+    function tendenzAusVergleich(aktuell, basis) {
+        if (!(isFinite(aktuell) && isFinite(basis))) return 'gleich';
+        // „gleich“ nur bei exakt gleichem Wert (Float-Rauschen auslassen).
+        if (aktuell === basis || Math.abs(aktuell - basis) < 1e-9) return 'gleich';
+        return aktuell > basis ? 'hoch' : 'runter';
+    }
+
+    function richtung(oid, key) {
+        var wert = sensorZahl(oid);
+        if (!isFinite(wert)) {
+            return trendEintrag(trendAktuell(), key).richtung;
+        }
+        // Ohne Server-State lokal weiterführen, damit die Tendenz nicht stecken bleibt.
+        var speicher = trendServerBereit() ? trendAktuell() : (trendMemory || {});
+        var eintrag = trendEintrag(speicher, key);
+        var jetztMs = Date.now();
+        var intervallMs = tendenzMinuten(key) * 60 * 1000;
+        // Vergleichswert bleibt die eingestellte Abfragezeit plus 50 %, erst dann überschreiben.
+        var halteMs = intervallMs * 1.5;
+
+        // Erster Vergleichswert: speichern, Richtung gleich.
+        if (!isFinite(eintrag.basis) || !isFinite(eintrag.seit) || eintrag.seit <= 0) {
+            trendSchreibenFrisch(key, { basis: wert, seit: jetztMs, richtung: 'gleich' });
+            return 'gleich';
+        }
+
+        var alter = jetztMs - eintrag.seit;
+
+        // Abfragezeit noch nicht erreicht: Richtung halten, Vergleichswert nicht anfassen.
+        if (alter < intervallMs) {
+            return eintrag.richtung;
+        }
+
+        // Anderer Client hat das Intervall schon ausgewertet? Nur übernehmen, wenn neuer.
+        var frisch = trendEintrag(trendAktuell(), key);
+        if (isFinite(frisch.seit) && frisch.seit > eintrag.seit) {
+            return frisch.richtung;
+        }
+
+        var neu = tendenzAusVergleich(wert, eintrag.basis);
+
+        // Abfrage nach der eingestellten Zeit. Vergleichswert bleibt bis +50 %.
+        if (alter < halteMs) {
+            if (neu !== eintrag.richtung) {
+                trendSchreibenFrisch(key, { basis: eintrag.basis, seit: eintrag.seit, richtung: neu });
+            }
+            return neu;
+        }
+
+        // Eingestellte Zeit + 50 %: Vergleichswert mit dem aktuellen Wert überschreiben.
+        trendSchreibenFrisch(key, { basis: wert, seit: jetztMs, richtung: neu });
+        return neu;
+    }
+
+    function zeigePfeil(el, stand, seite, modus) {
+        if (!el) return;
+        var lage = seite === 'rechts' ? 'rechts' : 'links';
+        var tendenz = stand === 'hoch' ? 'hoch' : stand === 'runter' ? 'runter' : 'gleich';
+        var farbig = farbigerHintergrundAn();
+        var istFoto = el.classList.contains('uw-pfeil-foto') || modus === 'zustand';
+        var istBild = !istFoto && (el.classList.contains('uw-pfeil-bild') || (el.tagName && el.tagName.toLowerCase() === 'img'));
+        if (istFoto) {
+            el.setAttribute('class', 'uw-pfeil-foto');
+            el.style.transform = 'none';
+            el.style.backgroundColor = '';
+            el.style.color = '';
+            return;
+        }
+        var basis = istBild ? 'uw-pfeil-bild' : 'uw-pfeil';
+        var klasse = basis + ' ' + tendenz + ' ' + lage;
+        if (el.getAttribute('class') !== klasse) el.setAttribute('class', klasse);
+        var farbe = !farbig ? '#d0d0d0' : (tendenz === 'hoch' ? '#3adf2a' : tendenz === 'runter' ? '#ff2a1a' : '#d0d0d0');
+        if (!istBild) {
+            el.style.transform = '';
+            el.style.color = farbe;
+            el.style.backgroundColor = '';
+            return;
+        }
+        var drehung = 'rotate(180deg)';
+        if (tendenz === 'hoch') drehung = lage === 'links' ? 'rotate(90deg)' : 'rotate(-90deg)';
+        else if (tendenz === 'runter') drehung = lage === 'links' ? 'rotate(-90deg)' : 'rotate(90deg)';
+        el.style.transform = drehung;
+        el.style.backgroundColor = farbe;
+        var src = el.getAttribute('data-uw-src') || el.getAttribute('src') || '';
+        if (src) {
+            var safe = String(src).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+            el.style.setProperty('--uw-pfeil', 'url("' + safe + '")');
+        }
+    }
+
+    function tick() {
+        if (root.clientHeight && root.clientHeight !== root._uwH) {
+            masse();
+            root._uwH = root.clientHeight;
+        }
+        var jetzt = new Date();
+        var nacht = istNacht();
+        stellen(root.querySelector('[data-uw="hh"]'), ('0' + jetzt.getHours()).slice(-2));
+        stellen(root.querySelector('[data-uw="mm"]'), ('0' + jetzt.getMinutes()).slice(-2));
+        stellen(root.querySelector('[data-uw="ss"]'), ('0' + jetzt.getSeconds()).slice(-2));
+        var punkte = root.querySelector('[data-uw="punkte"]');
+        if (punkte) {
+            if (!an('punkte', true)) punkte.style.display = 'none';
+            else {
+                punkte.style.display = 'flex';
+                punkte.classList.toggle('aus', jetzt.getSeconds() % 2 === 1);
+            }
+        }
+        var tag = root.querySelector('[data-uw="pos-tag"]');
+        if (tag) {
+            tag.textContent = tage[jetzt.getDay()] + ',';
+            schnapp(tag, prozent('wochentag-x', 24), prozent('wochentag-y', 62));
+        }
+        var datum = root.querySelector('[data-uw="pos-datum"]');
+        if (datum) {
+            datum.textContent = ('0' + jetzt.getDate()).slice(-2) + '.' + ('0' + (jetzt.getMonth() + 1)).slice(-2) + '.' + jetzt.getFullYear();
+            schnapp(datum, prozent('datum-x', 76), prozent('datum-y', 62));
+        }
+        var sekZahl = root.querySelector('[data-uw="ss"]');
+        if (sekZahl) ecke(sekZahl, zahl('sek-zahl-x', 50, 0, 100), zahl('sek-zahl-y', 50, 0, 100));
+        [['temp', 'temp-oid'], ['druck', 'druck-oid']].forEach(function (paar) {
+            var knoten = root.querySelector('[data-uw="' + paar[0] + '"]');
+            if (!knoten) return;
+            var roh = zustand(data[paar[1]]);
+            var wert = paar[0] === 'druck' ? druckAnzeige(roh) : tempAnzeige(roh);
+            var n = roh == null || roh === '' || roh === 'Keine Daten' ? null : parseFloat(String(roh).replace(',', '.'));
+            if (!isFinite(n)) n = null;
+            if (farbigerHintergrundAn()) {
+                balkenFarbe(knoten.parentNode, paar[0] === 'temp' ? tempFarbe(n) : druckFarbe(n));
+            } else {
+                balkenOhneFarbe(knoten.parentNode);
+            }
+            // Schriftgröße nur in masse() aus temp-groesse/druck-groesse — nicht je Zahlenlänge überschreiben.
+            knoten.textContent = wert.text;
+        });
+        var vorBox = root.querySelector('[data-uw="pos-vorhersage"]');
+        if (vorBox) {
+            var vorTage = vorhersageJetzt();
+            var stand = JSON.stringify(vorTage);
+            if (vorBox.getAttribute('data-stand') !== stand) {
+                vorBox.setAttribute('data-stand', stand);
+                vorBox.innerHTML = vorTage.map(function (tag) {
+                    var zeile = '<div class="uw-vtag">' + iconHtml(tag.icon) + '<div class="uw-vmax">' + grad(tag.max) + '</div>';
+                    if (tag.min != null && tag.min !== '') zeile += '<div class="uw-vmin">' + grad(tag.min) + '</div>';
+                    return zeile + '</div>';
+                }).join('');
+            }
+        }
+        [['pfeil-temp', 'temp', 'links'], ['pfeil-druck', 'druck', 'rechts']].forEach(function (cfg) {
+            var pfeilEl = root.querySelector('[data-uw="' + cfg[0] + '"]');
+            var box = (pfeilEl && pfeilEl.parentNode) || root.querySelector(cfg[1] === 'temp' ? '[data-uw="pos-links"]' : '[data-uw="pos-rechts"]');
+            if (!box) return;
+            var tendenz = richtung(data[cfg[1] + '-oid'], cfg[1]);
+            var info = pfeilSrcFuerZustand(cfg[1], tendenz);
+            var mark = tendenz + '|' + info.modus + '|' + (info.src || '');
+            if (box.getAttribute('data-uw-pfeil') !== mark) {
+                box.setAttribute('data-uw-pfeil', mark);
+                if (info.modus === 'zustand') box.innerHTML = pfeilFotoHtml(cfg[1], info.src);
+                else if (info.modus === 'legacy') box.innerHTML = pfeilBildHtml(cfg[1], info.src);
+                else box.innerHTML = pfeilSvg(cfg[1]);
+                pfeilEl = box.querySelector('[data-uw="' + cfg[0] + '"]');
+                pfeilMasse();
+            } else {
+                pfeilEl = box.querySelector('[data-uw="' + cfg[0] + '"]');
+            }
+            zeigePfeil(pfeilEl, tendenz, cfg[2], info.modus);
+        });
+        var iconSlot = root.querySelector('[data-uw="icon-slot"]');
+        if (iconSlot) {
+            var tagStand = iconStandAusFeld('wetter-tag-oid');
+            var nachtStand = iconStandAusFeld('wetter-nacht-oid');
+            var tagWert = tagStand.wert;
+            var nachtWert = nachtStand.wert;
+            var wetterWert = '';
+            var wetterTs = 0;
+            // Voraussetzung Umschaltung: beide Icons gesetzt. Nur 1 Iconpunkt → immer dieses, Uhrzeit egal.
+            var beideIcons = !!(tagWert && nachtWert);
+            var umschalten = beideIcons && an('tag-nacht', false);
+            if (umschalten) {
+                wetterWert = nacht ? nachtWert : tagWert;
+                wetterTs = nacht ? nachtStand.ts : tagStand.ts;
+            } else if (tagWert) {
+                wetterWert = tagWert;
+                wetterTs = tagStand.ts;
+            } else {
+                wetterWert = nachtWert;
+                wetterTs = nachtStand.ts;
+            }
+            var wetterHtml = '';
+            if (wetterWert) {
+                if (istBildQuelle(wetterWert)) {
+                    var gecacht = bildMitCache(wetterWert, wetterTs);
+                    wetterHtml = '<img class="uw-icon" alt="" src="' + gecacht.replace(/"/g, '&quot;') + '">';
+                } else {
+                    wetterHtml = wetterAlsBild(wetterWert);
+                }
+            }
+            var standKey = (umschalten && nacht ? 'n:' : 't:') + wetterWert + '|' + wetterTs;
+            if (iconSlot.getAttribute('data-stand') !== standKey) {
+                iconSlot.setAttribute('data-stand', standKey);
+                iconSlot.innerHTML = wetterHtml;
+            }
+        }
+        var mond = root.querySelector('[data-uw="pos-mond"]');
+        if (mond) {
+            var mondOid = data['mond-oid'];
+            var mondRoh = zustand(mondOid);
+            var mondStand = iconStandAusFeld('mond-oid');
+            var mondBild = mondStand.wert && istBildQuelle(mondStand.wert)
+                ? bildMitCache(mondStand.wert, mondStand.ts)
+                : '';
+            if (mondBild) {
+                var mondKey = 'img:' + mondBild;
+                if (mond.getAttribute('data-phase') !== mondKey) {
+                    mond.setAttribute('data-phase', mondKey);
+                    mond.style.backgroundImage = 'url("' + mondBild.replace(/"/g, '') + '")';
+                    if (mond.getContext) mond.getContext('2d').clearRect(0, 0, mond.width, mond.height);
+                }
+            } else {
+                mond.style.backgroundImage = '';
+                var phase = phaseAusWert(mondRoh);
+                if (phase == null) phase = mondHeute(jetzt);
+                var schluessel = 'ph:' + phase.toFixed(3);
+                if (mond.getAttribute('data-phase') !== schluessel) {
+                    mond.setAttribute('data-phase', schluessel);
+                    zeichneMond(mond, phase);
+                }
+            }
+        }
+    }
+
+    geruest();
+    tick();
+    var timer = setInterval(tick, 200);
+    var idNamen = ['temp-oid', 'druck-oid', 'wetter-tag-oid', 'wetter-nacht-oid', 'nacht-oid', 'aufgang-oid', 'untergang-oid', 'mond-oid', 'vorhersage-oid', 'pfeil-temp-gleich-bild', 'pfeil-temp-hoch-bild', 'pfeil-temp-runter-bild', 'pfeil-links-bild', 'pfeil-druck-gleich-bild', 'pfeil-druck-hoch-bild', 'pfeil-druck-runter-bild', 'pfeil-rechts-bild'];
+    for (var tagAbo = 1; tagAbo <= 5; tagAbo++) {
+        idNamen.push('tag' + tagAbo + '-icon-oid', 'tag' + tagAbo + '-temp-oid', 'tag' + tagAbo + '-min-oid');
+    }
+    var ids = idNamen.map(function (name) {
+        var wert = data[name];
+        return wert && istObjektId(String(wert).trim()) ? String(wert).trim() : '';
+    }).filter(function (id) { return !!id; });
+    if (ids.indexOf(TREND_OID) < 0) ids.push(TREND_OID);
+    function beiAenderung() { tick(); }
+    if (vis.states && vis.states.bind) {
+        ids.forEach(function (id) {
+            vis.states.bind(id + '.val', beiAenderung);
+            vis.states.bind(id + '.ts', beiAenderung);
+            vis.states.bind(id + '.lc', beiAenderung);
+        });
+    }
+    if (vis.subscribe) ids.forEach(function (id) { vis.subscribe(id); });
+    if (vis.conn && typeof vis.conn.subscribe === 'function') {
+        try { vis.conn.subscribe(ids); } catch (eSub) {}
+    }
+    root._uwStop = function () {
+        clearInterval(timer);
+        if (vis.states && vis.states.unbind) {
+            ids.forEach(function (id) {
+                vis.states.unbind(id + '.val', beiAenderung);
+                vis.states.unbind(id + '.ts', beiAenderung);
+                vis.states.unbind(id + '.lc', beiAenderung);
+            });
+        }
+    };
+};
+</script>
+
+<script id="tplUhrWetter"
+        type="text/ejs"
+        class="vis-tpl"
+        data-vis-prev='<div style="width:88px;height:46px;background:#111;color:#fff;font:700 18px Arial;display:flex;align-items:center;justify-content:center;border-radius:6px">12 24</div>'
+        data-vis-set="smart-watering"
+        data-vis-type="static"
+        data-vis-name="Uhr/Wetter"
+        data-vis-attrs="hintergrund[transparent]/color;farbiger-hintergrund[true]/checkbox;zahlen-farbe[Hell]/select,Hell,Dunkel;group.uhr-position;uhr-x[50]/slider,0,100,1;uhr-y[41]/slider,0,100,1;group.uhr-hintergrund;uhr-breite[84]/slider,20,100,1;uhr-hoehe[58]/slider,15,95,1;group.uhr-knopf;uhr-hintergrund[true]/checkbox;group.uhr-schrift;stunden-breite[100]/slider,50,100,1;minuten-breite[100]/slider,50,100,1;uhr-schrift[ArialBlack]/fontname;uhr-stil[Fett]/select,Normal,Fett;uhr-groesse[72]/slider,30,110,1;group.uhr-lage;stunden-x[28]/slider,0,100,1;stunden-y[50]/slider,0,100,1;minuten-x[72]/slider,0,100,1;minuten-y[50]/slider,0,100,1;group.uhr-punkte;punkte[true]/checkbox;punkte-groesse[9]/slider,3,28,1;punkte-x[50]/slider,20,80,1;punkte-y[50]/slider,15,85,1;group.sekunden;sekunden[true]/checkbox;sekunden-schrift[ArialBlack]/fontname;sekunden-stil[Fett]/select,Normal,Fett;sekunden-groesse[52]/slider,30,90,1;sekunden-hintergrund[true]/checkbox;sekunden-breite[13]/slider,4,70,1;sekunden-hoehe[13]/slider,4,70,1;sek-zahl-x[50]/slider,0,100,1;sek-zahl-y[50]/slider,0,100,1;sekunden-x[50]/slider,0,100,1;sekunden-y[70]/slider,0,100,1;group.wochentag;wochentag-schrift[Arial]/fontname;wochentag-stil[Fett]/select,Normal,Fett;wochentag-groesse[6]/slider,2,16,1;wochentag-x[24]/slider,0,100,1;wochentag-y[62]/slider,0,100,1;group.datum;datum-schrift[Arial]/fontname;datum-stil[Fett]/select,Normal,Fett;datum-groesse[6]/slider,2,16,1;datum-x[76]/slider,0,100,1;datum-y[62]/slider,0,100,1;group.pfeile;pfeil-links[true]/checkbox;pfeil-temp-gleich-bild/image;pfeil-temp-hoch-bild/image;pfeil-temp-runter-bild/image;pfeil-links-bild/image;temp-tendenz-min[10]/slider,1,180,1;pfeil-rechts[true]/checkbox;pfeil-druck-gleich-bild/image;pfeil-druck-hoch-bild/image;pfeil-druck-runter-bild/image;pfeil-rechts-bild/image;druck-tendenz-min[10]/slider,1,180,1;pfeil-groesse[8]/slider,3,30,1;pfeil-links-x[4]/slider,0,100,1;pfeil-links-y[38]/slider,0,100,1;pfeil-rechts-x[96]/slider,0,100,1;pfeil-rechts-y[38]/slider,0,100,1;group.temperatur;temperatur[true]/checkbox;temp-oid[smart-watering.0.control.weatherData.measurements.temperature]/id;temp-schrift[ArialBlack]/fontname;temp-stil[Fett]/select,Normal,Fett;temp-groesse[78]/slider,20,150,1;temp-fenster-breite[50]/slider,8,100,1;temp-fenster-hoehe[18]/slider,4,80,1;balken-breite[50]/slider,8,100,1;balken-hoehe[18]/slider,4,80,1;temperatur-x[25]/slider,0,100,1;temperatur-y[88]/slider,0,100,1;temp-zahl-x[50]/slider,0,100,1;temp-zahl-y[50]/slider,0,100,1;group.humiditydruck;luftdruck[true]/checkbox;druck-oid/id;druck-schrift[ArialBlack]/fontname;druck-stil[Fett]/select,Normal,Fett;druck-groesse[78]/slider,20,150,1;druck-fenster-breite[50]/slider,8,100,1;druck-fenster-hoehe[18]/slider,4,80,1;luftdruck-x[75]/slider,0,100,1;luftdruck-y[88]/slider,0,100,1;druck-zahl-x[50]/slider,0,100,1;druck-zahl-y[50]/slider,0,100,1;group.mond;mond[true]/checkbox;mond-oid/id;mond-groesse[34]/slider,12,70,1;mond-x[50]/slider,0,100,1;mond-y[88]/slider,0,100,1;group.wetter;wetter[true]/checkbox;wetter-tag-oid[0_userdata.0.visualisierung.wetter_animation_tag]/id;wetter-nacht-oid[0_userdata.0.visualisierung.wetter_animation_nacht]/id;tag-nacht[false]/checkbox;aufgang-oid/id;untergang-oid/id;aufgang-zeit[07:00]/text;untergang-zeit[20:00]/text;wetter-groesse[64]/slider,20,100,1;wetter-x[50]/slider,0,100,1;wetter-y[8]/slider,0,100,1;group.vorhersage;vorhersage[false]/checkbox;vorhersage-oid/id;tag1-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_1]/id;tag1-temp-oid/id;tag1-min-oid/id;tag2-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_2]/id;tag2-temp-oid/id;tag2-min-oid/id;tag3-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_3]/id;tag3-temp-oid/id;tag3-min-oid/id;tag4-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_4]/id;tag4-temp-oid/id;tag4-min-oid/id;tag5-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_5]/id;tag5-temp-oid/id;tag5-min-oid/id;vorhersage-schrift[Arial]/fontname;vorhersage-stil[Fett]/select,Normal,Fett;vorhersage-richtung[Horizontal]/select,Horizontal,Vertikal;vorhersage-groesse[78]/slider,20,100,1;vorhersage-x[50]/slider,0,100,1;vorhersage-y[96]/slider,0,100,1">
+    <% vis.binds['uhr-wetter'].start(this.view, this.data.attr('wid'), this.data); %>
 </script>
 
 <script type="text/javascript">

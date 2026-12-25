@@ -51,10 +51,10 @@
       }
     },
     {
-      "id": "gardenPumpControl.displays.Status",
+      "id": "gardenPumpControl.displays.status",
       "val": "",
       "common": {
-        "name": "Status",
+        "name": "status",
         "type": "string",
         "role": "text",
         "read": true,
@@ -135,10 +135,10 @@
       }
     },
     {
-      "id": "notifications.displays.Status",
+      "id": "notifications.displays.status",
       "val": "",
       "common": {
-        "name": "Status",
+        "name": "status",
         "type": "string",
         "role": "text",
         "read": true,
@@ -556,10 +556,10 @@
       }
     },
     {
-      "id": "loopControl.Status",
+      "id": "loopControl.status",
       "val": "",
       "common": {
-        "name": "Status",
+        "name": "status",
         "type": "string",
         "role": "text",
         "read": true,
@@ -571,7 +571,7 @@
       "id": "loopControl.valve1",
       "val": "",
       "common": {
-        "name": "valve1",
+        "name": "Ventil1",
         "type": "string",
         "role": "text",
         "read": true,
@@ -583,7 +583,7 @@
       "id": "loopControl.valve2",
       "val": "",
       "common": {
-        "name": "valve2",
+        "name": "Ventil2",
         "type": "string",
         "role": "text",
         "read": true,
@@ -595,7 +595,7 @@
       "id": "loopControl.valve3",
       "val": "",
       "common": {
-        "name": "valve3",
+        "name": "Ventil3",
         "type": "string",
         "role": "text",
         "read": true,
@@ -607,7 +607,7 @@
       "id": "loopControl.valve4",
       "val": "",
       "common": {
-        "name": "valve4",
+        "name": "Ventil4",
         "type": "string",
         "role": "text",
         "read": true,
@@ -628,10 +628,10 @@
       }
     },
     {
-      "id": "control.Status",
+      "id": "control.status",
       "val": "",
       "common": {
-        "name": "Status",
+        "name": "status",
         "type": "string",
         "role": "text",
         "read": true,
@@ -931,7 +931,7 @@
       "id": "control.timer.schedule1.time",
       "val": "",
       "common": {
-        "name": "schedule1",
+        "name": "Schaltzeit1",
         "type": "string",
         "role": "text",
         "read": true,
@@ -943,7 +943,7 @@
       "id": "control.timer.schedule1.active",
       "val": "",
       "common": {
-        "name": "schedule1Active",
+        "name": "Schaltzeit1Aktiv",
         "type": "string",
         "role": "text",
         "read": true,
@@ -955,7 +955,7 @@
       "id": "control.timer.schedule1.display",
       "val": "",
       "common": {
-        "name": "schedule1Display",
+        "name": "Schaltzeit1Anzeige",
         "type": "string",
         "role": "text",
         "read": true,
@@ -979,7 +979,7 @@
       "id": "control.timer.schedule1.AstroOffset",
       "val": "",
       "common": {
-        "name": "schedule1AstroOffset",
+        "name": "Schaltzeit1AstroOffset",
         "type": "string",
         "role": "text",
         "read": true,
@@ -991,7 +991,7 @@
       "id": "control.timer.schedule1.astroType",
       "val": "",
       "common": {
-        "name": "schedule1AstroType",
+        "name": "Schaltzeit1AstroTyp",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1087,7 +1087,7 @@
       "id": "control.timer.schedule2.time",
       "val": "",
       "common": {
-        "name": "schedule2",
+        "name": "Schaltzeit2",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1099,7 +1099,7 @@
       "id": "control.timer.schedule2.active",
       "val": "",
       "common": {
-        "name": "schedule2Active",
+        "name": "Schaltzeit2Aktiv",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1111,7 +1111,7 @@
       "id": "control.timer.schedule2.display",
       "val": "",
       "common": {
-        "name": "schedule2Display",
+        "name": "Schaltzeit2Anzeige",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1135,7 +1135,7 @@
       "id": "control.timer.schedule2.AstroOffset",
       "val": "",
       "common": {
-        "name": "schedule2AstroOffset",
+        "name": "Schaltzeit2AstroOffset",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1147,7 +1147,7 @@
       "id": "control.timer.schedule2.astroType",
       "val": "",
       "common": {
-        "name": "schedule2AstroType",
+        "name": "Schaltzeit2AstroTyp",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1315,7 +1315,7 @@
       "id": "valve1.config.valve1Output",
       "val": "",
       "common": {
-        "name": "valve1Output",
+        "name": "Ventil1Ausgang",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1456,10 +1456,10 @@
       }
     },
     {
-      "id": "valve1.control.Pause",
+      "id": "valve1.control.pause",
       "val": "",
       "common": {
-        "name": "Pause",
+        "name": "pause",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1591,7 +1591,7 @@
       "id": "valve2.config.valve2Output",
       "val": "",
       "common": {
-        "name": "valve2Output",
+        "name": "Ventil2Ausgang",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1732,10 +1732,10 @@
       }
     },
     {
-      "id": "valve2.control.Pause",
+      "id": "valve2.control.pause",
       "val": "",
       "common": {
-        "name": "Pause",
+        "name": "pause",
         "type": "string",
         "role": "text",
         "read": true,
@@ -1867,7 +1867,7 @@
       "id": "valve3.config.valve3Output",
       "val": "",
       "common": {
-        "name": "valve3Output",
+        "name": "Ventil3Ausgang",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2008,10 +2008,10 @@
       }
     },
     {
-      "id": "valve3.control.Pause",
+      "id": "valve3.control.pause",
       "val": "",
       "common": {
-        "name": "Pause",
+        "name": "pause",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2143,7 +2143,7 @@
       "id": "valve4.config.valve4Output",
       "val": "",
       "common": {
-        "name": "valve4Output",
+        "name": "Ventil4Ausgang",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2284,10 +2284,10 @@
       }
     },
     {
-      "id": "valve4.control.Pause",
+      "id": "valve4.control.pause",
       "val": "",
       "common": {
-        "name": "Pause",
+        "name": "pause",
         "type": "string",
         "role": "text",
         "read": true,
@@ -2368,10 +2368,10 @@
       }
     },
     {
-      "id": "waterTankControl.displays.Status",
+      "id": "waterTankControl.displays.status",
       "val": "",
       "common": {
-        "name": "Status",
+        "name": "status",
         "type": "string",
         "role": "text",
         "read": true,

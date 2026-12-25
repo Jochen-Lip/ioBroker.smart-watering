@@ -156,7 +156,7 @@
     }
     var BW_VENTIL_FIELDS = [
         { path: 'config.wateringDuration', label: 'Bewässerungsdauer', labelMeta: 'min', type: 'number', min: 1, max: 999, unit: 'min', group: 'water' },
-        { path: 'config.repetitions', label: 'repetitions', labelMeta: 'X Mal', type: 'number', min: 1, max: 99, group: 'water' },
+        { path: 'config.repetitions', label: 'Wiederholungen', labelMeta: 'X Mal', type: 'number', min: 1, max: 99, group: 'water' },
         { path: 'threshold.humidityActive', label: 'Schwellen nutzen', type: 'checkbox', group: 'obj-feucht', hideLabel: true },
         { path: 'config.humiditySensor', label: '', type: 'oid', group: 'obj-feucht' },
         { path: 'threshold.humidityLower', label: 'Untere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-feucht', pair: true },
@@ -172,11 +172,11 @@
             { value: 'tank', label: 'Digital' }
         ] },
         { path: 'config.waterSensor', label: 'Kontakt', type: 'oid', group: 'obj-wasser' },
-        { path: 'config.waterState', label: 'state', type: 'wahl', group: 'obj-wasser', def: 'ein', options: [
+        { path: 'config.waterState', label: 'Zustand', type: 'wahl', group: 'obj-wasser', def: 'ein', options: [
             { value: 'ein', label: 'Ein sperrt' },
             { value: 'aus', label: 'Aus sperrt' }
         ] },
-        { path: 'threshold.waterTime', label: 'time', type: 'number', min: 0, step: 1, group: 'obj-wasser', def: 0 },
+        { path: 'threshold.waterTime', label: 'Zeit', type: 'number', min: 0, step: 1, group: 'obj-wasser', def: 0 },
         { path: 'threshold.invertWaterTime', label: 'Zeit invertieren', type: 'checkbox', group: 'obj-wasser', hideLabel: true },
         { path: 'threshold.waterLower', label: 'Untere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
         { path: 'threshold.waterUpper', label: 'Obere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
@@ -189,25 +189,25 @@
 
     var BW_VENTIL_LIVE_ROWS = [
         { key: 'wasser-sensor', sensorPath: 'config.waterSensor', label: 'Trockenlauf-Kontakt', meta: '', type: 'sensor', unit: '' },
-        { key: 'wasser-lage', label: 'state', meta: 'Ein/Aus', type: 'lage', quelle: 'wasser' },
+        { key: 'wasser-lage', label: 'Zustand', meta: 'Ein/Aus', type: 'lage', quelle: 'wasser' },
         { key: 'wasser-zeit', label: 'Zeit / Takt', meta: 'Sek.', type: 'zeit', quelle: 'wasser' },
         { key: 'feucht-sensor', sensorPath: 'config.humiditySensor', label: 'Feuchtigkeit', meta: '', type: 'sensor', unit: '%' },
         { key: 'feucht-lage', label: 'Feuchtigkeit', meta: 'Bereich', type: 'lage', quelle: 'feucht' },
-        { key: 'temp-sensor', sensorPath: 'config.temperatureSensor', label: 'temperature', meta: '', type: 'sensor', unit: '\u00B0C' },
-        { key: 'temp-lage', label: 'temperature', meta: 'Bereich', type: 'lage', quelle: 'temp' },
+        { key: 'temp-sensor', sensorPath: 'config.temperatureSensor', label: 'Temperatur', meta: '', type: 'sensor', unit: '\u00B0C' },
+        { key: 'temp-lage', label: 'Temperatur', meta: 'Bereich', type: 'lage', quelle: 'temp' },
         { key: 'gesamtzeit', label: 'Gesamtzeit', meta: '', type: 'gesamt' },
         { key: 'reparatur', label: 'Reparatur', meta: '', type: 'hinweis' },
-        { key: 'wartung', label: 'maintenance', meta: '', type: 'hinweis' },
+        { key: 'wartung', label: 'Wartung', meta: '', type: 'hinweis' },
         { key: 'pruefung', label: 'Spülbetrieb', meta: '', type: 'hinweis' },
         { key: 'parallel', label: 'Parallelbetrieb', meta: '', type: 'hinweis' },
         { key: 'wetter-Feuchte', label: 'Wetter Feuchte', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.humidity', unit: '%' },
-        { key: 'wetter-Feuchte-lage', label: 'Wetter Feuchte', meta: 'threshold', type: 'wetter-lage' },
+        { key: 'wetter-Feuchte-lage', label: 'Wetter Feuchte', meta: 'Schwelle', type: 'wetter-lage' },
         { key: 'wetter-Temperatur', label: 'Wetter Temperatur', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C' },
-        { key: 'wetter-Temperatur-lage', label: 'Wetter Temperatur', meta: 'threshold', type: 'wetter-lage' },
+        { key: 'wetter-Temperatur-lage', label: 'Wetter Temperatur', meta: 'Schwelle', type: 'wetter-lage' },
         { key: 'wetter-Regen heute', label: 'Wetter Regen heute', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.rainToday', unit: 'mm' },
-        { key: 'wetter-Regen heute-lage', label: 'Wetter Regen heute', meta: 'threshold', type: 'wetter-lage' },
+        { key: 'wetter-Regen heute-lage', label: 'Wetter Regen heute', meta: 'Schwelle', type: 'wetter-lage' },
         { key: 'wetter-Regen morgen', label: 'Wetter Regen morgen', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.rainTomorrow', unit: 'mm' },
-        { key: 'wetter-Regen morgen-lage', label: 'Wetter Regen morgen', meta: 'threshold', type: 'wetter-lage' }
+        { key: 'wetter-Regen morgen-lage', label: 'Wetter Regen morgen', meta: 'Schwelle', type: 'wetter-lage' }
     ];
 
     function bwVipLiveRowHtml(row) {
@@ -271,7 +271,7 @@
 
     var BW_WETTER_ZEILEN = [
         { titel: 'Feuchte %', live: 'Feuchte', mess: 'control.weatherData.measurements.humidity', unit: '%', aktiv: 'control.weatherData.threshold.humidityActive', wert: 'control.weatherData.threshold.humidityValue', vergleich: 'control.weatherData.threshold.humidityComparison', quell: 'control.weatherData.config.sourcePathHumidity', nativeAktiv: 'wetterSchwelleFeuchtAktiv', nativeWert: 'wetterSchwelleFeuchtWert', nativeVergleich: 'wetterSchwelleFeuchtVergleich', min: 0, max: 100, step: '0.1' },
-        { titel: 'Temperatur °C', live: 'temperature', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C', aktiv: 'control.weatherData.threshold.temperatureActive', wert: 'control.weatherData.threshold.temperatureValue', vergleich: 'control.weatherData.threshold.temperatureComparison', quell: 'control.weatherData.config.sourcePathTemperature', nativeAktiv: 'wetterSchwelleTempAktiv', nativeWert: 'wetterSchwelleTempWert', nativeVergleich: 'wetterSchwelleTempVergleich', min: -20, max: 60, step: '0.1' },
+        { titel: 'Temperatur °C', live: 'Temperatur', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C', aktiv: 'control.weatherData.threshold.temperatureActive', wert: 'control.weatherData.threshold.temperatureValue', vergleich: 'control.weatherData.threshold.temperatureComparison', quell: 'control.weatherData.config.sourcePathTemperature', nativeAktiv: 'wetterSchwelleTempAktiv', nativeWert: 'wetterSchwelleTempWert', nativeVergleich: 'wetterSchwelleTempVergleich', min: -20, max: 60, step: '0.1' },
         { titel: 'Regen heute mm', live: 'Regen heute', mess: 'control.weatherData.measurements.rainToday', unit: 'mm', aktiv: 'control.weatherData.threshold.rainTodayActive', wert: 'control.weatherData.threshold.rainTodayValue', vergleich: 'control.weatherData.threshold.rainTodayComparison', quell: 'control.weatherData.config.sourcePathRainToday', nativeAktiv: 'wetterSchwelleRegenHeuteAktiv', nativeWert: 'wetterSchwelleRegenHeuteWert', nativeVergleich: 'wetterSchwelleRegenHeuteVergleich', min: 0, max: 200, step: '0.1' },
         { titel: 'Regen morgen mm', live: 'Regen morgen', mess: 'control.weatherData.measurements.rainTomorrow', unit: 'mm', aktiv: 'control.weatherData.threshold.rainTomorrowActive', wert: 'control.weatherData.threshold.rainTomorrowValue', vergleich: 'control.weatherData.threshold.rainTomorrowComparison', quell: 'control.weatherData.config.sourcePathRainTomorrow', nativeAktiv: 'wetterSchwelleRegenMorgenAktiv', nativeWert: 'wetterSchwelleRegenMorgenWert', nativeVergleich: 'wetterSchwelleRegenMorgenVergleich', min: 0, max: 200, step: '0.1' }
     ];

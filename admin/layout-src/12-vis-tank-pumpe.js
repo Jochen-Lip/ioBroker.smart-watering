@@ -65,7 +65,7 @@
             if (text.length > 100) {
                 continue;
             }
-            m = text.match(/^valve\s+([1-4])\s+[–\-]\s+Bew/i) ||
+            m = text.match(/^Ventil\s+([1-4])\s+[–\-]\s+Bew/i) ||
                 text.match(/^Valve\s+([1-4])\s+[–\-]\s+water/i);
             if (!m || seen[m[1]]) {
                 continue;
@@ -134,7 +134,7 @@
         if (text.length > 100) {
             return 0;
         }
-        m = text.match(/^valve\s+([1-4])\s+[–\-]\s+Bew/i) ||
+        m = text.match(/^Ventil\s+([1-4])\s+[–\-]\s+Bew/i) ||
             text.match(/^Valve\s+([1-4])\s+[–\-]\s+water/i);
         if (m) {
             return parseInt(m[1], 10);
@@ -733,7 +733,7 @@
     }
 
     function defaultVentilSprinkleName(nr) {
-        return 'valve' + nr;
+        return 'Ventil' + nr;
     }
 
     function defaultPumpSprinkleName(nr) {
@@ -741,7 +741,7 @@
     }
 
     function isAutoVentilSprinkleName(name) {
-        return /^valve\d+$/.test(String(name || '').trim());
+        return /^Ventil\d+$/.test(String(name || '').trim());
     }
 
     function isAutoVentilObjectId(oid) {
@@ -848,7 +848,7 @@
                     if (left <= 0) pumpNamenAnwenden(table, listen);
                     return;
                 }
-                var ids = ['Reparatur', 'maintenance', 'Parallel', 'ParallelPumpen'].map(function (key) {
+                var ids = ['Reparatur', 'Wartung', 'Parallel', 'ParallelPumpen'].map(function (key) {
                     return pumpFeldId(nr, key);
                 });
                 var werte = {};
@@ -859,10 +859,10 @@
                         if (!gErr && state) werte[key] = state.val;
                         offen -= 1;
                         if (offen > 0) return;
-                        var art = pumpWahr(werte.maintenance) ? 'wartung' : (pumpWahr(werte.Reparatur) ? 'reparatur' : '');
-                        var liste = parseParallelAuswahl(werte.ParallelPumpen);
+                        var art = pumpWahr(werte.maintenance) ? 'wartung' : (pumpWahr(werte.repair) ? 'reparatur' : '');
+                        var liste = parseParallelAuswahl(werte.parallelPumps);
                         listen[nr] = liste;
-                        merkePumpName(nr, art, pumpWahr(werte.Parallel) || liste.length > 0);
+                        merkePumpName(nr, art, pumpWahr(werte.parallel) || liste.length > 0);
                         left -= 1;
                         if (left <= 0) pumpNamenAnwenden(table, listen);
                     });
@@ -892,30 +892,49 @@
     }
 
     function isAutoTankSprinkleName(name) {
-        return /^(Tank|pump|valve)\d+$/.test(String(name || '').trim());
+        return /^(Tank|Pumpe|Ventil)\d+$/.test(String(name || '').trim());
     }
 
     var TANK_OID_HINT = 'Füllstand';
 
     var TANK_FELD_KEYS = [
-        'waterType', 'waterLower', 'waterUpper',
-        'waterDelay', 'waterDelayOff', 'controlPump', 'pumps', 'pumpOutput', 'Invertieren',
+        'WasserArt', 'WasserUnten', 'WasserOben',
+        'WasserVerzoegerung', 'WasserVerzoegerungAus', 'PumpeSteuern', 'Pumpen', 'PumpeAusgang', 'Invertieren',
         'PauseSchleife', 'BildMitPegel', 'DarstellungAktiv'
     ];
 
+    // Die Panel-Schluessel bleiben fuer die Darstellung deutsch, die oeffentlichen
+    // ioBroker-Datenpunkte werden ausschliesslich mit ihren englischen IDs gelesen.
+    var TANK_FELD_IDS = {
+        Name: 'name',
+        AnzeigeOid: 'displayObjectId',
+        Bild: 'image',
+        BildMitPegel: 'imageWithLevel',
+        DarstellungAktiv: 'displayActive',
+        WasserAktiv: 'waterActive',
+        WasserArt: 'waterType',
+        WasserUnten: 'waterLower',
+        WasserOben: 'waterUpper',
+        WasserVergleich: 'waterComparison',
+        WasserVerzoegerung: 'waterDelay',
+        WasserVerzoegerungAus: 'waterDelayOff',
+        PumpeSteuern: 'controlPump',
+        Pumpen: 'pumps',
+        PumpeAusgang: 'pumpOutput',
+        Invertieren: 'inverted',
+        PauseSchleife: 'pauseLoop'
+    };
+
     function tankFeldId(nr, key) {
-        return BW_ADAPTER_NS + '.waterTankControl.Tank' + nr + '.config.' + key;
+        return BW_ADAPTER_NS + '.waterTankControl.Tank' + nr + '.config.' + (TANK_FELD_IDS[key] || key);
     }
 
     function liesTankWerte(socket, nr, done) {
-        var ids = ['active', 'Name', 'AnzeigeOid', 'Bild'].concat(TANK_FELD_KEYS).map(function (key) {
-            return tankFeldId(nr, key);
-        });
-        var left = ids.length;
+        var keys = ['active', 'Name', 'AnzeigeOid', 'Bild'].concat(TANK_FELD_KEYS);
+        var left = keys.length;
         var values = {};
-        ids.forEach(function (id) {
-            getStateViaAdmin(socket, id, function (err, state) {
-                var key = id.split('.').pop();
+        keys.forEach(function (key) {
+            getStateViaAdmin(socket, tankFeldId(nr, key), function (err, state) {
                 if (!err && state && state.val != null) values[key] = state.val;
                 left -= 1;
                 if (left <= 0) done(null, values);
@@ -925,11 +944,11 @@
 
     var TANK_OBJ_FELDER = [
         { key: 'active', type: 'boolean', def: false, name: 'Tank aktiv' },
-        { key: 'Name', type: 'string', def: '', name: 'Name' },
-        { key: 'AnzeigeOid', type: 'string', def: '', name: 'Objekt-ID des Füllstands' },
-        { key: 'Bild', type: 'string', def: '', name: 'Bild in der Vis' },
-        { key: 'BildMitPegel', type: 'boolean', def: false, name: 'Wasserpegel über dem Bild' },
-        { key: 'DarstellungAktiv', type: 'boolean', def: false, name: 'Darstellung aktiv' },
+        { key: 'name', type: 'string', def: '', name: 'Name' },
+        { key: 'displayObjectId', type: 'string', def: '', name: 'Objekt-ID des Füllstands' },
+        { key: 'image', type: 'string', def: '', name: 'Bild in der Vis' },
+        { key: 'imageWithLevel', type: 'boolean', def: false, name: 'Wasserpegel über dem Bild' },
+        { key: 'displayActive', type: 'boolean', def: false, name: 'Darstellung aktiv' },
         { key: 'waterActive', type: 'boolean', def: false, name: 'Schwellen nutzen' },
         { key: 'waterType', type: 'string', def: 'tank', name: 'Quelle' },
         { key: 'waterLower', type: 'number', def: 20, name: 'Unterer Wert' },
@@ -940,8 +959,8 @@
         { key: 'controlPump', type: 'boolean', def: false, name: 'Pumpe steuern' },
         { key: 'pumps', type: 'string', def: '', name: 'Gebundene Pumpen' },
         { key: 'pumpOutput', type: 'string', def: '', name: 'Pumpenausgang' },
-        { key: 'Invertieren', type: 'boolean', def: false, name: 'Ein/Aus invertieren' },
-        { key: 'PauseSchleife', type: 'boolean', def: true, name: 'Schleife pausieren, bis die Befüllung stoppt' }
+        { key: 'inverted', type: 'boolean', def: false, name: 'Ein/Aus invertieren' },
+        { key: 'pauseLoop', type: 'boolean', def: true, name: 'Schleife pausieren, bis die Befüllung stoppt' }
     ];
     var bwTankObjReady = {};
 
@@ -987,12 +1006,12 @@
                     if (done) done(errTank);
                     return;
                 }
-                adminEnsureChannel(socket, konfig, 'config', function (errKonfig) {
+                adminEnsureChannel(socket, konfig, 'Konfig', function (errKonfig) {
                     if (errKonfig) {
                         if (done) done(errKonfig);
                         return;
                     }
-                    adminEnsureChannel(socket, anzeigen, 'displays', function (errAnzeige) {
+                    adminEnsureChannel(socket, anzeigen, 'Anzeigen', function (errAnzeige) {
                         if (errAnzeige) {
                             if (done) done(errAnzeige);
                             return;
@@ -1005,7 +1024,7 @@
                             };
                         });
                         bundle.push({
-                            id: anzeigen + '.Fuellstand',
+                            id: anzeigen + '.level',
                             val: 0,
                             common: {
                                 name: 'Tank ' + n + ' Füllstand',
@@ -1020,7 +1039,7 @@
                             }
                         });
                         bundle.push({
-                            id: anzeigen + '.BildLeer',
+                            id: anzeigen + '.imageEmpty',
                             val: standardLeer,
                             common: {
                                 name: 'Tank ' + n + ' Bild leer',
@@ -1032,7 +1051,7 @@
                             }
                         });
                         bundle.push({
-                            id: anzeigen + '.BildVoll',
+                            id: anzeigen + '.imageFull',
                             val: standardVoll,
                             common: {
                                 name: 'Tank ' + n + ' Bild voll',
@@ -1044,7 +1063,7 @@
                             }
                         });
                         bundle.push({
-                            id: anzeigen + '.BildSchnitt',
+                            id: anzeigen + '.imageClip',
                             val: 100,
                             common: {
                                 name: 'Tank ' + n + ' Bildschnitt',
@@ -1069,7 +1088,7 @@
                             idx += 1;
                             getObjectViaAdmin(socket, def.id, function (getErr, existing) {
                                 if (existing && existing.type === 'state') {
-                                    if (String(def.id).endsWith('.config.DarstellungAktiv')) {
+                                    if (String(def.id).endsWith('.config.displayActive')) {
                                         var common = Object.assign({}, existing.common || {}, { def: false });
                                         setObjectViaAdmin(socket, def.id, {
                                             type: 'state',
@@ -1487,7 +1506,7 @@
     }
 
     function tankPegelOid(nr) {
-        return 'smart-watering.0.waterTankControl.Tank' + nr + '.displays.Fuellstand';
+        return 'smart-watering.0.waterTankControl.Tank' + nr + '.displays.level';
     }
 
     function tankFuellOid(nr, oid) {
@@ -2278,7 +2297,7 @@
         var invert = !!gewaehlt[0].invertieren;
         var soll = analog
             ? panel._bwTankSchalter
-            : tankSollEin(panel._bwTankStand, tankZahl(panel, 'waterLower', 20), tankZahl(panel, 'waterUpper', 90), ausgang ? panel._bwTankAusgangAn : null, invert);
+            : tankSollEin(panel._bwTankStand, tankZahl(panel, 'WasserUnten', 20), tankZahl(panel, 'WasserOben', 90), ausgang ? panel._bwTankAusgangAn : null, invert);
         if (soll == null) {
             el.textContent = '—';
             return;
@@ -2324,10 +2343,10 @@
             : '—';
         tankLiveZeile(panel, 'quelle', analog ? 'Schalter' : 'Wert', true);
         tankLiveZeile(panel, 'bild', tankBildText(panel), tankDarstellungAn(panel));
-        tankLiveZeile(panel, 'unten', String(tankZahl(panel, 'waterLower', 20)), !analog);
-        tankLiveZeile(panel, 'oben', String(tankZahl(panel, 'waterUpper', 90)), !analog);
-        tankLiveZeile(panel, 'verzoegerung-ein', String(tankZahl(panel, 'waterDelay', 0)) + ' s', true);
-        tankLiveZeile(panel, 'verzoegerung-aus', String(tankZahl(panel, 'waterDelayOff', 0)) + ' s', true);
+        tankLiveZeile(panel, 'unten', String(tankZahl(panel, 'WasserUnten', 20)), !analog);
+        tankLiveZeile(panel, 'oben', String(tankZahl(panel, 'WasserOben', 90)), !analog);
+        tankLiveZeile(panel, 'verzoegerung-ein', String(tankZahl(panel, 'WasserVerzoegerung', 0)) + ' s', true);
+        tankLiveZeile(panel, 'verzoegerung-aus', String(tankZahl(panel, 'WasserVerzoegerungAus', 0)) + ' s', true);
         var pumpeGruppe = panel.querySelector('[data-bw-tank-live-group="pumpe"]');
         if (pumpeGruppe) pumpeGruppe.hidden = !pumpeAn;
         tankLiveZeile(panel, 'pumpen', pumpenText, pumpeAn);
@@ -2375,12 +2394,12 @@
     }
 
     function fuelleTankPanel(panel, werte, tabellenOid) {
-        var oid = String(tabellenOid || '').trim() || String((werte && werte.AnzeigeOid) || '').trim();
+        var oid = String(tabellenOid || '').trim() || String((werte && werte.displayOid) || '').trim();
         var row = panel && panel._bwTankRow;
         var table = panel && panel._bwTankTable;
         var cell = row && table ? getObjectIdCell(row, table) : null;
         if (cell && oid && !String(tabellenOid || '').trim()) setObjectIdCellValue(cell, oid);
-        setzeTankBild(panel, werte && werte.Bild);
+        setzeTankBild(panel, werte && werte.image);
         TANK_FELD_KEYS.forEach(function (key) {
             var el = panel.querySelector('[data-bw-tank="' + key + '"]');
             if (!el || !werte || werte[key] == null || werte[key] === '') return;
@@ -2401,10 +2420,10 @@
         var nameCell = row ? getNameCell(row, table) : null;
         var nameInput = nameCell ? nameCell.querySelector('input, textarea, .MuiInputBase-input') : null;
         var werte = {
-            Aktiv: row ? pumpRowAktiv(row, table) : false,
-            Name: nameInput ? String(nameInput.value || '').trim() : '',
-            AnzeigeOid: oid || String(panel && panel._bwTankZeilenOid || '').trim(),
-            Bild: liesTankBild(panel)
+            active: row ? pumpRowAktiv(row, table) : false,
+            name: nameInput ? String(nameInput.value || '').trim() : '',
+            displayObjectId: oid || String(panel && panel._bwTankZeilenOid || '').trim(),
+            image: liesTankBild(panel)
         };
         TANK_FELD_KEYS.forEach(function (key) {
             var el = panel.querySelector('[data-bw-tank="' + key + '"]');
@@ -2533,10 +2552,10 @@
                     var userAn = !!(panel._bwTankBereit && haken && haken.checked);
                     panel._bwTankBereit = false;
                     werte = werte || {};
-                    werte.DarstellungAktiv = !!userAn;
+                    werte.displayActive = !!userAn;
                     fuelleTankPanel(panel, werte, tabellenOid);
                     panel._bwTankBereit = true;
-                    if (werte && tankBildArt(werte.Bild).art === 'tank-3d') planeTankSpeichern(panel);
+                    if (werte && tankBildArt(werte.image).art === 'tank-3d') planeTankSpeichern(panel);
                     if (leseErr) {
                         var status = panel.querySelector('[data-bw-tank-status="1"]');
                         if (status) status.textContent = String(leseErr);
@@ -2592,8 +2611,8 @@
                 syncTankBildFeld(panel);
                 var aktiv = panel.querySelector('[data-bw-tank="DarstellungAktiv"]');
                 var werte = sammleTankWerte(panel, row, table);
-                werte.BildMitPegel = false;
-                werte.DarstellungAktiv = false;
+                werte.imageWithLevel = false;
+                werte.displayActive = false;
                 var status = panel.querySelector('[data-bw-tank-status="1"]');
                 if (status) status.textContent = 'speichert…';
                 function nachVis(visErr) {
@@ -2688,7 +2707,7 @@
                 }
                 nameVal = pumpName;
             }
-            if (oidCell && isAutoVentilObjectId(oidVal) && (!nameVal || isAutoVentilSprinkleName(nameVal) || /^pump\d+$/.test(nameVal))) {
+            if (oidCell && isAutoVentilObjectId(oidVal) && (!nameVal || isAutoVentilSprinkleName(nameVal) || /^Pumpe\d+$/.test(nameVal))) {
                 setObjectIdCellValue(oidCell, '');
                 oidVal = '';
             }

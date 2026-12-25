@@ -7,7 +7,7 @@
 (function () {
     var STYLE_ID = 'smart-watering-admin-css';
     var BW_CSS_VER = '1493';
-    var BW_LAYOUT_VER = 1686;
+    var BW_LAYOUT_VER = 1685;
     var TAB2_ANALOG_CLOCK_URL = '/adapter/smart-watering/tab2-analog-clock.html?v=' + BW_CSS_VER;
     var TAB2_ASTRO_SETTINGS_URL = '/adapter/smart-watering/tab2-astro-settings.html?v=1495';
     var TAB2_ZEIT_HINT = 'HH:MM';
@@ -168,11 +168,11 @@
         zeitOn: 'Zeitsteuerung ist aktiv – klicken zum Deaktivieren',
         zeitOff: 'Zeitsteuerung ist inaktiv – klicken zum Aktivieren',
         zeit: 'HH:MM eintippen oder Uhr-Symbol / Doppelklick für digitale Zeitauswahl.',
-        wochentag: 'Wochentage Mo–So je Schaltzeit (scheduleN.monday … TagSo)',
+        wochentag: 'Wochentage Mo–So je Schaltzeit (SchaltzeitN.monday … TagSo)',
         wochentagFt: 'Feiertage: Fenster für Bundesland oder Land und den Feiertags-Datenpunkt',
         astroEinOn: 'Astro-Zeit ist aktiv – feste Uhrzeit ist aus. Klicken schaltet Astro aus.',
         astroEinOff: 'Astro-Zeit ist aus – klicken schaltet auf Astro und die Uhrzeit aus.',
-        astroTyp: 'Astro-Ereignis (scheduleN.astroType)',
+        astroTyp: 'Astro-Ereignis (SchaltzeitN.astroType)',
         astroOffset: 'Verschiebung in Minuten (SchaltzeitN.AstroOffset)',
         astroSettings: 'Astro-Typ und Verschiebung einstellen',
         clear: 'Zeit-Eingabe löschen',
@@ -182,7 +182,7 @@
         'An/Aus': 'Ventil aktivieren oder deaktivieren',
         'An / Aus': 'Ventil aktivieren oder deaktivieren',
         'On / Off': 'Ventil aktivieren oder deaktivieren',
-        'active': 'Ventil aktivieren oder deaktivieren',
+        'Aktiv': 'Ventil aktivieren oder deaktivieren',
         'Name': 'Name der Bewässerungszone / des Ventils',
         'Objekt-ID-Sprinkler': 'Datenpunkt zum Magnetventil oder Aktor',
         'Objekt-ID': 'Datenpunkt zum Magnetventil oder Aktor',
@@ -190,14 +190,14 @@
     };
     var TAB2_HEADER_TIPS = {
         'Nr': 'Laufende Nummer der Schaltzeit',
-        'active': 'Schaltzeit ein- oder ausschalten (SchaltzeitNAktiv)',
+        'Aktiv': 'Schaltzeit ein- oder ausschalten (SchaltzeitNAktiv)',
         'Active': 'Schaltzeit ein- oder ausschalten (SchaltzeitNAktiv)',
-        'time': 'Feste Uhrzeit (HH:MM) für SchaltzeitN',
+        'Zeit': 'Feste Uhrzeit (HH:MM) für SchaltzeitN',
         'Time': 'Fixed time (HH:MM) for SchaltzeitN',
         'Nächste Zeitschalt': 'Feste Uhrzeit oder nächste Astro-Schaltzeit (24h)',
         'Wochentag?': 'Mo–So und FT (Feiertage) je Schaltzeit',
         'Wochentage/Feiertage': 'Mo–So und Feiertage je Schaltzeit',
-        'Weekday?': 'Applies on Mo–Su for this Schaltzeit (scheduleN.monday…TagSo)',
+        'Weekday?': 'Applies on Mo–Su for this Schaltzeit (SchaltzeitN.monday…TagSo)',
         'Weekdays/Holidays': 'Weekdays and holidays for this Schaltzeit',
         'Ein': 'Astro-Zeitschaltuhr ein/aus (SchaltzeitN.Astro)',
         'On': 'Astro time switch on/off (SchaltzeitN.Astro)',
@@ -422,7 +422,7 @@
         table.querySelectorAll('.MuiTableHead-root .MuiTableCell-root, .MuiTableHead-root th').forEach(function (cell) {
             var label = (cell.textContent || '').replace(/\s+/g, ' ').trim();
             var tip = headerTips[label];
-            if (tab2 && (label === 'Aktiv' || label === 'active' || label === 'Active')) {
+            if (tab2 && ((label === 'Aktiv' || label === 'active') || label === 'Active')) {
                 if (seenClockAktivTip) {
                     tip = headerTips['Ein'] || headerTips['On'] || tip;
                 }
@@ -1106,7 +1106,7 @@
             '.adapter-smart-watering [data-bw-wochentag-wrap="1"][data-bw-active="1"] [data-bw-wochentag-btn="1"],.m.adapter-smart-watering [data-bw-wochentag-wrap="1"][data-bw-active="1"] [data-bw-wochentag-btn="1"]{color:#fff!important}',
             '.adapter-smart-watering [data-bw-wochentag-wrap="1"][data-bw-active="1"][data-bw-wochentag-tone="ft"] [data-bw-wochentag-btn="1"],.m.adapter-smart-watering [data-bw-wochentag-wrap="1"][data-bw-active="1"][data-bw-wochentag-tone="ft"] [data-bw-wochentag-btn="1"]{color:#000!important}',
             '.adapter-smart-watering [data-bw-wochentag-wrap="1"].bw-btn-pressed,.m.adapter-smart-watering [data-bw-wochentag-wrap="1"].bw-btn-pressed{transform:scale(0.92)!important}',
-            '.adapter-smart-watering [data-bw-wochentag-picker="1"] [data-bw-wochentag-btn="1"][data-bw-wochentag="WeFeiertag"],.m.adapter-smart-watering [data-bw-wochentag-picker="1"] [data-bw-wochentag-btn="1"][data-bw-wochentag="WeFeiertag"]{font-size:15px!important;letter-spacing:-0.5px!important}',
+            '.adapter-smart-watering [data-bw-wochentag-picker="1"] [data-bw-wochentag-btn="1"][data-bw-wochentag="weekendHoliday"],.m.adapter-smart-watering [data-bw-wochentag-picker="1"] [data-bw-wochentag-btn="1"][data-bw-wochentag="weekendHoliday"]{font-size:15px!important;letter-spacing:-0.5px!important}',
             '.adapter-smart-watering [data-bw-astro-panel="1"],.m.adapter-smart-watering [data-bw-astro-panel="1"]{display:inline-flex!important;align-items:center!important;gap:6px!important;flex-wrap:nowrap!important;max-width:100%!important;height:' + BTN_SIZE + 'px!important;vertical-align:middle!important}',
             '.adapter-smart-watering [data-bw-astro-panel="1"] [data-bw-astro-summary="1"],.m.adapter-smart-watering [data-bw-astro-panel="1"] [data-bw-astro-summary="1"]{flex:1 1 auto!important;min-width:0!important;max-width:100%!important;height:' + BTN_SIZE + 'px!important;padding:0 10px!important;border:' + BTN_BORDER + '!important;border-radius:' + BTN_RADIUS + 'px!important;background:#f5f5f5!important;background-color:#f5f5f5!important;font-size:' + BW_ASTRO_SUMMARY_FS_MAX + 'px!important;font-weight:600!important;color:#000!important;text-align:left!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;cursor:default!important;box-sizing:border-box!important;pointer-events:none!important;user-select:none!important;box-shadow:none!important;opacity:1!important}',
             '.adapter-smart-watering [data-bw-astro-panel="1"] [data-bw-astro-settings-btn="1"],.m.adapter-smart-watering [data-bw-astro-panel="1"] [data-bw-astro-settings-btn="1"]{flex:0 0 ' + BTN_SIZE + 'px!important;width:' + BTN_SIZE + 'px!important;min-width:' + BTN_SIZE + 'px!important;max-width:' + BTN_SIZE + 'px!important;height:' + BTN_SIZE + 'px!important;padding:0!important;border:' + BTN_BORDER + '!important;border-radius:' + BTN_RADIUS + 'px!important;background:#fff!important;font-size:0!important;line-height:0!important;color:transparent!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;box-sizing:border-box!important;pointer-events:auto!important;overflow:hidden!important}',
@@ -1174,127 +1174,6 @@
             '[data-bw-wartung-state="1"]{display:inline-block!important;min-width:32px!important;margin-left:8px!important;font-size:13px!important;font-weight:700!important;color:#757575!important}',
             '[data-bw-wartung-state="1"][data-bw-on="1"]{color:#2e7d32!important}'
         ].join('\n');
-        CSS += `
-/* Responsive overrides: keep the complete configuration usable at ioBroker xs/sm/md/lg widths. */
-.adapter-smart-watering, .m.adapter-smart-watering,
-.adapter-smart-watering *, .m.adapter-smart-watering * { box-sizing:border-box!important; }
-.adapter-smart-watering input, .adapter-smart-watering textarea, .adapter-smart-watering select,
-.m.adapter-smart-watering input, .m.adapter-smart-watering textarea, .m.adapter-smart-watering select {
-    min-width:0!important; max-width:100%!important;
-}
-.adapter-smart-watering .MuiGrid-item, .m.adapter-smart-watering .MuiGrid-item,
-.adapter-smart-watering .MuiTableContainer-root, .m.adapter-smart-watering .MuiTableContainer-root {
-    min-width:0!important; max-width:100%!important;
-}
-#bw-zeit-analog-backdrop, #bw-astro-settings-backdrop, [data-bw-feiertag-backdrop] {
-    max-width:100vw!important; overflow:auto!important;
-}
-#bw-zeit-analog-backdrop > *, #bw-astro-settings-backdrop > *, [data-bw-feiertag-backdrop] > * {
-    max-width:calc(100vw - 24px)!important; max-height:calc(100dvh - 24px)!important; overflow:auto!important;
-}
-@media (max-width: 1200px) {
-    .bw-ventil-inline-panel .bw-pump-szenario .bw-pump-paar,
-    .bw-ventil-inline-panel .bw-pump-szenario .bw-pump-paar.bw-pump-paar-gleich,
-    .bw-ventil-inline-panel .bw-tank-gruppen { grid-template-columns:minmax(0,1fr)!important; }
-    .bw-ventil-inline-panel .bw-vip-top-row-inline-3 { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
-    .bw-ventil-inline-panel .bw-vip-top-row-inline-3 > * { grid-column:auto!important; grid-row:auto!important; }
-    .bw-ventil-inline-panel .bw-vip-object-cols { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
-    .bw-ventil-inline-panel .bw-vip-trocken-stack,
-    .adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack,
-    .m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack {
-        grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    }
-    .bw-ventil-inline-panel .bw-vip-trocken-stack > * { grid-column:auto!important; grid-row:auto!important; }
-}
-@media (max-width: 900px) {
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"],
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] { display:block!important; width:100%!important; }
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root,
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableHead-root { display:none!important; }
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root,
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root { display:block!important; width:100%!important; }
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row],
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row] {
-        display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px 12px!important;
-        width:100%!important; margin:0 0 12px!important; padding:12px!important;
-        border:1px solid #d7e3d8!important; border-radius:8px!important; background:#fff!important;
-    }
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row] > .MuiTableCell-root,
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row] > .MuiTableCell-root {
-        display:flex!important; flex-direction:column!important; align-items:stretch!important; justify-content:center!important;
-        width:auto!important; min-width:0!important; max-width:none!important; height:auto!important;
-        padding:0!important; border:0!important; white-space:normal!important; overflow:visible!important;
-    }
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row] > .MuiTableCell-root:last-child,
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row] > .MuiTableCell-root:last-child {
-        grid-column:1 / -1!important; display:grid!important; grid-template-columns:repeat(4,44px)!important;
-        grid-template-rows:44px!important; justify-content:start!important; gap:8px!important;
-    }
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] [data-bw-show="1"],
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] [data-bw-show="1"],
-    .adapter-smart-watering [data-bw-edit-btn="1"], .m.adapter-smart-watering [data-bw-edit-btn="1"] {
-        width:44px!important; height:44px!important; min-height:44px!important;
-    }
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiFormControl-root,
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiFormControl-root,
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiInputBase-root,
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiInputBase-root {
-        width:100%!important; min-width:0!important; max-width:100%!important; margin:0!important;
-    }
-    .adapter-smart-watering [data-bw-wochentag-wrap="1"], .m.adapter-smart-watering [data-bw-wochentag-wrap="1"],
-    .adapter-smart-watering [data-bw-astro-panel="1"], .m.adapter-smart-watering [data-bw-astro-panel="1"] {
-        flex-wrap:wrap!important; width:100%!important; height:auto!important;
-    }
-    .adapter-smart-watering [data-bw-wochentag-picker="1"], .m.adapter-smart-watering [data-bw-wochentag-picker="1"] {
-        display:grid!important; grid-template-columns:repeat(4,44px)!important; gap:6px!important;
-    }
-    .adapter-smart-watering [data-bw-wochentag-btn="1"], .m.adapter-smart-watering [data-bw-wochentag-btn="1"] {
-        width:44px!important; height:44px!important; min-width:44px!important; min-height:44px!important;
-    }
-    .bw-ventil-inline-panel-row, tr[data-bw-inline-panel="1"] { display:block!important; width:100%!important; }
-    .bw-ventil-inline-panel-row > td, tr[data-bw-inline-panel="1"] > .MuiTableCell-root { display:block!important; width:100%!important; }
-    .bw-ventil-inline-panel .bw-vip-top-row,
-    .bw-ventil-inline-panel .bw-vip-top-row-inline-3,
-    .bw-ventil-inline-panel .bw-vip-object-cols,
-    .bw-ventil-inline-panel .bw-vip-threshold-cols,
-    .bw-ventil-inline-panel .bw-vip-sensor-grid,
-    .bw-ventil-inline-panel .bw-vip-subgrid,
-    .bw-ventil-inline-panel .bw-vip-grid-2,
-    .bw-ventil-inline-panel .bw-pump-szenario .bw-pump-timer-paar,
-    .bw-ventil-inline-panel .bw-tank-gruppen .bw-tank-pegel { grid-template-columns:minmax(0,1fr)!important; }
-    .bw-ventil-inline-panel .bw-vip-inline-with-live { flex-direction:column!important; }
-    .bw-ventil-inline-panel .bw-vip-live-aside {
-        flex:0 0 auto!important; width:100%!important; min-width:0!important; max-width:100%!important;
-    }
-    .bw-ventil-inline-panel .bw-vip-object-cols > *, .bw-ventil-inline-panel .bw-vip-inline-col,
-    .bw-ventil-inline-panel .bw-vip-inline-col-water { width:100%!important; max-width:100%!important; }
-    .bw-ventil-inline-panel .bw-vip-field-pair { max-width:100%!important; }
-    .bw-ventil-inline-panel .bw-vip-input, .m.adapter-smart-watering .bw-vip-input { max-width:100%!important; }
-    [data-bw-nachrichten-line="1"], [data-bw-nachrichten="1"] [data-bw-nachrichten-row="1"] { flex-wrap:wrap!important; }
-    [data-bw-nachrichten-line="1"] .MuiFormControl-root { width:100%!important; max-width:100%!important; }
-    [data-bw-nachrichten-instance="1"] { min-width:0!important; width:100%!important; }
-    [data-bw-nachrichten-panel="1"] .bw-vip-field { min-width:0!important; width:100%!important; }
-    [data-bw-nachrichten-panel="1"] .bw-vip-input { width:100%!important; }
-    div[data-bw-wartung-tables="1"] { flex-direction:column!important; }
-    div[data-bw-wartung-tables="1"] [data-bw-wartung-col="1"] { width:100%!important; max-width:100%!important; }
-}
-@media (max-width: 600px) {
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row],
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row] {
-        grid-template-columns:minmax(0,1fr)!important; padding:10px!important;
-    }
-    .adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row] > .MuiTableCell-root,
-    .m.adapter-smart-watering .MuiTable-root[data-bw-events-table="1"] .MuiTableBody-root > .MuiTableRow-root[data-bw-row] > .MuiTableCell-root {
-        grid-column:1 / -1!important;
-    }
-    .bw-ventil-inline-panel .bw-vip-group, .m.adapter-smart-watering .bw-vip-group { padding:10px!important; }
-    .bw-ventil-inline-panel .bw-vip-trocken-stack,
-    .adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack,
-    .m.adapter-smart-watering .bw-ventil-inline-panel .bw-vip-trocken-stack { grid-template-columns:minmax(0,1fr)!important; }
-    .bw-ventil-inline-panel .bw-vip-spuel-stack > .bw-vip-field { min-width:0!important; width:100%!important; }
-    .MuiTabs-root[style*="gras-hintergrund"] .MuiTab-root { padding:2px 10px 1px!important; }
-}
-`;
         var el = doc.getElementById(STYLE_ID);
         if (!el) {
             el = doc.createElement('style');
@@ -1815,7 +1694,7 @@
         }
         var head = table.querySelector('.MuiTableHead-root');
         var text = head ? head.textContent : '';
-        return text.indexOf('Nr') >= 0 && (text.indexOf('Name') >= 0 || text.indexOf('Zeit') >= 0 || text.indexOf('time') >= 0 || text.indexOf('Next switch') >= 0);
+        return text.indexOf('Nr') >= 0 && (text.indexOf('Name') >= 0 || text.indexOf('Zeit') >= 0 || text.indexOf('Time') >= 0 || text.indexOf('Nächste Zeitschalt') >= 0 || text.indexOf('Next switch') >= 0);
     }
 
 
@@ -3796,7 +3675,7 @@
             return false;
         }
         if (isTab2VentilTable(table)) {
-            var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var zeitCell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (zeitCell === cell) {
                 return false;
             }
@@ -4016,7 +3895,7 @@
     }
 
     function ensureTab2ZeitClockEndButton(row, table, rowIndex) {
-        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return;
         }
@@ -5132,7 +5011,7 @@
             if (label === 'Nr' || label === 'No.' || label === 'No') {
                 cell.setAttribute('data-bw-col-kind', 'nr');
                 alignTab2NrCell(cell);
-            } else if (label === 'Aktiv' || label === 'active' || label === 'Active' || label === 'Ein' || label === 'On') {
+            } else if ((label === 'Aktiv' || label === 'active') || label === 'Active' || label === 'Ein' || label === 'On') {
                 if (label === 'Ein' || label === 'On' || seenClockAktiv) {
                     cell.setAttribute('data-bw-col-kind', 'ein');
                     alignTab2AstroEinCell(cell);
@@ -5173,7 +5052,7 @@
             if (activeCell) {
                 alignTab2AktivCell(activeCell);
             }
-            var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var zeitCell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (zeitCell) {
                 alignTab2ZeitCell(zeitCell);
             }
@@ -5923,19 +5802,19 @@
                     done();
                 }
             }
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.active', function (e, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.active', function (e, state) {
                 if (!e && state && Object.prototype.hasOwnProperty.call(state, 'val')) {
                     bwPause.aktiv = state.val === true || state.val === 1 || String(state.val).toLowerCase() === 'true';
                 }
                 fin();
             });
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.from', function (e, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.from', function (e, state) {
                 if (!e && state && state.val) {
                     bwPause.von = String(state.val);
                 }
                 fin();
             });
-            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.to', function (e, state) {
+            getStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.to', function (e, state) {
                 if (!e && state && state.val) {
                     bwPause.bis = String(state.val);
                 }
@@ -5961,9 +5840,9 @@
                 }
                 return;
             }
-            setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.from', bwPause.von || '', function () {
-                setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.to', bwPause.bis || '', function () {
-                    setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.Pause.active', !!bwPause.aktiv, function () {
+            setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.from', bwPause.von || '', function () {
+                setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.to', bwPause.bis || '', function () {
+                    setStateViaAdmin(socket, BW_ADAPTER_NS + '.control.pause.active', !!bwPause.aktiv, function () {
                         if (done) {
                             done(null);
                         }
@@ -5991,7 +5870,7 @@
         panel.setAttribute('data-bw-saison-panel', '1');
         panel.innerHTML = '<h3>Winterpause</h3>' +
             '<p>Im festgelegten Zeitraum wird nicht bewässert. Danach läuft die Zeitschaltung wieder so, wie sie oben eingerichtet ist.</p>';
-        var felder = [['von', 'from'], ['bis', 'to']];
+        var felder = [['von', 'Von'], ['bis', 'Bis']];
         var inputs = {};
         var fokus = 'von';
         var calHost = doc.createElement('div');
@@ -7249,7 +7128,7 @@
     }
 
     function parallelStateId(nr) {
-        return ventilDpId(nr, 'config.Parallel');
+        return ventilDpId(nr, 'config.parallel');
     }
 
     function parallelVentileStateId(nr) {
@@ -7568,7 +7447,7 @@
                 senden(oid);
                 return;
             }
-            getStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Ausgang'), function (err, state) {
+            getStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Output'), function (err, state) {
                 var id = !err && state && state.val != null ? String(state.val).trim() : '';
                 senden(id);
             });
@@ -7785,7 +7664,7 @@
         var input = cell ? cell.querySelector('input, .MuiInputBase-input') : null;
         var name = input ? String(input.value || '').trim() : '';
         if (!name) {
-            name = 'valve' + nr;
+            name = 'Ventil' + nr;
         }
         return name;
     }
@@ -7959,7 +7838,7 @@
                         break;
                     }
                 }
-                namen.push(partner ? tab1VentilName(partner.row, table, pnr) : ('valve' + pnr));
+                namen.push(partner ? tab1VentilName(partner.row, table, pnr) : ('Ventil' + pnr));
             });
             titel[item.nr] = 'Parallelbetrieb: zusammen mit ' + namen.join(', ');
         });
@@ -8693,7 +8572,7 @@
             }
             var wochentagCell = tab2 ? getWochentagCell(row, table) : null;
             var astroCell = tab2 ? getAstroCell(row, table) : null;
-            var zeitCell = tab2 ? getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']) : null;
+            var zeitCell = tab2 ? getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']) : null;
             row.querySelectorAll(':scope > .MuiTableCell-root:not(:last-child), :scope > td:not(:last-child)').forEach(function (cell) {
                 cell.querySelectorAll('.MuiButton-root, .MuiIconButton-root').forEach(function (btn) {
                     if (tab2 && wochentagCell && wochentagCell.contains(btn)) {
@@ -8768,7 +8647,7 @@
             if (lt.length > 100) {
                 continue;
             }
-            hm = lt.match(/^valve\s+([1-4])\s+[–\-]\s+Bew/i) ||
+            hm = lt.match(/^Ventil\s+([1-4])\s+[–\-]\s+Bew/i) ||
                 lt.match(/^Valve\s+([1-4])\s+[–\-]\s+water/i);
             if (hm) {
                 return parseInt(hm[1], 10);
@@ -9144,7 +9023,7 @@
     }
     var BW_VENTIL_FIELDS = [
         { path: 'config.wateringDuration', label: 'Bewässerungsdauer', labelMeta: 'min', type: 'number', min: 1, max: 999, unit: 'min', group: 'water' },
-        { path: 'config.repetitions', label: 'repetitions', labelMeta: 'X Mal', type: 'number', min: 1, max: 99, group: 'water' },
+        { path: 'config.repetitions', label: 'Wiederholungen', labelMeta: 'X Mal', type: 'number', min: 1, max: 99, group: 'water' },
         { path: 'threshold.humidityActive', label: 'Schwellen nutzen', type: 'checkbox', group: 'obj-feucht', hideLabel: true },
         { path: 'config.humiditySensor', label: '', type: 'oid', group: 'obj-feucht' },
         { path: 'threshold.humidityLower', label: 'Untere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-feucht', pair: true },
@@ -9160,11 +9039,11 @@
             { value: 'tank', label: 'Digital' }
         ] },
         { path: 'config.waterSensor', label: 'Kontakt', type: 'oid', group: 'obj-wasser' },
-        { path: 'config.waterState', label: 'state', type: 'wahl', group: 'obj-wasser', def: 'ein', options: [
+        { path: 'config.waterState', label: 'Zustand', type: 'wahl', group: 'obj-wasser', def: 'ein', options: [
             { value: 'ein', label: 'Ein sperrt' },
             { value: 'aus', label: 'Aus sperrt' }
         ] },
-        { path: 'threshold.waterTime', label: 'time', type: 'number', min: 0, step: 1, group: 'obj-wasser', def: 0 },
+        { path: 'threshold.waterTime', label: 'Zeit', type: 'number', min: 0, step: 1, group: 'obj-wasser', def: 0 },
         { path: 'threshold.invertWaterTime', label: 'Zeit invertieren', type: 'checkbox', group: 'obj-wasser', hideLabel: true },
         { path: 'threshold.waterLower', label: 'Untere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
         { path: 'threshold.waterUpper', label: 'Obere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
@@ -9177,25 +9056,25 @@
 
     var BW_VENTIL_LIVE_ROWS = [
         { key: 'wasser-sensor', sensorPath: 'config.waterSensor', label: 'Trockenlauf-Kontakt', meta: '', type: 'sensor', unit: '' },
-        { key: 'wasser-lage', label: 'state', meta: 'Ein/Aus', type: 'lage', quelle: 'wasser' },
+        { key: 'wasser-lage', label: 'Zustand', meta: 'Ein/Aus', type: 'lage', quelle: 'wasser' },
         { key: 'wasser-zeit', label: 'Zeit / Takt', meta: 'Sek.', type: 'zeit', quelle: 'wasser' },
         { key: 'feucht-sensor', sensorPath: 'config.humiditySensor', label: 'Feuchtigkeit', meta: '', type: 'sensor', unit: '%' },
         { key: 'feucht-lage', label: 'Feuchtigkeit', meta: 'Bereich', type: 'lage', quelle: 'feucht' },
-        { key: 'temp-sensor', sensorPath: 'config.temperatureSensor', label: 'temperature', meta: '', type: 'sensor', unit: '\u00B0C' },
-        { key: 'temp-lage', label: 'temperature', meta: 'Bereich', type: 'lage', quelle: 'temp' },
+        { key: 'temp-sensor', sensorPath: 'config.temperatureSensor', label: 'Temperatur', meta: '', type: 'sensor', unit: '\u00B0C' },
+        { key: 'temp-lage', label: 'Temperatur', meta: 'Bereich', type: 'lage', quelle: 'temp' },
         { key: 'gesamtzeit', label: 'Gesamtzeit', meta: '', type: 'gesamt' },
         { key: 'reparatur', label: 'Reparatur', meta: '', type: 'hinweis' },
-        { key: 'wartung', label: 'maintenance', meta: '', type: 'hinweis' },
+        { key: 'wartung', label: 'Wartung', meta: '', type: 'hinweis' },
         { key: 'pruefung', label: 'Spülbetrieb', meta: '', type: 'hinweis' },
         { key: 'parallel', label: 'Parallelbetrieb', meta: '', type: 'hinweis' },
         { key: 'wetter-Feuchte', label: 'Wetter Feuchte', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.humidity', unit: '%' },
-        { key: 'wetter-Feuchte-lage', label: 'Wetter Feuchte', meta: 'threshold', type: 'wetter-lage' },
+        { key: 'wetter-Feuchte-lage', label: 'Wetter Feuchte', meta: 'Schwelle', type: 'wetter-lage' },
         { key: 'wetter-Temperatur', label: 'Wetter Temperatur', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C' },
-        { key: 'wetter-Temperatur-lage', label: 'Wetter Temperatur', meta: 'threshold', type: 'wetter-lage' },
+        { key: 'wetter-Temperatur-lage', label: 'Wetter Temperatur', meta: 'Schwelle', type: 'wetter-lage' },
         { key: 'wetter-Regen heute', label: 'Wetter Regen heute', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.rainToday', unit: 'mm' },
-        { key: 'wetter-Regen heute-lage', label: 'Wetter Regen heute', meta: 'threshold', type: 'wetter-lage' },
+        { key: 'wetter-Regen heute-lage', label: 'Wetter Regen heute', meta: 'Schwelle', type: 'wetter-lage' },
         { key: 'wetter-Regen morgen', label: 'Wetter Regen morgen', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.rainTomorrow', unit: 'mm' },
-        { key: 'wetter-Regen morgen-lage', label: 'Wetter Regen morgen', meta: 'threshold', type: 'wetter-lage' }
+        { key: 'wetter-Regen morgen-lage', label: 'Wetter Regen morgen', meta: 'Schwelle', type: 'wetter-lage' }
     ];
 
     function bwVipLiveRowHtml(row) {
@@ -9259,7 +9138,7 @@
 
     var BW_WETTER_ZEILEN = [
         { titel: 'Feuchte %', live: 'Feuchte', mess: 'control.weatherData.measurements.humidity', unit: '%', aktiv: 'control.weatherData.threshold.humidityActive', wert: 'control.weatherData.threshold.humidityValue', vergleich: 'control.weatherData.threshold.humidityComparison', quell: 'control.weatherData.config.sourcePathHumidity', nativeAktiv: 'wetterSchwelleFeuchtAktiv', nativeWert: 'wetterSchwelleFeuchtWert', nativeVergleich: 'wetterSchwelleFeuchtVergleich', min: 0, max: 100, step: '0.1' },
-        { titel: 'Temperatur °C', live: 'temperature', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C', aktiv: 'control.weatherData.threshold.temperatureActive', wert: 'control.weatherData.threshold.temperatureValue', vergleich: 'control.weatherData.threshold.temperatureComparison', quell: 'control.weatherData.config.sourcePathTemperature', nativeAktiv: 'wetterSchwelleTempAktiv', nativeWert: 'wetterSchwelleTempWert', nativeVergleich: 'wetterSchwelleTempVergleich', min: -20, max: 60, step: '0.1' },
+        { titel: 'Temperatur °C', live: 'Temperatur', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C', aktiv: 'control.weatherData.threshold.temperatureActive', wert: 'control.weatherData.threshold.temperatureValue', vergleich: 'control.weatherData.threshold.temperatureComparison', quell: 'control.weatherData.config.sourcePathTemperature', nativeAktiv: 'wetterSchwelleTempAktiv', nativeWert: 'wetterSchwelleTempWert', nativeVergleich: 'wetterSchwelleTempVergleich', min: -20, max: 60, step: '0.1' },
         { titel: 'Regen heute mm', live: 'Regen heute', mess: 'control.weatherData.measurements.rainToday', unit: 'mm', aktiv: 'control.weatherData.threshold.rainTodayActive', wert: 'control.weatherData.threshold.rainTodayValue', vergleich: 'control.weatherData.threshold.rainTodayComparison', quell: 'control.weatherData.config.sourcePathRainToday', nativeAktiv: 'wetterSchwelleRegenHeuteAktiv', nativeWert: 'wetterSchwelleRegenHeuteWert', nativeVergleich: 'wetterSchwelleRegenHeuteVergleich', min: 0, max: 200, step: '0.1' },
         { titel: 'Regen morgen mm', live: 'Regen morgen', mess: 'control.weatherData.measurements.rainTomorrow', unit: 'mm', aktiv: 'control.weatherData.threshold.rainTomorrowActive', wert: 'control.weatherData.threshold.rainTomorrowValue', vergleich: 'control.weatherData.threshold.rainTomorrowComparison', quell: 'control.weatherData.config.sourcePathRainTomorrow', nativeAktiv: 'wetterSchwelleRegenMorgenAktiv', nativeWert: 'wetterSchwelleRegenMorgenWert', nativeVergleich: 'wetterSchwelleRegenMorgenVergleich', min: 0, max: 200, step: '0.1' }
     ];
@@ -9610,10 +9489,10 @@
     }
 
     var BW_ZS_TAG_SUFFIX = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-    var BW_ZS_TAG_DEFAULTS = { TagMo: true, TagDi: true, TagMi: true, TagDo: true, TagFr: true, TagSa: false, TagSo: false };
+    var BW_ZS_TAG_DEFAULTS = { monday: true, tuesday: true, wednesday: true, thursday: true, friday: true, saturday: false, sunday: false };
     var BW_ZS_TAG_NAMES = {
-        TagMo: 'Montag', TagDi: 'Dienstag', TagMi: 'Mittwoch', TagDo: 'Donnerstag',
-        TagFr: 'Freitag', TagSa: 'Samstag', TagSo: 'Sonntag'
+        monday: 'Montag', tuesday: 'Dienstag', wednesday: 'Mittwoch', thursday: 'Donnerstag',
+        friday: 'Freitag', saturday: 'Samstag', sunday: 'Sonntag'
     };
 
     function defaultTimeEventWochentag(index) {
@@ -9622,7 +9501,7 @@
     }
 
     function schaltzeitSlotChannelId(slot) {
-        return BW_ADAPTER_NS + '.control.timer.Schaltzeit' + slot;
+        return BW_ADAPTER_NS + '.control.timer.schedule' + slot;
     }
 
     function schaltzeitZeitStateId(slot) {
@@ -9664,24 +9543,24 @@
     function schaltzeitLegacyFlatId(slot, field) {
         var n = parseInt(slot, 10);
         var suffix = {
-            Zeit: '',
-            Aktiv: 'active',
+            time: '',
+            active: 'active',
             Astro: 'Astro',
-            AstroTyp: 'astroType',
+            astroType: 'astroType',
             AstroOffset: 'AstroOffset',
-            WeFeiertag: 'weekendHoliday',
-            Anzeige: 'display'
+            weekendHoliday: 'weekendHoliday',
+            display: 'display'
         }[field];
         if (suffix === undefined) {
             return '';
         }
-        return BW_ADAPTER_NS + '.control.timer.Schaltzeit' + n + suffix;
+        return BW_ADAPTER_NS + '.control.timer.schedule' + n + suffix;
     }
 
     function parseTagSuffixFromWochentagPath(path) {
-        var m = String(path || '').match(/\.schedule\d+\.(Tag(Mo|Di|Mi|Do|Fr|Sa|So))$/) ||
-            String(path || '').match(/\.(Tag(Mo|Di|Mi|Do|Fr|Sa|So))$/);
-        return m ? m[1] : '';
+        var m = String(path || '').match(/\.(TagMo|TagDi|TagMi|TagDo|TagFr|TagSa|TagSo|monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/);
+        var aliases = { TagMo: 'monday', TagDi: 'tuesday', TagMi: 'wednesday', TagDo: 'thursday', TagFr: 'friday', TagSa: 'saturday', TagSo: 'sunday' };
+        return m ? (aliases[m[1]] || m[1]) : '';
     }
 
     function isSchaltzeitTimeRowIndex(index) {
@@ -9756,7 +9635,7 @@
     }
 
     function isVentilLikeZeitValue(value) {
-        return /^valve\d+$/i.test(String(value == null ? '' : value).trim());
+        return /^Ventil\d+$/i.test(String(value == null ? '' : value).trim());
     }
 
     function isAllowedTab2ZeitControlKey(e) {
@@ -9802,7 +9681,7 @@
         if (!row || !isDataRow(row)) {
             return null;
         }
-        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell || !cell.contains(e.target)) {
             return null;
         }
@@ -9976,7 +9855,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row) {
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell) {
                 return;
             }
@@ -9990,7 +9869,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row) {
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell) {
                 return;
             }
@@ -10180,8 +10059,11 @@
                 var parsed = JSON.parse(String(row.wochentag));
                 if (parsed && typeof parsed === 'object') {
                     allWochentagTagKeys().forEach(function (key) {
+                        var legacyKey = { monday: 'TagMo', tuesday: 'TagDi', wednesday: 'TagMi', thursday: 'TagDo', friday: 'TagFr', saturday: 'TagSa', sunday: 'TagSo', weekendHoliday: 'WeFeiertag' }[key];
                         if (parsed[key] !== undefined) {
                             states[key] = !!parsed[key];
+                        } else if (legacyKey && parsed[legacyKey] !== undefined) {
+                            states[key] = !!parsed[legacyKey];
                         }
                     });
                     return states;
@@ -10289,7 +10171,7 @@
         var i;
         for (i = 0; i < heads.length; i += 1) {
             var label = (heads[i].textContent || '').replace(/\s+/g, ' ').trim();
-            if (label === 'Aktiv' || label === 'active' || label === 'Active') {
+            if ((label === 'Aktiv' || label === 'active') || label === 'Active') {
                 aktivCols.push(i);
             }
         }
@@ -10306,9 +10188,9 @@
     }
 
     var BW_ASTRO_TYP_OPTIONS = [
-        { id: 'sunrise', label: 'sunrise' },
+        { id: 'sunrise', label: 'Sonnenaufgang' },
         { id: 'sunriseEnd', label: 'Sonnenaufgang Ende' },
-        { id: 'sunset', label: 'sunset' },
+        { id: 'sunset', label: 'Sonnenuntergang' },
         { id: 'sunsetStart', label: 'Sonnenuntergang Beginn' },
         { id: 'dawn', label: 'Morgendämmerung' },
         { id: 'dusk', label: 'Abenddämmerung' },
@@ -10869,7 +10751,7 @@
         if (!row || !table || !isTab2VentilTable(table)) {
             return;
         }
-        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return;
         }
@@ -11416,7 +11298,7 @@
                 return;
             }
         }
-        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return;
         }
@@ -11510,7 +11392,7 @@
             if (isAddRow(row)) {
                 return;
             }
-            var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var zeitCell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!zeitCell) {
                 return;
             }
@@ -11542,7 +11424,7 @@
         }
         removeTab2StandaloneClockButtons(table);
         getVentilDataRows(table).forEach(function (row, rowIndex) {
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell) {
                 return;
             }
@@ -11571,7 +11453,7 @@
         if (!row || !table || !isTab2VentilTable(table)) {
             return;
         }
-        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return;
         }
@@ -11755,7 +11637,7 @@
             commitTab2ZeitFromRow(row, table);
         }
         function scheduleCommit() {
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             applyTab2ZeitAutoFormat(input);
             var current = readTab2ZeitCellValue(row, table);
             if (cell) {
@@ -11804,7 +11686,7 @@
             var cells = [];
             doc.querySelectorAll('.MuiTable-root[data-bw-tab2-events-table="1"]').forEach(function (table) {
                 getVentilDataRows(table).forEach(function (row) {
-                    var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+                    var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
                     if (cell) {
                         cells.push({ cell: cell, row: row, table: table });
                     }
@@ -11833,7 +11715,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row, idx) {
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell || cell.getAttribute('data-bw-zeit-dp-synced') === '1') {
                 return;
             }
@@ -11870,7 +11752,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row) {
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (cell) {
                 cell.removeAttribute('data-bw-zeit-draft');
             }
@@ -11911,7 +11793,7 @@
             return;
         }
         getVentilDataRows(table).forEach(function (row, idx) {
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell) {
                 return;
             }
@@ -11945,7 +11827,7 @@
                 flushPendingTab2ZeitToDp(table);
             }
             rows.forEach(function (row, idx) {
-                var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+                var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
                 function afterRefresh() {
                     applyTab2ZeitRowHint(row, table, idx);
                     rowDone();
@@ -11971,7 +11853,7 @@
             if (!row || !isDataRow(row)) {
                 return null;
             }
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell || !cell.contains(e.target)) {
                 return null;
             }
@@ -11983,7 +11865,7 @@
             if (!row || !isDataRow(row)) {
                 return;
             }
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell || !cell.contains(e.target)) {
                 return;
             }
@@ -12102,7 +11984,7 @@
             if (!row || !isDataRow(row)) {
                 return;
             }
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (!cell || !cell.contains(e.target)) {
                 return;
             }
@@ -12650,7 +12532,7 @@
                     ? 'Adapter „public-holidays“ ist nicht installiert. Im Admin unter Adapter installieren und eine Instanz anlegen, damit diese Quelle funktioniert.'
                     : 'Adapter „feiertage“ ist nicht installiert. Im Admin unter Adapter installieren und eine Instanz anlegen, damit diese Quelle funktioniert.');
             } else {
-                showHint('smart-watering speichert nur den ausgewählten Feiertags-Datenpunkt. Die Instanz des Feiertags-Adapters wird separat in dessen eigener Konfiguration eingestellt.');
+                showHint('');
             }
             if (!picked) {
                 picked = defaultPoint();
@@ -12745,6 +12627,35 @@
             } catch (eSave) {}
         }
 
+        function applyHolidayAdapterSettings(socket, source, land) {
+            var inst = currentInstance();
+            if (!socket || !inst) {
+                return;
+            }
+            getObjectViaAdmin(socket, 'system.adapter.' + inst, function (objErr, obj) {
+                if (objErr || !obj) {
+                    return;
+                }
+                obj.native = obj.native || {};
+                obj.common = obj.common || {};
+                obj.common.enabled = true;
+                if (source === 'feiertage') {
+                    var on = {};
+                    BW_FEIERTAG_ALLE.forEach(function (key) { on[key] = true; });
+                    (BW_FEIERTAG_EXTRA[land] || []).forEach(function (key) { on[key] = true; });
+                    BW_FEIERTAG_KEYS.forEach(function (key) {
+                        obj.native['enable_' + key] = !!on[key];
+                    });
+                } else {
+                    obj.native.country = countryEl.value || '';
+                    obj.native.state = stateEl.value || '';
+                    obj.native.region = regionEl.value || '';
+                    obj.native.typePublic = true;
+                }
+                setObjectViaAdmin(socket, 'system.adapter.' + inst, obj, function () {});
+            });
+        }
+
         dialog.querySelector('#bw-ft-ok').addEventListener('click', function () {
             if (finished) {
                 return;
@@ -12780,6 +12691,7 @@
                         return;
                     }
                     rememberFeiertagChoice(source, land);
+                    applyHolidayAdapterSettings(socket, source, land);
                     finished = true;
                     closeTab2FeiertagModal(hostDoc);
                     if (typeof callback === 'function') {
@@ -13491,7 +13403,7 @@
         function preSaveTab2Zeit() {
             configDoc.querySelectorAll('.MuiTable-root[data-bw-tab2-events-table="1"]').forEach(function (table) {
                 getVentilDataRows(table).forEach(function (row) {
-                    var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+                    var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
                     if (cell && isTab2ZeitCellEditing(cell)) {
                         applyTab2ZeitAutoFormat(cell.querySelector('input, .MuiInputBase-input'));
                     }
@@ -13683,7 +13595,7 @@
         if (!row || !table) {
             return '';
         }
-        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (!cell) {
             return '';
         }
@@ -13707,14 +13619,14 @@
             astroOffset: 0,
             astro: serializeAstroField(defaultAstroTypForSlot(slot), 0, slot)
         };
-        var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var zeitCell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (zeitCell) {
             var draft = readTab2ZeitDraft(zeitCell, zeitCell.querySelector('input, .MuiInputBase-input'));
             if (draft) {
                 state.zeit = draft;
             }
         }
-        var enabledCell = getCellByHeader(row, table, ['Aktiv', 'active', 'Active']);
+        var enabledCell = getCellByHeader(row, table, ['Aktiv', 'Active']);
         if (enabledCell) {
             state.enabled = readActiveChecked(enabledCell);
         }
@@ -13871,7 +13783,7 @@
             enabled: !!domState.enabled,
             zeit: domState.zeit != null ? domState.zeit : ''
         });
-        var zeitCell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var zeitCell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (zeitCell) {
             zeitCell.removeAttribute('data-bw-zeit-dp-synced');
             zeitCell.removeAttribute('data-bw-zeit-dp-value');
@@ -13984,7 +13896,7 @@
         }
         var idx = getTimeRowIndex(row, table);
         var zVal = resolveTab2ZeitCommitValue(readTab2ZeitCellValue(row, table), idx);
-        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         if (zVal === null) {
             return;
         }
@@ -14027,7 +13939,7 @@
             }
             return;
         }
-        var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+        var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
         markActiveUserChange(row);
         if (!opts || !opts.skipNative) {
             markTab2SchaltzeitNativeFromRow(row, table, { zeit: zVal });
@@ -14440,7 +14352,7 @@
         }, 100);
     }
 
-    /** threshold.comparison: false/unten = untere Schwelle, true/oben = obere threshold */
+    /** Schwelle.comparison: false/unten = untere Schwelle, true/oben = obere Schwelle */
     function parseVergleichOben(val, fallbackOben) {
         if (fallbackOben == null) {
             fallbackOben = true;
@@ -15343,7 +15255,7 @@
             }
         }
         var title = panel.querySelector('.bw-vip-title');
-        var treffer = title && String(title.textContent || '').match(/valve\s+(\d+)/);
+        var treffer = title && String(title.textContent || '').match(/Ventil\s+(\d+)/);
         return treffer ? (parseInt(treffer[1], 10) || 0) : 0;
     }
 
@@ -15598,7 +15510,7 @@
                 setStateViaAdmin(socket, basis + rel, lokal, function () {});
             });
         }
-        getStateViaAdmin(socket, basis + 'allActive', function (err, st) {
+        getStateViaAdmin(socket, basis + 'AlleAktiv', function (err, st) {
             if (!box.isConnected) {
                 return;
             }
@@ -15606,12 +15518,12 @@
         });
         box.addEventListener('change', function () {
             var ein = !!box.checked;
-            setStateViaAdmin(socket, basis + 'allActive', ein, function () {});
+            setStateViaAdmin(socket, basis + 'AlleAktiv', ein, function () {});
             if (!ein) {
                 return;
             }
-            sichereVorgabe('wateringDuration', 'config.wateringDuration');
-            sichereVorgabe('repetitions', 'config.repetitions');
+            sichereVorgabe('Bewaesserungsdauer', 'config.wateringDuration');
+            sichereVorgabe('Wiederholungen', 'config.repetitions');
         });
     }
 
@@ -15704,9 +15616,9 @@
         'TimerAktiv', 'EinschaltAktiv', 'EinschaltMinuten', 'EinschaltSekunden',
         'AusschaltAktiv', 'AusschaltMinuten', 'AusschaltSekunden',
         'TankPauseSchleife', 'BeiSchleife', 'BeiWartung', 'ErholSekunden',
-        'nightQuietActive', 'nightQuietFrom', 'nightQuietUntil', 'Invertieren',
-        'Reparatur', 'maintenance',
-        'Parallel', 'ParallelPumpen', 'Ventilgesteuert', 'valves',
+        'NachtruheAktiv', 'NachtruheVon', 'NachtruheBis', 'Invertieren',
+        'Reparatur', 'Wartung',
+        'Parallel', 'ParallelPumpen', 'Ventilgesteuert', 'Ventile',
         'Sicherheit', 'SicherheitVerzoegerung', 'SicherheitVerzoegerungAus'
     ];
 
@@ -15715,12 +15627,59 @@
         return !(s === 'unter' || s === 'unten' || s === 'untere' || s === '0' || s === 'false');
     }
 
+    // Sichtbare Panel-Felder bleiben deutsch; ausschließlich diese IDs werden gelesen und geschrieben.
+    var PUMP_FELD_IDS = {
+        'Aktiv': 'active',
+        'Art': 'type',
+        'Name': 'name',
+        'Ausgang': 'output',
+        'TankAktiv': 'tankActive',
+        'TankVergleich': 'tankComparison',
+        'TankSensor': 'tankSensor',
+        'TankSchwelle': 'tankThreshold',
+        'TankSchwelleUnten': 'tankLowerThreshold',
+        'TankSchwelleOben': 'tankUpperThreshold',
+        'SchalterAktiv': 'switchActive',
+        'SchalterSensor': 'switchSensor',
+        'FlussAktiv': 'flowActive',
+        'FlussSensor': 'flowSensor',
+        'FlussMindest': 'minimumFlow',
+        'TimerAktiv': 'timerActive',
+        'TimerMinuten': 'timerMinutes',
+        'TimerSekunden': 'timerSeconds',
+        'EinschaltAktiv': 'switchOnDelayActive',
+        'EinschaltMinuten': 'switchOnDelayMinutes',
+        'EinschaltSekunden': 'switchOnDelaySeconds',
+        'AusschaltAktiv': 'switchOffDelayActive',
+        'AusschaltMinuten': 'switchOffDelayMinutes',
+        'AusschaltSekunden': 'switchOffDelaySeconds',
+        'TankPauseSchleife': 'pauseLoopForTank',
+        'BeiSchleife': 'onLoop',
+        'BeiWartung': 'onMaintenance',
+        'ErholSekunden': 'recoverySeconds',
+        'NachtruheAktiv': 'nightQuietActive',
+        'NachtruheVon': 'nightQuietFrom',
+        'NachtruheBis': 'nightQuietUntil',
+        'Invertieren': 'inverted',
+        'Reparatur': 'repair',
+        'Wartung': 'maintenance',
+        'Parallel': 'parallel',
+        'ParallelPumpen': 'parallelPumps',
+        'Ventilgesteuert': 'valveControlled',
+        'Ventile': 'valves',
+        'Sicherheit': 'safety',
+        'SicherheitSensor': 'safetySensor',
+        'SicherheitVerzoegerung': 'safetyOnDelay',
+        'SicherheitVerzoegerungAus': 'safetyOffDelay',
+        'Druckschalter': 'pressureSwitch'
+    };
+
     function pumpFeldId(nr, key) {
-        return BW_ADAPTER_NS + '.pumps.Pumpe' + nr + '.config.' + key;
+        return BW_ADAPTER_NS + '.pumps.pump' + nr + '.config.' + (PUMP_FELD_IDS[key] || key);
     }
 
     function pumpStatusId(nr) {
-        return BW_ADAPTER_NS + '.pumps.Pumpe' + nr + '.displays.Status';
+        return BW_ADAPTER_NS + '.pumps.pump' + nr + '.displays.status';
     }
 
     function pumpRowText(row, table, headers) {
@@ -15734,7 +15693,7 @@
     }
 
     function pumpRowAktiv(row, table) {
-        var cell = getCellByHeader(row, table, ['Aktiv', 'active', 'Active']);
+        var cell = getCellByHeader(row, table, ['Aktiv', 'Active']);
         if (!cell) return false;
         var toggle = cell.querySelector('[data-bw-active-toggle="1"]');
         if (toggle) return toggle.getAttribute('data-bw-active') === '1';
@@ -15795,8 +15754,8 @@
                     inner -= 1;
                     if (inner > 0) return;
                     bwPumpParallelListen[n] = {
-                        an: got.Parallel === true || got.Parallel === 'true',
-                        liste: parseParallelAuswahl(got.ParallelPumpen)
+                        an: got.parallel === true || got.parallel === 'true',
+                        liste: parseParallelAuswahl(got.parallelPumps)
                     };
                     left -= 1;
                     if (left <= 0) done();
@@ -15913,11 +15872,11 @@
             var altLead = ((bwPumpParallelListen[ursprungLead] && bwPumpParallelListen[ursprungLead].liste) || []).filter(function (n) {
                 return n !== nr;
             });
-            ziele[ursprungLead] = { Parallel: altLead.length > 0, ParallelPumpen: altLead.join(',') };
+            ziele[ursprungLead] = { parallel: altLead.length > 0, parallelPumps: altLead.join(',') };
         }
         var altEigene = (bwPumpParallelListen[nr] && bwPumpParallelListen[nr].liste) || [];
         altEigene.forEach(function (n) {
-            if (nums.indexOf(n) < 0) ziele[n] = { Parallel: false, ParallelPumpen: '' };
+            if (nums.indexOf(n) < 0) ziele[n] = { parallel: false, parallelPumps: '' };
         });
         Object.keys(bwPumpParallelListen).forEach(function (key) {
             var lead = parseInt(key, 10) || 0;
@@ -15925,15 +15884,15 @@
             var alt = (bwPumpParallelListen[lead].liste || []).slice();
             var neu = alt.filter(function (n) { return n !== nr && nums.indexOf(n) < 0; });
             if (nums.indexOf(lead) >= 0) {
-                ziele[lead] = { Parallel: true, ParallelPumpen: '' };
+                ziele[lead] = { parallel: true, parallelPumps: '' };
                 return;
             }
             if (neu.join(',') !== alt.join(',')) {
-                ziele[lead] = { Parallel: neu.length > 0, ParallelPumpen: neu.join(',') };
+                ziele[lead] = { parallel: neu.length > 0, parallelPumps: neu.join(',') };
             }
         });
         nums.forEach(function (n) {
-            ziele[n] = { Parallel: true, ParallelPumpen: '' };
+            ziele[n] = { parallel: true, parallelPumps: '' };
         });
         var keys = Object.keys(ziele);
         var i = 0;
@@ -15950,8 +15909,8 @@
             var werte = ziele[keys[i]];
             i += 1;
             bwPumpParallelListen[lead] = {
-                an: !!werte.Parallel,
-                liste: parseParallelAuswahl(werte.ParallelPumpen)
+                an: !!werte.parallel,
+                liste: parseParallelAuswahl(werte.parallelPumps)
             };
             schreibePumpWerte(socket, lead, werte, next);
         }
@@ -16173,7 +16132,7 @@
 
     function pumpParallelKurztext(panel) {
         var title = panel.querySelector('.bw-vip-title');
-        var treffer = title && String(title.textContent || '').match(/pump\s+(\d+)/);
+        var treffer = title && String(title.textContent || '').match(/Pumpe\s+(\d+)/);
         var nr = treffer ? (parseInt(treffer[1], 10) || 0) : 0;
         var nums = [];
         var host = panel.querySelector('[data-bw-pump-parallel-list="1"]');
@@ -16247,10 +16206,10 @@
         setze('einschalt', verzText('EinschaltAktiv', 'EinschaltMinuten', 'EinschaltSekunden'), an('TimerAktiv') && an('EinschaltAktiv'));
         setze('ausschalt', verzText('AusschaltAktiv', 'AusschaltMinuten', 'AusschaltSekunden'), an('TimerAktiv') && an('AusschaltAktiv'));
         setze('pause', einAus('TankPauseSchleife'), schwellenAn);
-        setze('nacht', an('nightQuietActive') ? (((von && von.value) || '22:00') + '–' + ((bis && bis.value) || '06:00')) : 'aus', an('nightQuietActive'));
+        setze('nacht', an('NachtruheAktiv') ? (((von && von.value) || '22:00') + '–' + ((bis && bis.value) || '06:00')) : 'aus', an('NachtruheAktiv'));
         setze('invert', einAus('Invertieren'), an('Invertieren'));
         setze('reparatur', einAus('Reparatur'), an('Reparatur'));
-        setze('wartung', einAus('maintenance'), an('maintenance'));
+        setze('wartung', einAus('Wartung'), an('Wartung'));
         var parallel = !!(panel.querySelector('[data-bw-pump-parallel="1"]') || {}).checked;
         setze('parallel', parallel ? (pumpParallelKurztext(panel) || 'Ein') : 'aus', parallel);
         var ventilAn = !!(panel.querySelector('[data-bw-pump="Ventilgesteuert"]') || {}).checked;
@@ -16291,7 +16250,7 @@
         var panelRow = panel.closest('tr[data-bw-inline-panel="1"]');
         var dataRow = panelRow && panelRow.previousElementSibling;
         var table = dataRow && dataRow.closest('.MuiTable-root');
-        var modus = an('maintenance') ? 'wartung' : (an('Reparatur') ? 'reparatur' : '');
+        var modus = an('Wartung') ? 'wartung' : (an('Reparatur') ? 'reparatur' : '');
         var parallelAn = !!((panel.querySelector('[data-bw-pump-parallel="1"]') || {}).checked);
         applyPumpNameZeile(dataRow, table, modus, parallelAn);
         lesePumpMesswerte(panel);
@@ -16401,19 +16360,20 @@
     }
 
     function liesPumpWerte(socket, nr, done) {
-        var ids = PUMP_SZENARIO_KEYS.map(function (key) { return pumpFeldId(nr, key); });
-        ids.push(pumpStatusId(nr));
+        var ids = PUMP_SZENARIO_KEYS.map(function (key) {
+            return { key: key, id: pumpFeldId(nr, key) };
+        });
+        ids.push({ key: 'status', id: pumpStatusId(nr) });
         var left = ids.length;
         var values = {};
         if (!left) {
             done(null, values);
             return;
         }
-        ids.forEach(function (id) {
-            getStateViaAdmin(socket, id, function (err, state) {
-                var key = id.split('.').pop();
+        ids.forEach(function (eintrag) {
+            getStateViaAdmin(socket, eintrag.id, function (err, state) {
                 var wert = stateInhalt(state);
-                if (!err && wert !== undefined) values[key] = wert;
+                if (!err && wert !== undefined) values[eintrag.key] = wert;
                 left -= 1;
                 if (left <= 0) done(null, values);
             });
@@ -16477,7 +16437,7 @@
     }
 
     function fuellePumpPanel(panel, werte) {
-        var art = werte && werte.Art ? String(werte.Art) : '';
+        var art = werte && werte.type ? String(werte.type) : '';
         if (art) {
             panel.querySelectorAll('[data-bw-pump-art]').forEach(function (radio) {
                 radio.checked = radio.value === art;
@@ -16494,12 +16454,12 @@
             else el.value = String(werte[key]);
         });
         var status = panel.querySelector('[data-bw-pump-status="1"]');
-        if (status) status.textContent = werte.Status ? String(werte.Status) : '';
+        if (status) status.textContent = werte.status ? String(werte.status) : '';
         var titel = panel.querySelector('.bw-vip-title');
-        var nrTreffer = titel && String(titel.textContent || '').match(/pump\s+(\d+)/);
+        var nrTreffer = titel && String(titel.textContent || '').match(/Pumpe\s+(\d+)/);
         var nameNr = nrTreffer ? (parseInt(nrTreffer[1], 10) || 0) : 0;
-        var nameArt = pumpWahr(werte && werte.maintenance) ? 'wartung' : (pumpWahr(werte && werte.Reparatur) ? 'reparatur' : '');
-        merkePumpName(nameNr, nameArt, pumpWahr(werte && werte.Parallel) || String((werte && werte.ParallelPumpen) || '').trim() !== '');
+        var nameArt = pumpWahr(werte && werte.maintenance) ? 'wartung' : (pumpWahr(werte && werte.repair) ? 'reparatur' : '');
+        merkePumpName(nameNr, nameArt, pumpWahr(werte && werte.parallel) || String((werte && werte.parallelPumps) || '').trim() !== '');
         zeigePumpArt(panel);
     }
 
@@ -16529,12 +16489,12 @@
             panel.innerHTML = pumpPanelHtml(nr, name);
             var artSel = panel.querySelector('[data-bw-pump="Art"]');
             if (artSel) artSel.addEventListener('change', function () { zeigePumpArt(panel); });
-            ['Reparatur', 'maintenance'].forEach(function (key) {
+            ['Reparatur', 'Wartung'].forEach(function (key) {
                 var box = panel.querySelector('[data-bw-pump="' + key + '"]');
                 if (!box) return;
                 box.addEventListener('change', function () {
                     if (!box.checked) return;
-                    var andere = key === 'Reparatur' ? 'maintenance' : 'Reparatur';
+                    var andere = key === 'Reparatur' ? 'Wartung' : 'Reparatur';
                     var andereBox = panel.querySelector('[data-bw-pump="' + andere + '"]');
                     if (andereBox) andereBox.checked = false;
                 });
@@ -16651,7 +16611,7 @@
                     for (i = 0; i < events.length; i += 1) {
                         var zeile = events[i] || {};
                         var ventilName = String(zeile.sprinkleName || '').trim();
-                        pumpVentile.kandidaten.push({ nr: i + 1, name: ventilName || ('valve' + (i + 1)) });
+                        pumpVentile.kandidaten.push({ nr: i + 1, name: ventilName || ('Ventil' + (i + 1)) });
                     }
                     done();
                 });
@@ -16664,7 +16624,7 @@
             function schreibePumpVentileJetzt() {
                 if (pumpVentile.hydriere || !pumpVentile.bereit) return;
                 setStateViaAdmin(socket, pumpFeldId(nr, 'Ventilgesteuert'), !!pumpVentile.offen, function () {});
-                setStateViaAdmin(socket, pumpFeldId(nr, 'valves'), pumpVentile.offen ? pumpVentile.wahl.join(',') : '', function () {});
+                setStateViaAdmin(socket, pumpFeldId(nr, 'Ventile'), pumpVentile.offen ? pumpVentile.wahl.join(',') : '', function () {});
                 aktualisierePumpAktuell(panel);
             }
             if (ventilBox) {
@@ -16717,12 +16677,12 @@
                         }
                     });
                 }
-                getStateViaAdmin(socket, pumpFeldId(nr, 'valves'), function (vErr, vState) {
+                getStateViaAdmin(socket, pumpFeldId(nr, 'Ventile'), function (vErr, vState) {
                     getStateViaAdmin(socket, pumpFeldId(nr, 'Ventilgesteuert'), function (gErr, gState) {
                         var wahl = stateInhalt(vState);
                         var offen = stateInhalt(gState);
                         if (vErr || wahl === undefined) wahl = werte && werte.valves;
-                        if (gErr || offen === undefined) offen = werte && werte.Ventilgesteuert;
+                        if (gErr || offen === undefined) offen = werte && werte.valveControlled;
                         male(offen, wahl);
                     });
                 });
@@ -16748,10 +16708,10 @@
                 ladePumpParallelListen(socket, table, function () {
                     if (!panel.isConnected) return;
                     var eintrag = bwPumpParallelListen[nr] || { liste: [] };
-                    if (werte && werte.ParallelPumpen != null) {
+                    if (werte && werte.parallelPumps != null) {
                         eintrag = {
-                            an: werte.Parallel === true || werte.Parallel === 'true',
-                            liste: parseParallelAuswahl(werte.ParallelPumpen)
+                            an: werte.parallel === true || werte.parallel === 'true',
+                            liste: parseParallelAuswahl(werte.parallelPumps)
                         };
                         bwPumpParallelListen[nr] = eintrag;
                     }
@@ -16805,8 +16765,8 @@
             panel.querySelector('[data-bw-pump-save="1"]').addEventListener('click', function () {
                 var oidCell = getObjectIdCell(row, table);
                 var werte = {
-                    Aktiv: pumpRowAktiv(row, table),
-                    Ausgang: oidCell ? String(getObjectIdCellValue(oidCell) || '').trim() : ''
+                    active: pumpRowAktiv(row, table),
+                    output: oidCell ? String(getObjectIdCellValue(oidCell) || '').trim() : ''
                 };
                 PUMP_SZENARIO_KEYS.forEach(function (key) {
                     var el = panel.querySelector('[data-bw-pump="' + key + '"]');
@@ -16817,11 +16777,11 @@
                     else werte[key] = el.value;
                 });
                 if (pumpParallel.austritt) {
-                    werte.Parallel = false;
-                    werte.ParallelPumpen = '';
+                    werte.parallel = false;
+                    werte.parallelPumps = '';
                 } else if (!pumpParallel.followerLead) {
-                    werte.Parallel = pumpParallel.wahl.length > 0;
-                    werte.ParallelPumpen = pumpParallel.wahl.join(',');
+                    werte.parallel = pumpParallel.wahl.length > 0;
+                    werte.parallelPumps = pumpParallel.wahl.join(',');
                 }
                 var ventilInputs = panel.querySelectorAll('input[data-bw-pump-ventil-nr]');
                 var ventilWahl = [];
@@ -16837,7 +16797,7 @@
                 var ventilOffen = !!(panel.querySelector('[data-bw-pump="Ventilgesteuert"]') || {}).checked;
                 pumpVentile.offen = ventilOffen;
                 pumpVentile.wahl = ventilOffen ? ventilWahl : [];
-                werte.Ventilgesteuert = ventilOffen;
+                werte.valveControlled = ventilOffen;
                 werte.valves = ventilOffen ? pumpVentile.wahl.join(',') : '';
                 var status = panel.querySelector('[data-bw-pump-status="1"]');
                 if (status) status.textContent = 'speichert…';
@@ -16846,7 +16806,7 @@
                         if (status) status.textContent = String(saveErr);
                         return;
                     }
-                    var nameArt = pumpWahr(werte.maintenance) ? 'wartung' : (pumpWahr(werte.Reparatur) ? 'reparatur' : '');
+                    var nameArt = pumpWahr(werte.maintenance) ? 'wartung' : (pumpWahr(werte.repair) ? 'reparatur' : '');
                     merkePumpName(nr, nameArt, !!((panel.querySelector('[data-bw-pump-parallel="1"]') || {}).checked));
                     var nums = (!pumpParallel.austritt && !pumpParallel.followerLead) ? pumpParallel.wahl.slice() : [];
                     var austritt = pumpParallel.austritt;
@@ -17031,7 +16991,7 @@
             if (text.length > 100) {
                 continue;
             }
-            m = text.match(/^valve\s+([1-4])\s+[–\-]\s+Bew/i) ||
+            m = text.match(/^Ventil\s+([1-4])\s+[–\-]\s+Bew/i) ||
                 text.match(/^Valve\s+([1-4])\s+[–\-]\s+water/i);
             if (!m || seen[m[1]]) {
                 continue;
@@ -17100,7 +17060,7 @@
         if (text.length > 100) {
             return 0;
         }
-        m = text.match(/^valve\s+([1-4])\s+[–\-]\s+Bew/i) ||
+        m = text.match(/^Ventil\s+([1-4])\s+[–\-]\s+Bew/i) ||
             text.match(/^Valve\s+([1-4])\s+[–\-]\s+water/i);
         if (m) {
             return parseInt(m[1], 10);
@@ -17699,7 +17659,7 @@
     }
 
     function defaultVentilSprinkleName(nr) {
-        return 'valve' + nr;
+        return 'Ventil' + nr;
     }
 
     function defaultPumpSprinkleName(nr) {
@@ -17707,7 +17667,7 @@
     }
 
     function isAutoVentilSprinkleName(name) {
-        return /^valve\d+$/.test(String(name || '').trim());
+        return /^Ventil\d+$/.test(String(name || '').trim());
     }
 
     function isAutoVentilObjectId(oid) {
@@ -17814,7 +17774,7 @@
                     if (left <= 0) pumpNamenAnwenden(table, listen);
                     return;
                 }
-                var ids = ['Reparatur', 'maintenance', 'Parallel', 'ParallelPumpen'].map(function (key) {
+                var ids = ['Reparatur', 'Wartung', 'Parallel', 'ParallelPumpen'].map(function (key) {
                     return pumpFeldId(nr, key);
                 });
                 var werte = {};
@@ -17825,10 +17785,10 @@
                         if (!gErr && state) werte[key] = state.val;
                         offen -= 1;
                         if (offen > 0) return;
-                        var art = pumpWahr(werte.maintenance) ? 'wartung' : (pumpWahr(werte.Reparatur) ? 'reparatur' : '');
-                        var liste = parseParallelAuswahl(werte.ParallelPumpen);
+                        var art = pumpWahr(werte.maintenance) ? 'wartung' : (pumpWahr(werte.repair) ? 'reparatur' : '');
+                        var liste = parseParallelAuswahl(werte.parallelPumps);
                         listen[nr] = liste;
-                        merkePumpName(nr, art, pumpWahr(werte.Parallel) || liste.length > 0);
+                        merkePumpName(nr, art, pumpWahr(werte.parallel) || liste.length > 0);
                         left -= 1;
                         if (left <= 0) pumpNamenAnwenden(table, listen);
                     });
@@ -17858,30 +17818,49 @@
     }
 
     function isAutoTankSprinkleName(name) {
-        return /^(Tank|pump|valve)\d+$/.test(String(name || '').trim());
+        return /^(Tank|Pumpe|Ventil)\d+$/.test(String(name || '').trim());
     }
 
     var TANK_OID_HINT = 'Füllstand';
 
     var TANK_FELD_KEYS = [
-        'waterType', 'waterLower', 'waterUpper',
-        'waterDelay', 'waterDelayOff', 'controlPump', 'pumps', 'pumpOutput', 'Invertieren',
+        'WasserArt', 'WasserUnten', 'WasserOben',
+        'WasserVerzoegerung', 'WasserVerzoegerungAus', 'PumpeSteuern', 'Pumpen', 'PumpeAusgang', 'Invertieren',
         'PauseSchleife', 'BildMitPegel', 'DarstellungAktiv'
     ];
 
+    // Die Panel-Schluessel bleiben fuer die Darstellung deutsch, die oeffentlichen
+    // ioBroker-Datenpunkte werden ausschliesslich mit ihren englischen IDs gelesen.
+    var TANK_FELD_IDS = {
+        Name: 'name',
+        AnzeigeOid: 'displayObjectId',
+        Bild: 'image',
+        BildMitPegel: 'imageWithLevel',
+        DarstellungAktiv: 'displayActive',
+        WasserAktiv: 'waterActive',
+        WasserArt: 'waterType',
+        WasserUnten: 'waterLower',
+        WasserOben: 'waterUpper',
+        WasserVergleich: 'waterComparison',
+        WasserVerzoegerung: 'waterDelay',
+        WasserVerzoegerungAus: 'waterDelayOff',
+        PumpeSteuern: 'controlPump',
+        Pumpen: 'pumps',
+        PumpeAusgang: 'pumpOutput',
+        Invertieren: 'inverted',
+        PauseSchleife: 'pauseLoop'
+    };
+
     function tankFeldId(nr, key) {
-        return BW_ADAPTER_NS + '.waterTankControl.Tank' + nr + '.config.' + key;
+        return BW_ADAPTER_NS + '.waterTankControl.Tank' + nr + '.config.' + (TANK_FELD_IDS[key] || key);
     }
 
     function liesTankWerte(socket, nr, done) {
-        var ids = ['active', 'Name', 'AnzeigeOid', 'Bild'].concat(TANK_FELD_KEYS).map(function (key) {
-            return tankFeldId(nr, key);
-        });
-        var left = ids.length;
+        var keys = ['active', 'Name', 'AnzeigeOid', 'Bild'].concat(TANK_FELD_KEYS);
+        var left = keys.length;
         var values = {};
-        ids.forEach(function (id) {
-            getStateViaAdmin(socket, id, function (err, state) {
-                var key = id.split('.').pop();
+        keys.forEach(function (key) {
+            getStateViaAdmin(socket, tankFeldId(nr, key), function (err, state) {
                 if (!err && state && state.val != null) values[key] = state.val;
                 left -= 1;
                 if (left <= 0) done(null, values);
@@ -17891,11 +17870,11 @@
 
     var TANK_OBJ_FELDER = [
         { key: 'active', type: 'boolean', def: false, name: 'Tank aktiv' },
-        { key: 'Name', type: 'string', def: '', name: 'Name' },
-        { key: 'AnzeigeOid', type: 'string', def: '', name: 'Objekt-ID des Füllstands' },
-        { key: 'Bild', type: 'string', def: '', name: 'Bild in der Vis' },
-        { key: 'BildMitPegel', type: 'boolean', def: false, name: 'Wasserpegel über dem Bild' },
-        { key: 'DarstellungAktiv', type: 'boolean', def: false, name: 'Darstellung aktiv' },
+        { key: 'name', type: 'string', def: '', name: 'Name' },
+        { key: 'displayObjectId', type: 'string', def: '', name: 'Objekt-ID des Füllstands' },
+        { key: 'image', type: 'string', def: '', name: 'Bild in der Vis' },
+        { key: 'imageWithLevel', type: 'boolean', def: false, name: 'Wasserpegel über dem Bild' },
+        { key: 'displayActive', type: 'boolean', def: false, name: 'Darstellung aktiv' },
         { key: 'waterActive', type: 'boolean', def: false, name: 'Schwellen nutzen' },
         { key: 'waterType', type: 'string', def: 'tank', name: 'Quelle' },
         { key: 'waterLower', type: 'number', def: 20, name: 'Unterer Wert' },
@@ -17906,8 +17885,8 @@
         { key: 'controlPump', type: 'boolean', def: false, name: 'Pumpe steuern' },
         { key: 'pumps', type: 'string', def: '', name: 'Gebundene Pumpen' },
         { key: 'pumpOutput', type: 'string', def: '', name: 'Pumpenausgang' },
-        { key: 'Invertieren', type: 'boolean', def: false, name: 'Ein/Aus invertieren' },
-        { key: 'PauseSchleife', type: 'boolean', def: true, name: 'Schleife pausieren, bis die Befüllung stoppt' }
+        { key: 'inverted', type: 'boolean', def: false, name: 'Ein/Aus invertieren' },
+        { key: 'pauseLoop', type: 'boolean', def: true, name: 'Schleife pausieren, bis die Befüllung stoppt' }
     ];
     var bwTankObjReady = {};
 
@@ -17953,12 +17932,12 @@
                     if (done) done(errTank);
                     return;
                 }
-                adminEnsureChannel(socket, konfig, 'config', function (errKonfig) {
+                adminEnsureChannel(socket, konfig, 'Konfig', function (errKonfig) {
                     if (errKonfig) {
                         if (done) done(errKonfig);
                         return;
                     }
-                    adminEnsureChannel(socket, anzeigen, 'displays', function (errAnzeige) {
+                    adminEnsureChannel(socket, anzeigen, 'Anzeigen', function (errAnzeige) {
                         if (errAnzeige) {
                             if (done) done(errAnzeige);
                             return;
@@ -17971,7 +17950,7 @@
                             };
                         });
                         bundle.push({
-                            id: anzeigen + '.Fuellstand',
+                            id: anzeigen + '.level',
                             val: 0,
                             common: {
                                 name: 'Tank ' + n + ' Füllstand',
@@ -17986,7 +17965,7 @@
                             }
                         });
                         bundle.push({
-                            id: anzeigen + '.BildLeer',
+                            id: anzeigen + '.imageEmpty',
                             val: standardLeer,
                             common: {
                                 name: 'Tank ' + n + ' Bild leer',
@@ -17998,7 +17977,7 @@
                             }
                         });
                         bundle.push({
-                            id: anzeigen + '.BildVoll',
+                            id: anzeigen + '.imageFull',
                             val: standardVoll,
                             common: {
                                 name: 'Tank ' + n + ' Bild voll',
@@ -18010,7 +17989,7 @@
                             }
                         });
                         bundle.push({
-                            id: anzeigen + '.BildSchnitt',
+                            id: anzeigen + '.imageClip',
                             val: 100,
                             common: {
                                 name: 'Tank ' + n + ' Bildschnitt',
@@ -18035,7 +18014,7 @@
                             idx += 1;
                             getObjectViaAdmin(socket, def.id, function (getErr, existing) {
                                 if (existing && existing.type === 'state') {
-                                    if (String(def.id).endsWith('.config.DarstellungAktiv')) {
+                                    if (String(def.id).endsWith('.config.displayActive')) {
                                         var common = Object.assign({}, existing.common || {}, { def: false });
                                         setObjectViaAdmin(socket, def.id, {
                                             type: 'state',
@@ -18453,7 +18432,7 @@
     }
 
     function tankPegelOid(nr) {
-        return 'smart-watering.0.waterTankControl.Tank' + nr + '.displays.Fuellstand';
+        return 'smart-watering.0.waterTankControl.Tank' + nr + '.displays.level';
     }
 
     function tankFuellOid(nr, oid) {
@@ -19244,7 +19223,7 @@
         var invert = !!gewaehlt[0].invertieren;
         var soll = analog
             ? panel._bwTankSchalter
-            : tankSollEin(panel._bwTankStand, tankZahl(panel, 'waterLower', 20), tankZahl(panel, 'waterUpper', 90), ausgang ? panel._bwTankAusgangAn : null, invert);
+            : tankSollEin(panel._bwTankStand, tankZahl(panel, 'WasserUnten', 20), tankZahl(panel, 'WasserOben', 90), ausgang ? panel._bwTankAusgangAn : null, invert);
         if (soll == null) {
             el.textContent = '—';
             return;
@@ -19290,10 +19269,10 @@
             : '—';
         tankLiveZeile(panel, 'quelle', analog ? 'Schalter' : 'Wert', true);
         tankLiveZeile(panel, 'bild', tankBildText(panel), tankDarstellungAn(panel));
-        tankLiveZeile(panel, 'unten', String(tankZahl(panel, 'waterLower', 20)), !analog);
-        tankLiveZeile(panel, 'oben', String(tankZahl(panel, 'waterUpper', 90)), !analog);
-        tankLiveZeile(panel, 'verzoegerung-ein', String(tankZahl(panel, 'waterDelay', 0)) + ' s', true);
-        tankLiveZeile(panel, 'verzoegerung-aus', String(tankZahl(panel, 'waterDelayOff', 0)) + ' s', true);
+        tankLiveZeile(panel, 'unten', String(tankZahl(panel, 'WasserUnten', 20)), !analog);
+        tankLiveZeile(panel, 'oben', String(tankZahl(panel, 'WasserOben', 90)), !analog);
+        tankLiveZeile(panel, 'verzoegerung-ein', String(tankZahl(panel, 'WasserVerzoegerung', 0)) + ' s', true);
+        tankLiveZeile(panel, 'verzoegerung-aus', String(tankZahl(panel, 'WasserVerzoegerungAus', 0)) + ' s', true);
         var pumpeGruppe = panel.querySelector('[data-bw-tank-live-group="pumpe"]');
         if (pumpeGruppe) pumpeGruppe.hidden = !pumpeAn;
         tankLiveZeile(panel, 'pumpen', pumpenText, pumpeAn);
@@ -19341,12 +19320,12 @@
     }
 
     function fuelleTankPanel(panel, werte, tabellenOid) {
-        var oid = String(tabellenOid || '').trim() || String((werte && werte.AnzeigeOid) || '').trim();
+        var oid = String(tabellenOid || '').trim() || String((werte && werte.displayOid) || '').trim();
         var row = panel && panel._bwTankRow;
         var table = panel && panel._bwTankTable;
         var cell = row && table ? getObjectIdCell(row, table) : null;
         if (cell && oid && !String(tabellenOid || '').trim()) setObjectIdCellValue(cell, oid);
-        setzeTankBild(panel, werte && werte.Bild);
+        setzeTankBild(panel, werte && werte.image);
         TANK_FELD_KEYS.forEach(function (key) {
             var el = panel.querySelector('[data-bw-tank="' + key + '"]');
             if (!el || !werte || werte[key] == null || werte[key] === '') return;
@@ -19367,10 +19346,10 @@
         var nameCell = row ? getNameCell(row, table) : null;
         var nameInput = nameCell ? nameCell.querySelector('input, textarea, .MuiInputBase-input') : null;
         var werte = {
-            Aktiv: row ? pumpRowAktiv(row, table) : false,
-            Name: nameInput ? String(nameInput.value || '').trim() : '',
-            AnzeigeOid: oid || String(panel && panel._bwTankZeilenOid || '').trim(),
-            Bild: liesTankBild(panel)
+            active: row ? pumpRowAktiv(row, table) : false,
+            name: nameInput ? String(nameInput.value || '').trim() : '',
+            displayObjectId: oid || String(panel && panel._bwTankZeilenOid || '').trim(),
+            image: liesTankBild(panel)
         };
         TANK_FELD_KEYS.forEach(function (key) {
             var el = panel.querySelector('[data-bw-tank="' + key + '"]');
@@ -19499,10 +19478,10 @@
                     var userAn = !!(panel._bwTankBereit && haken && haken.checked);
                     panel._bwTankBereit = false;
                     werte = werte || {};
-                    werte.DarstellungAktiv = !!userAn;
+                    werte.displayActive = !!userAn;
                     fuelleTankPanel(panel, werte, tabellenOid);
                     panel._bwTankBereit = true;
-                    if (werte && tankBildArt(werte.Bild).art === 'tank-3d') planeTankSpeichern(panel);
+                    if (werte && tankBildArt(werte.image).art === 'tank-3d') planeTankSpeichern(panel);
                     if (leseErr) {
                         var status = panel.querySelector('[data-bw-tank-status="1"]');
                         if (status) status.textContent = String(leseErr);
@@ -19558,8 +19537,8 @@
                 syncTankBildFeld(panel);
                 var aktiv = panel.querySelector('[data-bw-tank="DarstellungAktiv"]');
                 var werte = sammleTankWerte(panel, row, table);
-                werte.BildMitPegel = false;
-                werte.DarstellungAktiv = false;
+                werte.imageWithLevel = false;
+                werte.displayActive = false;
                 var status = panel.querySelector('[data-bw-tank-status="1"]');
                 if (status) status.textContent = 'speichert…';
                 function nachVis(visErr) {
@@ -19654,7 +19633,7 @@
                 }
                 nameVal = pumpName;
             }
-            if (oidCell && isAutoVentilObjectId(oidVal) && (!nameVal || isAutoVentilSprinkleName(nameVal) || /^pump\d+$/.test(nameVal))) {
+            if (oidCell && isAutoVentilObjectId(oidVal) && (!nameVal || isAutoVentilSprinkleName(nameVal) || /^Pumpe\d+$/.test(nameVal))) {
                 setObjectIdCellValue(oidCell, '');
                 oidVal = '';
             }
@@ -19697,7 +19676,7 @@
     }
 
     function ventilAusgangStateId(nr) {
-        return ventilDpId(nr, 'config.valve' + nr + 'Ausgang');
+        return ventilDpId(nr, 'config.valve' + nr + 'Output');
     }
 
     function ventilAktiviertStateId(nr) {
@@ -19812,7 +19791,7 @@
     }
 
     function getNameCell(row, table) {
-        var nameCol = getColumnIndexByHeader(table, ["Name", "Zeit", "time"]);
+        var nameCol = getColumnIndexByHeader(table, ["Name", "Zeit"]);
         if (nameCol < 0) {
             nameCol = 2;
         } else {
@@ -21122,14 +21101,14 @@ function dedupeSprinkleNames(table) {
             }
             return;
         }
-        adminEnsureChannel(socket, BW_ADAPTER_NS + '.control', 'control', function (errSteuerung) {
+        adminEnsureChannel(socket, BW_ADAPTER_NS + '.control', 'Steuerung', function (errSteuerung) {
             if (errSteuerung) {
                 if (done) {
                     done(errSteuerung);
                 }
                 return;
             }
-            adminEnsureChannel(socket, BW_ADAPTER_NS + '.control.timer', 'timer', function (errZs) {
+            adminEnsureChannel(socket, BW_ADAPTER_NS + '.control.timer', 'Zeitschaltuhr', function (errZs) {
                 if (errZs) {
                     if (done) {
                         done(errZs);
@@ -21618,7 +21597,7 @@ function dedupeSprinkleNames(table) {
             return;
         }
         table._bwSchaltzeitDelDpBound = true;
-        /* Tab-2 wie Tab-1 (valve): Zeile N löschen → scheduleN-DPs entfernen */
+        /* Tab-2 wie Tab-1 (Ventil): Zeile N löschen → SchaltzeitN-DPs entfernen */
         table.addEventListener('click', function (e) {
             var target = findSchaltzeitDeleteTarget(e.target, table);
             if (!target) {
@@ -21980,7 +21959,7 @@ function dedupeSprinkleNames(table) {
                 commitJsonConfigAttr(oidInput, 'name', '');
             }
         }
-        var enabledCell = getCellByHeader(row, table, ['Aktiv', 'active', 'Active']);
+        var enabledCell = getCellByHeader(row, table, ['Aktiv', 'Active']);
         var cb = enabledCell ? enabledCell.querySelector('input[type="checkbox"]') : null;
         if (cb) {
             setNativeActiveChecked(enabledCell, cb.closest('.MuiCheckbox-root'), cb, false, true);
@@ -22002,9 +21981,9 @@ function dedupeSprinkleNames(table) {
             hw,
             ventilDpId(nr, 'config.enabled'),
             ventilDpId(nr, 'config.maintenance'),
-            ventilDpId(nr, 'config.Parallel'),
-            ventilDpId(nr, 'control.valve' + nr + '_AusAn'),
-            ventilDpId(nr, 'control.Pause'),
+            ventilDpId(nr, 'config.parallel'),
+            ventilDpId(nr, 'control.valve' + nr + 'OffOn'),
+            ventilDpId(nr, 'control.pause'),
             ventilDpId(nr, 'control.active'),
             ventilDpId(nr, 'control.thresholdLock'),
             ventilDpId(nr, 'threshold.humidityActive'),
@@ -22025,7 +22004,7 @@ function dedupeSprinkleNames(table) {
                 seen[id] = true;
                 setStateViaAdmin(socket, id, false, function () {});
             });
-            setStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Ausgang'), '', function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Output'), '', function () {});
             setStateViaAdmin(socket, ventilDpId(nr, 'config.parallelValves'), '', function () {});
             setStateViaAdmin(socket, ventilDpId(nr, 'config.wateringDuration'), 1, function () {});
             setStateViaAdmin(socket, ventilDpId(nr, 'config.repetitions'), 2, function () {});
@@ -22680,7 +22659,7 @@ function dedupeSprinkleNames(table) {
 
     function readRowDataFromDom(row, table) {
         var data = { enabled: false, sprinkleName: "", zeit: "", name: "", wochentag: "" };
-        var enabledCell = getCellByHeader(row, table, ["Aktiv", "active", "Active"]);
+        var enabledCell = getCellByHeader(row, table, ["Aktiv", "Active"]);
         if (enabledCell) {
             if (isTab2VentilTable(table)) {
                 var cbTab2 = enabledCell.querySelector("input[type=\"checkbox\"]");
@@ -22698,8 +22677,8 @@ function dedupeSprinkleNames(table) {
             }
         }
         var nameCell = isTab2VentilTable(table)
-            ? getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch'])
-            : getCellByHeader(row, table, ["Name", "Zeit", "time"]);
+            ? getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch'])
+            : getCellByHeader(row, table, ["Name", "Zeit"]);
         if (nameCell) {
             var nameInput = nameCell.querySelector("input, .MuiInputBase-input");
             if (nameInput) {
@@ -22721,8 +22700,8 @@ function dedupeSprinkleNames(table) {
 
     function writeRowDataToDom(row, table, data) {
         var nameCell = isTab2VentilTable(table)
-            ? getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch'])
-            : getCellByHeader(row, table, ["Name", "Zeit", "time"]);
+            ? getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch'])
+            : getCellByHeader(row, table, ["Name", "Zeit"]);
         if (nameCell) {
             var textVal = isTab2VentilTable(table)
                 ? normalizeTab2ZeitValue(
@@ -22761,7 +22740,7 @@ function dedupeSprinkleNames(table) {
                 }
             }
         }
-        var enabledCell = getCellByHeader(row, table, ["Aktiv", "active", "Active"]);
+        var enabledCell = getCellByHeader(row, table, ["Aktiv", "Active"]);
         if (enabledCell && data.enabled != null) {
             var toggle = enabledCell.querySelector("[data-bw-active-toggle=\"1\"]");
             var isOn = false;
@@ -22785,7 +22764,7 @@ function dedupeSprinkleNames(table) {
         }
         if (isTab2VentilTable(table)) {
             applyTab2ZeitRowHint(row, table, getVentilDataRows(table).indexOf(row));
-            var zeitCellHint = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var zeitCellHint = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (zeitCellHint) {
                 restoreTab2ZeitDraftIfNeeded(
                     zeitCellHint,
@@ -22970,7 +22949,7 @@ function dedupeSprinkleNames(table) {
             enabled: false
         });
         if (isTab2VentilTable(table)) {
-            var cell = getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']);
+            var cell = getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']);
             if (cell) {
                 cell.removeAttribute('data-bw-zeit-dp-synced');
                 cell.removeAttribute('data-bw-zeit-dp-value');
@@ -23435,9 +23414,9 @@ function dedupeSprinkleNames(table) {
                 return;
             }
             var ids = [
-                BW_ADAPTER_NS + '.control.Status',
+                BW_ADAPTER_NS + '.control.status',
                 BW_ADAPTER_NS + '.loopControl.currentValve',
-                BW_ADAPTER_NS + '.notifications.displays.Status',
+                BW_ADAPTER_NS + '.notifications.displays.status',
                 BW_ADAPTER_NS + '.notifications.displays.lastSent',
                 BW_ADAPTER_NS + '.notifications.displays.lastMessage'
             ];
@@ -23733,39 +23712,39 @@ function dedupeSprinkleNames(table) {
         }
         var dienst = box.getAttribute('data-bw-nachrichten-dienst') || '';
         var dienstNamen = { telegram: 'Telegram', email: 'E-Mail', whatsapp: 'WhatsApp', pushover: 'Pushover' };
-        var stilWert = String(feld('style') || 'normal');
+        var stilWert = String(feld('Stil') || 'normal');
         var stilNamen = { kurz: 'Kurz', normal: 'Normal', ausfuehrlich: 'Ausführlich', auswahl: 'Eigene Auswahl' };
-        var warten = parseInt(feld('waitSeconds'), 10);
+        var warten = parseInt(feld('WartenSekunden'), 10);
         if (!Number.isFinite(warten)) warten = 0;
         var namen = [];
         box.querySelectorAll('[data-bw-nachrichten-suffix^="Anzeige_"]').forEach(function (inp) {
             if (inp.type !== 'checkbox' || !inp.checked) return;
             var suffix = inp.getAttribute('data-bw-nachrichten-suffix') || '';
-            if (suffix === 'showCustomActive') return;
+            if (suffix === 'Anzeige_Frei_Aktiv') return;
             var span = inp.parentElement && inp.parentElement.querySelector('span');
             if (span && span.textContent) namen.push(String(span.textContent).trim());
         });
-        var freiText = String(feld('showCustom') || '').replace(/\s+/g, ' ').trim();
+        var freiText = String(feld('Anzeige_Frei') || '').replace(/\s+/g, ' ').trim();
         if (freiText.length > 28) freiText = freiText.slice(0, 28) + '…';
         var ziel = '—';
         var zielLabel = 'Empfänger';
         var zielSichtbar = dienst === 'telegram' || dienst === 'email';
         if (dienst === 'email') {
             zielLabel = 'Adresse';
-            ziel = String(feld('emailAddress') || '') || '—';
+            ziel = String(feld('Email_Adresse') || '') || '—';
         } else if (dienst === 'telegram') {
-            var user = String(feld('telegramUser') || '');
-            var chat = String(feld('telegramChatId') || '');
+            var user = String(feld('Telegram_User') || '');
+            var chat = String(feld('Telegram_ChatId') || '');
             ziel = user && chat ? (user + ' · ' + chat) : (user || chat || '—');
         }
         setze('dienst', dienstNamen[dienst] || '—', true);
         setze('ziel', ziel, zielSichtbar, zielLabel);
         setze('stil', stilNamen[stilWert] || stilWert, true);
         setze('warten', warten + ' s', true);
-        setze('still', 'Ein', feld('silent') === true);
-        setze('fehler', 'Ein', feld('errorsOnly') === true);
+        setze('still', 'Ein', feld('Still') === true);
+        setze('fehler', 'Ein', feld('NurFehler') === true);
         setze('auswahl', namen.length ? namen.join(', ') : '—', stilWert === 'auswahl');
-        setze('frei', freiText || 'Ein', feld('showCustomActive') === true);
+        setze('frei', freiText || 'Ein', feld('Anzeige_Frei_Aktiv') === true);
     }
 
     function ensureNachrichtenSettingsPanel(panel) {
@@ -23853,9 +23832,9 @@ function dedupeSprinkleNames(table) {
             }
             target.appendChild(wrap);
         }
-        addControl({ label: 'Empfänger', caption: 'Telegram-Empfänger', suffix: 'telegramUser', kind: 'text', service: 'telegram' }, specific);
-        addControl({ label: 'Chat-ID', caption: 'Telegram-Chat-ID', suffix: 'telegramChatId', kind: 'text', service: 'telegram' }, specific);
-        addControl({ label: 'Adresse', caption: 'E-Mail-Adresse', suffix: 'emailAddress', kind: 'text', service: 'email' }, specific);
+        addControl({ label: 'Empfänger', caption: 'Telegram-Empfänger', suffix: 'Telegram_User', kind: 'text', service: 'telegram' }, specific);
+        addControl({ label: 'Chat-ID', caption: 'Telegram-Chat-ID', suffix: 'Telegram_ChatId', kind: 'text', service: 'telegram' }, specific);
+        addControl({ label: 'Adresse', caption: 'E-Mail-Adresse', suffix: 'Email_Adresse', kind: 'text', service: 'email' }, specific);
         box.appendChild(specific);
         var optionalHead = doc.createElement('div');
         optionalHead.className = 'bw-vip-col-head';
@@ -23884,7 +23863,7 @@ function dedupeSprinkleNames(table) {
         var punkteWrap = null;
         var stilSelect = doc.createElement('select');
         stilSelect.className = 'bw-vip-input';
-        stilSelect.setAttribute('data-bw-nachrichten-suffix', 'style');
+        stilSelect.setAttribute('data-bw-nachrichten-suffix', 'Stil');
         var stilUmfang = doc.createElement('span');
         stilUmfang.className = 'bw-stil-umfang';
         function setzeStilText(wert) {
@@ -23907,14 +23886,14 @@ function dedupeSprinkleNames(table) {
         if (stilSelect.value !== stilWert) stilSelect.value = 'normal';
         setzeStilText(stilSelect.value);
         stilSelect.addEventListener('change', function () {
-            syncNachrichtenNative(stilNative, stilSelect.value, 'style', false);
+            syncNachrichtenNative(stilNative, stilSelect.value, 'Stil', false);
             setzeStilText(stilSelect.value);
         });
         stilZeile.appendChild(stilSelect);
         stilZeile.appendChild(stilUmfang);
         stilBox.appendChild(stilZeile);
         optionalFields.appendChild(stilBox);
-        addControl({ label: 'Warten auf den Versand (Sekunden)', caption: 'Warten auf den Versand (Sekunden)', suffix: 'waitSeconds', kind: 'number', service: 'optional' }, optionalFields);
+        addControl({ label: 'Warten auf den Versand (Sekunden)', caption: 'Warten auf den Versand (Sekunden)', suffix: 'WartenSekunden', kind: 'number', service: 'optional' }, optionalFields);
         box.appendChild(optionalFields);
         punkteWrap = doc.createElement('div');
         punkteWrap.setAttribute('data-bw-eigene-punkte', '1');
@@ -23934,25 +23913,25 @@ function dedupeSprinkleNames(table) {
         var extras = doc.createElement('div');
         extras.className = 'bw-vip-checks';
         extras.setAttribute('data-bw-field-service', 'optional');
-        addControl({ label: 'Nächster Start', caption: 'Nächster Start', suffix: 'showNext', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Gerade angesteuert', caption: 'Gerade angesteuert', suffix: 'showCurrent', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Start', caption: 'Start', suffix: 'showStart', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Stopp', caption: 'Stopp', suffix: 'showStop', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Uhrzeit', caption: 'Uhrzeit', suffix: 'showTime', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Wassertank', caption: 'Wassertank', suffix: 'showTank', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil 1', caption: 'Ventil 1', suffix: 'showValve1', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil 2', caption: 'Ventil 2', suffix: 'showValve2', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil 3', caption: 'Ventil 3', suffix: 'showValve3', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil 4', caption: 'Ventil 4', suffix: 'showValve4', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Eingestellte Dauer', caption: 'Eingestellte Dauer', suffix: 'showDuration', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Schleife Wiederholungen', caption: 'Schleife Wiederholungen', suffix: 'showRepetitions', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Tankanzeige', caption: 'Tankanzeige', suffix: 'showTankDisplay', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Pumpenstatus', caption: 'Pumpenstatus', suffix: 'showPump', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Zeitraum ohne Bewässerung', caption: 'Zeitraum ohne Bewässerung', suffix: 'showPause', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Ventil-Einstellungen', caption: 'Ventil-Einstellungen', suffix: 'showValve', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'Astro', caption: 'Astro', suffix: 'showAstro', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'schedules', caption: 'schedules', suffix: 'showSchedule', kind: 'check', service: 'optional' }, extras);
-        addControl({ label: 'maintenance', caption: 'maintenance', suffix: 'showMaintenance', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Nächster Start', caption: 'Nächster Start', suffix: 'Anzeige_Naechster', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Gerade angesteuert', caption: 'Gerade angesteuert', suffix: 'Anzeige_Aktuell', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Start', caption: 'Start', suffix: 'Anzeige_Start', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Stopp', caption: 'Stopp', suffix: 'Anzeige_Stopp', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Uhrzeit', caption: 'Uhrzeit', suffix: 'Anzeige_Uhrzeit', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Wassertank', caption: 'Wassertank', suffix: 'Anzeige_Tank', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil 1', caption: 'Ventil 1', suffix: 'Anzeige_Ventil1', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil 2', caption: 'Ventil 2', suffix: 'Anzeige_Ventil2', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil 3', caption: 'Ventil 3', suffix: 'Anzeige_Ventil3', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil 4', caption: 'Ventil 4', suffix: 'Anzeige_Ventil4', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Eingestellte Dauer', caption: 'Eingestellte Dauer', suffix: 'Anzeige_Dauer', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Schleife Wiederholungen', caption: 'Schleife Wiederholungen', suffix: 'Anzeige_Wiederholungen', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Tankanzeige', caption: 'Tankanzeige', suffix: 'Anzeige_Tankanzeige', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Pumpenstatus', caption: 'Pumpenstatus', suffix: 'Anzeige_Pumpe', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Zeitraum ohne Bewässerung', caption: 'Zeitraum ohne Bewässerung', suffix: 'Anzeige_Pause', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Ventil-Einstellungen', caption: 'Ventil-Einstellungen', suffix: 'Anzeige_Ventil', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Astro', caption: 'Astro', suffix: 'Anzeige_Astro', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Schaltzeiten', caption: 'Schaltzeiten', suffix: 'Anzeige_Schaltzeit', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Wartung', caption: 'Wartung', suffix: 'Anzeige_Wartung', kind: 'check', service: 'optional' }, extras);
         var freiAktivNative = parkNachrichtenNative(panel, 'Eigene Anzeige');
         var freiOn = !!(freiAktivNative && freiAktivNative.checked);
         var freiToggle = doc.createElement('label');
@@ -23962,11 +23941,11 @@ function dedupeSprinkleNames(table) {
         var freiCheck = doc.createElement('input');
         freiCheck.type = 'checkbox';
         freiCheck.checked = freiOn;
-        freiCheck.setAttribute('data-bw-nachrichten-suffix', 'showCustomActive');
+        freiCheck.setAttribute('data-bw-nachrichten-suffix', 'Anzeige_Frei_Aktiv');
         var freiSpan = doc.createElement('span');
         freiSpan.textContent = 'Eigene Anzeige';
         freiCheck.addEventListener('change', function () {
-            syncNachrichtenNative(freiAktivNative, freiCheck.checked, 'showCustomActive', true);
+            syncNachrichtenNative(freiAktivNative, freiCheck.checked, 'Anzeige_Frei_Aktiv', true);
             freiWrap.setAttribute('data-bw-frei-offen', freiCheck.checked ? '1' : '0');
         });
         freiToggle.appendChild(freiCheck);
@@ -23980,19 +23959,19 @@ function dedupeSprinkleNames(table) {
         freiWrap.setAttribute('data-bw-frei-offen', freiOn ? '1' : '0');
         var freiInput = doc.createElement('textarea');
         freiInput.className = 'bw-vip-input';
-        freiInput.setAttribute('data-bw-nachrichten-suffix', 'showCustom');
+        freiInput.setAttribute('data-bw-nachrichten-suffix', 'Anzeige_Frei');
         freiInput.setAttribute('rows', '3');
         freiInput.setAttribute('placeholder', 'Freier Text oder Objekt-ID, eine Zeile je Eintrag');
         var freiNative = parkNachrichtenNative(panel, 'Eigene Anzeige Text');
         freiInput.value = freiNative ? String(freiNative.value || '') : '';
         freiInput.addEventListener('change', function () {
-            syncNachrichtenNative(freiNative, freiInput.value, 'showCustom', false);
+            syncNachrichtenNative(freiNative, freiInput.value, 'Anzeige_Frei', false);
         });
         freiWrap.appendChild(freiInput);
         punkteWrap.appendChild(freiWrap);
         box.appendChild(punkteWrap);
-        addControl({ label: 'Stille Nachricht', caption: 'Stille Nachricht', suffix: 'silent', kind: 'check', service: 'optional' }, checks);
-        addControl({ label: 'Nachricht nur bei Fehler', caption: 'Nachricht nur bei Fehler', suffix: 'errorsOnly', kind: 'check', service: 'optional' }, checks);
+        addControl({ label: 'Stille Nachricht', caption: 'Stille Nachricht', suffix: 'Still', kind: 'check', service: 'optional' }, checks);
+        addControl({ label: 'Nachricht nur bei Fehler', caption: 'Nachricht nur bei Fehler', suffix: 'NurFehler', kind: 'check', service: 'optional' }, checks);
         box.appendChild(checks);
         var actions = doc.createElement('div');
         actions.className = 'bw-vip-actions';
@@ -24029,9 +24008,9 @@ function dedupeSprinkleNames(table) {
         liveWrap.insertAdjacentHTML('beforeend', bwVipLiveAsideFromRows([
             { key: 'dienst', label: 'Dienst' },
             { key: 'ziel', label: 'Empfänger' },
-            { key: 'stil', label: 'style' },
+            { key: 'stil', label: 'Stil' },
             { key: 'warten', label: 'Warten' },
-            { key: 'still', label: 'silent' },
+            { key: 'still', label: 'Still' },
             { key: 'fehler', label: 'Nur Fehler' },
             { key: 'auswahl', label: 'Auswahl' },
             { key: 'frei', label: 'Eigene Anzeige' }
@@ -24089,7 +24068,7 @@ function dedupeSprinkleNames(table) {
                 }
             }, true);
         }
-        var hide = ['Telegram-Empfänger', 'Telegram-Chat-ID', 'E-Mail-Adresse', 'Benachrichtigungsstil', 'Warten auf den Versand (Sekunden)', 'Stille Nachricht', 'Nachricht nur bei Fehler', 'Nächster Start', 'Gerade angesteuert', 'Start', 'Stopp', 'Uhrzeit', 'Wassertank', 'Ventil 1', 'Ventil 2', 'Ventil 3', 'Ventil 4', 'Eingestellte Dauer', 'Schleife Wiederholungen', 'Tankanzeige', 'Pumpenstatus', 'Zeitraum ohne Bewässerung', 'Ventil-Einstellungen', 'Astro', 'schedules', 'maintenance', 'Eigene Anzeige', 'Eigene Anzeige Text'];
+        var hide = ['Telegram-Empfänger', 'Telegram-Chat-ID', 'E-Mail-Adresse', 'Benachrichtigungsstil', 'Warten auf den Versand (Sekunden)', 'Stille Nachricht', 'Nachricht nur bei Fehler', 'Nächster Start', 'Gerade angesteuert', 'Start', 'Stopp', 'Uhrzeit', 'Wassertank', 'Ventil 1', 'Ventil 2', 'Ventil 3', 'Ventil 4', 'Eingestellte Dauer', 'Schleife Wiederholungen', 'Tankanzeige', 'Pumpenstatus', 'Zeitraum ohne Bewässerung', 'Ventil-Einstellungen', 'Astro', 'Schaltzeiten', 'Wartung', 'Eigene Anzeige', 'Eigene Anzeige Text'];
         for (i = 0; i < hide.length; i += 1) {
             parkNachrichtenNative(panel, hide[i]);
         }
@@ -24262,10 +24241,10 @@ function dedupeSprinkleNames(table) {
         }
         panel.setAttribute('data-bw-nachrichten', '1');
         var services = [
-            { name: 'WhatsApp', state: 'whatsAppActive', test: 'whatsAppSendTest', fields: ['WhatsApp-Adapter'], adapters: ['whatsapp-cmb', 'whatsapp'], instance: 'WhatsApp-Adapter' },
-            { name: 'Telegram', state: 'telegramActive', test: 'telegramSendTest', fields: ['Telegram-Adapter'], adapters: ['telegram'], instance: 'Telegram-Adapter' },
-            { name: 'E-Mail', state: 'emailActive', test: 'emailSendTest', fields: ['E-Mail-Instanz'], adapters: ['email'], instance: 'E-Mail-Instanz' },
-            { name: 'Pushover', state: 'pushoverActive', test: 'pushoverSendTest', fields: ['Pushover-Instanz'], adapters: ['pushover'], instance: 'Pushover-Instanz' }
+            { name: 'WhatsApp', state: 'WhatsApp_Aktiv', test: 'WhatsApp_TestSenden', fields: ['WhatsApp-Adapter'], adapters: ['whatsapp-cmb', 'whatsapp'], instance: 'WhatsApp-Adapter' },
+            { name: 'Telegram', state: 'Telegram_Aktiv', test: 'Telegram_TestSenden', fields: ['Telegram-Adapter'], adapters: ['telegram'], instance: 'Telegram-Adapter' },
+            { name: 'E-Mail', state: 'Email_Aktiv', test: 'Email_TestSenden', fields: ['E-Mail-Instanz'], adapters: ['email'], instance: 'E-Mail-Instanz' },
+            { name: 'Pushover', state: 'Pushover_Aktiv', test: 'Pushover_TestSenden', fields: ['Pushover-Instanz'], adapters: ['pushover'], instance: 'Pushover-Instanz' }
         ];
         var i;
         for (i = 0; i < services.length; i += 1) {
@@ -24278,13 +24257,13 @@ function dedupeSprinkleNames(table) {
             styleNachrichtenSwitch(input, services[i].name);
         }
         var texts = [
-            ['WhatsApp-Adapter', 'whatsAppInstance'],
-            ['Telegram-Adapter', 'telegramInstance'],
-            ['Telegram-Empfänger', 'telegramUser'],
-            ['Telegram-Chat-ID', 'telegramChatId'],
-            ['E-Mail-Instanz', 'emailInstance'],
-            ['E-Mail-Adresse', 'emailAddress'],
-            ['Pushover-Instanz', 'pushoverInstance']
+            ['WhatsApp-Adapter', 'WhatsApp_Instanz'],
+            ['Telegram-Adapter', 'Telegram_Instanz'],
+            ['Telegram-Empfänger', 'Telegram_User'],
+            ['Telegram-Chat-ID', 'Telegram_ChatId'],
+            ['E-Mail-Instanz', 'Email_Instanz'],
+            ['E-Mail-Adresse', 'Email_Adresse'],
+            ['Pushover-Instanz', 'Pushover_Instanz']
         ];
         for (i = 0; i < texts.length; i += 1) {
             var field = findConfigControl(panel, texts[i][0]);
@@ -24551,8 +24530,8 @@ function dedupeSprinkleNames(table) {
                     host.textContent = 'Ausgänge konnten nicht gelesen werden.';
                     return;
                 }
-                host.appendChild(buildWartungColumn(doc, 'valves', wartungRowsFromNative(native.events)));
-                host.appendChild(buildWartungColumn(doc, 'pumps', wartungRowsFromNative(native.pumpEvents)));
+                host.appendChild(buildWartungColumn(doc, 'Ventile', wartungRowsFromNative(native.events)));
+                host.appendChild(buildWartungColumn(doc, 'Pumpen', wartungRowsFromNative(native.pumpEvents)));
                 refreshWartungSwitches(host);
             });
         });

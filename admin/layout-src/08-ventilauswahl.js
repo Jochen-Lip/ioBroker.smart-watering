@@ -139,7 +139,7 @@
     }
 
     function parallelStateId(nr) {
-        return ventilDpId(nr, 'config.Parallel');
+        return ventilDpId(nr, 'config.parallel');
     }
 
     function parallelVentileStateId(nr) {
@@ -458,7 +458,7 @@
                 senden(oid);
                 return;
             }
-            getStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Ausgang'), function (err, state) {
+            getStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Output'), function (err, state) {
                 var id = !err && state && state.val != null ? String(state.val).trim() : '';
                 senden(id);
             });
@@ -675,7 +675,7 @@
         var input = cell ? cell.querySelector('input, .MuiInputBase-input') : null;
         var name = input ? String(input.value || '').trim() : '';
         if (!name) {
-            name = 'valve' + nr;
+            name = 'Ventil' + nr;
         }
         return name;
     }
@@ -849,7 +849,7 @@
                         break;
                     }
                 }
-                namen.push(partner ? tab1VentilName(partner.row, table, pnr) : ('valve' + pnr));
+                namen.push(partner ? tab1VentilName(partner.row, table, pnr) : ('Ventil' + pnr));
             });
             titel[item.nr] = 'Parallelbetrieb: zusammen mit ' + namen.join(', ');
         });
@@ -1583,7 +1583,7 @@
             }
             var wochentagCell = tab2 ? getWochentagCell(row, table) : null;
             var astroCell = tab2 ? getAstroCell(row, table) : null;
-            var zeitCell = tab2 ? getCellByHeader(row, table, ['Zeit', 'time', 'Time', 'Nächste Zeitschalt', 'Next switch']) : null;
+            var zeitCell = tab2 ? getCellByHeader(row, table, ['Zeit', 'Time', 'Nächste Zeitschalt', 'Next switch']) : null;
             row.querySelectorAll(':scope > .MuiTableCell-root:not(:last-child), :scope > td:not(:last-child)').forEach(function (cell) {
                 cell.querySelectorAll('.MuiButton-root, .MuiIconButton-root').forEach(function (btn) {
                     if (tab2 && wochentagCell && wochentagCell.contains(btn)) {
@@ -1658,7 +1658,7 @@
             if (lt.length > 100) {
                 continue;
             }
-            hm = lt.match(/^valve\s+([1-4])\s+[–\-]\s+Bew/i) ||
+            hm = lt.match(/^Ventil\s+([1-4])\s+[–\-]\s+Bew/i) ||
                 lt.match(/^Valve\s+([1-4])\s+[–\-]\s+water/i);
             if (hm) {
                 return parseInt(hm[1], 10);

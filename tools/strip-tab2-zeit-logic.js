@@ -146,7 +146,7 @@ function stripConfigSync() {
 
 	// shouldWrite + purgeLegacy
 	src = src.replace(
-		/\/\*\* Schaltzeit1\/2\.Zeit:[\s\S]*?return count;\n\}\n\n\/\*\*\n \* Ermittelt vorhandene Ventil-Kanäle/,
+		/\/\*\* Schaltzeit1\/2\.time:[\s\S]*?return count;\n\}\n\n\/\*\*\n \* Ermittelt vorhandene Ventil-Kanäle/,
 		'/**\n * Ermittelt vorhandene Ventil-Kanäle',
 	);
 

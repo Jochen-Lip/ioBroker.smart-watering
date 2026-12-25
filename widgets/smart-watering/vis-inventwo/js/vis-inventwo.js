@@ -87,7 +87,7 @@ if (vis.editMode) {
 		//#region Content Settings
 		"iContentFlexDirection": {
 			"en": "Style",
-			"de": "style"
+			"de": "Stil"
 		},
 		"iContentVertAlign": {
 			"en": "Align",
@@ -460,7 +460,7 @@ if (vis.editMode) {
 		},
 		"iBorderStyle": {
 			"en": "Style",
-			"de": "style"
+			"de": "Stil"
 		},
 		"iBorderColor": {
 			"en": "Color",
@@ -895,7 +895,7 @@ if (vis.editMode) {
 		},
 		"group_iUniversalValues": {
 			"en": "State",
-			"de": "state"
+			"de": "Zustand"
 		},
 		"iRefreshDataFieldsInfo": {
 			"en": "---->",
@@ -1013,7 +1013,7 @@ if (vis.editMode) {
 		},
 		"iValueListStyle": {
 			"en": "Style",
-			"de": "style"
+			"de": "Stil"
 		},
 		"iValueListInfo": {
 			"en": "Info",

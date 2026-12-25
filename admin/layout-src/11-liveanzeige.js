@@ -128,7 +128,7 @@
             }
         }
         var title = panel.querySelector('.bw-vip-title');
-        var treffer = title && String(title.textContent || '').match(/valve\s+(\d+)/);
+        var treffer = title && String(title.textContent || '').match(/Ventil\s+(\d+)/);
         return treffer ? (parseInt(treffer[1], 10) || 0) : 0;
     }
 
@@ -383,7 +383,7 @@
                 setStateViaAdmin(socket, basis + rel, lokal, function () {});
             });
         }
-        getStateViaAdmin(socket, basis + 'allActive', function (err, st) {
+        getStateViaAdmin(socket, basis + 'AlleAktiv', function (err, st) {
             if (!box.isConnected) {
                 return;
             }
@@ -391,12 +391,12 @@
         });
         box.addEventListener('change', function () {
             var ein = !!box.checked;
-            setStateViaAdmin(socket, basis + 'allActive', ein, function () {});
+            setStateViaAdmin(socket, basis + 'AlleAktiv', ein, function () {});
             if (!ein) {
                 return;
             }
-            sichereVorgabe('wateringDuration', 'config.wateringDuration');
-            sichereVorgabe('repetitions', 'config.repetitions');
+            sichereVorgabe('Bewaesserungsdauer', 'config.wateringDuration');
+            sichereVorgabe('Wiederholungen', 'config.repetitions');
         });
     }
 
@@ -489,9 +489,9 @@
         'TimerAktiv', 'EinschaltAktiv', 'EinschaltMinuten', 'EinschaltSekunden',
         'AusschaltAktiv', 'AusschaltMinuten', 'AusschaltSekunden',
         'TankPauseSchleife', 'BeiSchleife', 'BeiWartung', 'ErholSekunden',
-        'nightQuietActive', 'nightQuietFrom', 'nightQuietUntil', 'Invertieren',
-        'Reparatur', 'maintenance',
-        'Parallel', 'ParallelPumpen', 'Ventilgesteuert', 'valves',
+        'NachtruheAktiv', 'NachtruheVon', 'NachtruheBis', 'Invertieren',
+        'Reparatur', 'Wartung',
+        'Parallel', 'ParallelPumpen', 'Ventilgesteuert', 'Ventile',
         'Sicherheit', 'SicherheitVerzoegerung', 'SicherheitVerzoegerungAus'
     ];
 
@@ -500,12 +500,59 @@
         return !(s === 'unter' || s === 'unten' || s === 'untere' || s === '0' || s === 'false');
     }
 
+    // Sichtbare Panel-Felder bleiben deutsch; ausschließlich diese IDs werden gelesen und geschrieben.
+    var PUMP_FELD_IDS = {
+        'Aktiv': 'active',
+        'Art': 'type',
+        'Name': 'name',
+        'Ausgang': 'output',
+        'TankAktiv': 'tankActive',
+        'TankVergleich': 'tankComparison',
+        'TankSensor': 'tankSensor',
+        'TankSchwelle': 'tankThreshold',
+        'TankSchwelleUnten': 'tankLowerThreshold',
+        'TankSchwelleOben': 'tankUpperThreshold',
+        'SchalterAktiv': 'switchActive',
+        'SchalterSensor': 'switchSensor',
+        'FlussAktiv': 'flowActive',
+        'FlussSensor': 'flowSensor',
+        'FlussMindest': 'minimumFlow',
+        'TimerAktiv': 'timerActive',
+        'TimerMinuten': 'timerMinutes',
+        'TimerSekunden': 'timerSeconds',
+        'EinschaltAktiv': 'switchOnDelayActive',
+        'EinschaltMinuten': 'switchOnDelayMinutes',
+        'EinschaltSekunden': 'switchOnDelaySeconds',
+        'AusschaltAktiv': 'switchOffDelayActive',
+        'AusschaltMinuten': 'switchOffDelayMinutes',
+        'AusschaltSekunden': 'switchOffDelaySeconds',
+        'TankPauseSchleife': 'pauseLoopForTank',
+        'BeiSchleife': 'onLoop',
+        'BeiWartung': 'onMaintenance',
+        'ErholSekunden': 'recoverySeconds',
+        'NachtruheAktiv': 'nightQuietActive',
+        'NachtruheVon': 'nightQuietFrom',
+        'NachtruheBis': 'nightQuietUntil',
+        'Invertieren': 'inverted',
+        'Reparatur': 'repair',
+        'Wartung': 'maintenance',
+        'Parallel': 'parallel',
+        'ParallelPumpen': 'parallelPumps',
+        'Ventilgesteuert': 'valveControlled',
+        'Ventile': 'valves',
+        'Sicherheit': 'safety',
+        'SicherheitSensor': 'safetySensor',
+        'SicherheitVerzoegerung': 'safetyOnDelay',
+        'SicherheitVerzoegerungAus': 'safetyOffDelay',
+        'Druckschalter': 'pressureSwitch'
+    };
+
     function pumpFeldId(nr, key) {
-        return BW_ADAPTER_NS + '.pumps.Pumpe' + nr + '.config.' + key;
+        return BW_ADAPTER_NS + '.pumps.pump' + nr + '.config.' + (PUMP_FELD_IDS[key] || key);
     }
 
     function pumpStatusId(nr) {
-        return BW_ADAPTER_NS + '.pumps.Pumpe' + nr + '.displays.Status';
+        return BW_ADAPTER_NS + '.pumps.pump' + nr + '.displays.status';
     }
 
     function pumpRowText(row, table, headers) {
@@ -519,7 +566,7 @@
     }
 
     function pumpRowAktiv(row, table) {
-        var cell = getCellByHeader(row, table, ['Aktiv', 'active', 'Active']);
+        var cell = getCellByHeader(row, table, ['Aktiv', 'Active']);
         if (!cell) return false;
         var toggle = cell.querySelector('[data-bw-active-toggle="1"]');
         if (toggle) return toggle.getAttribute('data-bw-active') === '1';
@@ -580,8 +627,8 @@
                     inner -= 1;
                     if (inner > 0) return;
                     bwPumpParallelListen[n] = {
-                        an: got.Parallel === true || got.Parallel === 'true',
-                        liste: parseParallelAuswahl(got.ParallelPumpen)
+                        an: got.parallel === true || got.parallel === 'true',
+                        liste: parseParallelAuswahl(got.parallelPumps)
                     };
                     left -= 1;
                     if (left <= 0) done();
@@ -698,11 +745,11 @@
             var altLead = ((bwPumpParallelListen[ursprungLead] && bwPumpParallelListen[ursprungLead].liste) || []).filter(function (n) {
                 return n !== nr;
             });
-            ziele[ursprungLead] = { Parallel: altLead.length > 0, ParallelPumpen: altLead.join(',') };
+            ziele[ursprungLead] = { parallel: altLead.length > 0, parallelPumps: altLead.join(',') };
         }
         var altEigene = (bwPumpParallelListen[nr] && bwPumpParallelListen[nr].liste) || [];
         altEigene.forEach(function (n) {
-            if (nums.indexOf(n) < 0) ziele[n] = { Parallel: false, ParallelPumpen: '' };
+            if (nums.indexOf(n) < 0) ziele[n] = { parallel: false, parallelPumps: '' };
         });
         Object.keys(bwPumpParallelListen).forEach(function (key) {
             var lead = parseInt(key, 10) || 0;
@@ -710,15 +757,15 @@
             var alt = (bwPumpParallelListen[lead].liste || []).slice();
             var neu = alt.filter(function (n) { return n !== nr && nums.indexOf(n) < 0; });
             if (nums.indexOf(lead) >= 0) {
-                ziele[lead] = { Parallel: true, ParallelPumpen: '' };
+                ziele[lead] = { parallel: true, parallelPumps: '' };
                 return;
             }
             if (neu.join(',') !== alt.join(',')) {
-                ziele[lead] = { Parallel: neu.length > 0, ParallelPumpen: neu.join(',') };
+                ziele[lead] = { parallel: neu.length > 0, parallelPumps: neu.join(',') };
             }
         });
         nums.forEach(function (n) {
-            ziele[n] = { Parallel: true, ParallelPumpen: '' };
+            ziele[n] = { parallel: true, parallelPumps: '' };
         });
         var keys = Object.keys(ziele);
         var i = 0;
@@ -735,8 +782,8 @@
             var werte = ziele[keys[i]];
             i += 1;
             bwPumpParallelListen[lead] = {
-                an: !!werte.Parallel,
-                liste: parseParallelAuswahl(werte.ParallelPumpen)
+                an: !!werte.parallel,
+                liste: parseParallelAuswahl(werte.parallelPumps)
             };
             schreibePumpWerte(socket, lead, werte, next);
         }
@@ -958,7 +1005,7 @@
 
     function pumpParallelKurztext(panel) {
         var title = panel.querySelector('.bw-vip-title');
-        var treffer = title && String(title.textContent || '').match(/pump\s+(\d+)/);
+        var treffer = title && String(title.textContent || '').match(/Pumpe\s+(\d+)/);
         var nr = treffer ? (parseInt(treffer[1], 10) || 0) : 0;
         var nums = [];
         var host = panel.querySelector('[data-bw-pump-parallel-list="1"]');
@@ -1032,10 +1079,10 @@
         setze('einschalt', verzText('EinschaltAktiv', 'EinschaltMinuten', 'EinschaltSekunden'), an('TimerAktiv') && an('EinschaltAktiv'));
         setze('ausschalt', verzText('AusschaltAktiv', 'AusschaltMinuten', 'AusschaltSekunden'), an('TimerAktiv') && an('AusschaltAktiv'));
         setze('pause', einAus('TankPauseSchleife'), schwellenAn);
-        setze('nacht', an('nightQuietActive') ? (((von && von.value) || '22:00') + '–' + ((bis && bis.value) || '06:00')) : 'aus', an('nightQuietActive'));
+        setze('nacht', an('NachtruheAktiv') ? (((von && von.value) || '22:00') + '–' + ((bis && bis.value) || '06:00')) : 'aus', an('NachtruheAktiv'));
         setze('invert', einAus('Invertieren'), an('Invertieren'));
         setze('reparatur', einAus('Reparatur'), an('Reparatur'));
-        setze('wartung', einAus('maintenance'), an('maintenance'));
+        setze('wartung', einAus('Wartung'), an('Wartung'));
         var parallel = !!(panel.querySelector('[data-bw-pump-parallel="1"]') || {}).checked;
         setze('parallel', parallel ? (pumpParallelKurztext(panel) || 'Ein') : 'aus', parallel);
         var ventilAn = !!(panel.querySelector('[data-bw-pump="Ventilgesteuert"]') || {}).checked;
@@ -1076,7 +1123,7 @@
         var panelRow = panel.closest('tr[data-bw-inline-panel="1"]');
         var dataRow = panelRow && panelRow.previousElementSibling;
         var table = dataRow && dataRow.closest('.MuiTable-root');
-        var modus = an('maintenance') ? 'wartung' : (an('Reparatur') ? 'reparatur' : '');
+        var modus = an('Wartung') ? 'wartung' : (an('Reparatur') ? 'reparatur' : '');
         var parallelAn = !!((panel.querySelector('[data-bw-pump-parallel="1"]') || {}).checked);
         applyPumpNameZeile(dataRow, table, modus, parallelAn);
         lesePumpMesswerte(panel);
@@ -1186,19 +1233,20 @@
     }
 
     function liesPumpWerte(socket, nr, done) {
-        var ids = PUMP_SZENARIO_KEYS.map(function (key) { return pumpFeldId(nr, key); });
-        ids.push(pumpStatusId(nr));
+        var ids = PUMP_SZENARIO_KEYS.map(function (key) {
+            return { key: key, id: pumpFeldId(nr, key) };
+        });
+        ids.push({ key: 'status', id: pumpStatusId(nr) });
         var left = ids.length;
         var values = {};
         if (!left) {
             done(null, values);
             return;
         }
-        ids.forEach(function (id) {
-            getStateViaAdmin(socket, id, function (err, state) {
-                var key = id.split('.').pop();
+        ids.forEach(function (eintrag) {
+            getStateViaAdmin(socket, eintrag.id, function (err, state) {
                 var wert = stateInhalt(state);
-                if (!err && wert !== undefined) values[key] = wert;
+                if (!err && wert !== undefined) values[eintrag.key] = wert;
                 left -= 1;
                 if (left <= 0) done(null, values);
             });
@@ -1262,7 +1310,7 @@
     }
 
     function fuellePumpPanel(panel, werte) {
-        var art = werte && werte.Art ? String(werte.Art) : '';
+        var art = werte && werte.type ? String(werte.type) : '';
         if (art) {
             panel.querySelectorAll('[data-bw-pump-art]').forEach(function (radio) {
                 radio.checked = radio.value === art;
@@ -1279,12 +1327,12 @@
             else el.value = String(werte[key]);
         });
         var status = panel.querySelector('[data-bw-pump-status="1"]');
-        if (status) status.textContent = werte.Status ? String(werte.Status) : '';
+        if (status) status.textContent = werte.status ? String(werte.status) : '';
         var titel = panel.querySelector('.bw-vip-title');
-        var nrTreffer = titel && String(titel.textContent || '').match(/pump\s+(\d+)/);
+        var nrTreffer = titel && String(titel.textContent || '').match(/Pumpe\s+(\d+)/);
         var nameNr = nrTreffer ? (parseInt(nrTreffer[1], 10) || 0) : 0;
-        var nameArt = pumpWahr(werte && werte.maintenance) ? 'wartung' : (pumpWahr(werte && werte.Reparatur) ? 'reparatur' : '');
-        merkePumpName(nameNr, nameArt, pumpWahr(werte && werte.Parallel) || String((werte && werte.ParallelPumpen) || '').trim() !== '');
+        var nameArt = pumpWahr(werte && werte.maintenance) ? 'wartung' : (pumpWahr(werte && werte.repair) ? 'reparatur' : '');
+        merkePumpName(nameNr, nameArt, pumpWahr(werte && werte.parallel) || String((werte && werte.parallelPumps) || '').trim() !== '');
         zeigePumpArt(panel);
     }
 
@@ -1314,12 +1362,12 @@
             panel.innerHTML = pumpPanelHtml(nr, name);
             var artSel = panel.querySelector('[data-bw-pump="Art"]');
             if (artSel) artSel.addEventListener('change', function () { zeigePumpArt(panel); });
-            ['Reparatur', 'maintenance'].forEach(function (key) {
+            ['Reparatur', 'Wartung'].forEach(function (key) {
                 var box = panel.querySelector('[data-bw-pump="' + key + '"]');
                 if (!box) return;
                 box.addEventListener('change', function () {
                     if (!box.checked) return;
-                    var andere = key === 'Reparatur' ? 'maintenance' : 'Reparatur';
+                    var andere = key === 'Reparatur' ? 'Wartung' : 'Reparatur';
                     var andereBox = panel.querySelector('[data-bw-pump="' + andere + '"]');
                     if (andereBox) andereBox.checked = false;
                 });
@@ -1436,7 +1484,7 @@
                     for (i = 0; i < events.length; i += 1) {
                         var zeile = events[i] || {};
                         var ventilName = String(zeile.sprinkleName || '').trim();
-                        pumpVentile.kandidaten.push({ nr: i + 1, name: ventilName || ('valve' + (i + 1)) });
+                        pumpVentile.kandidaten.push({ nr: i + 1, name: ventilName || ('Ventil' + (i + 1)) });
                     }
                     done();
                 });
@@ -1449,7 +1497,7 @@
             function schreibePumpVentileJetzt() {
                 if (pumpVentile.hydriere || !pumpVentile.bereit) return;
                 setStateViaAdmin(socket, pumpFeldId(nr, 'Ventilgesteuert'), !!pumpVentile.offen, function () {});
-                setStateViaAdmin(socket, pumpFeldId(nr, 'valves'), pumpVentile.offen ? pumpVentile.wahl.join(',') : '', function () {});
+                setStateViaAdmin(socket, pumpFeldId(nr, 'Ventile'), pumpVentile.offen ? pumpVentile.wahl.join(',') : '', function () {});
                 aktualisierePumpAktuell(panel);
             }
             if (ventilBox) {
@@ -1502,12 +1550,12 @@
                         }
                     });
                 }
-                getStateViaAdmin(socket, pumpFeldId(nr, 'valves'), function (vErr, vState) {
+                getStateViaAdmin(socket, pumpFeldId(nr, 'Ventile'), function (vErr, vState) {
                     getStateViaAdmin(socket, pumpFeldId(nr, 'Ventilgesteuert'), function (gErr, gState) {
                         var wahl = stateInhalt(vState);
                         var offen = stateInhalt(gState);
                         if (vErr || wahl === undefined) wahl = werte && werte.valves;
-                        if (gErr || offen === undefined) offen = werte && werte.Ventilgesteuert;
+                        if (gErr || offen === undefined) offen = werte && werte.valveControlled;
                         male(offen, wahl);
                     });
                 });
@@ -1533,10 +1581,10 @@
                 ladePumpParallelListen(socket, table, function () {
                     if (!panel.isConnected) return;
                     var eintrag = bwPumpParallelListen[nr] || { liste: [] };
-                    if (werte && werte.ParallelPumpen != null) {
+                    if (werte && werte.parallelPumps != null) {
                         eintrag = {
-                            an: werte.Parallel === true || werte.Parallel === 'true',
-                            liste: parseParallelAuswahl(werte.ParallelPumpen)
+                            an: werte.parallel === true || werte.parallel === 'true',
+                            liste: parseParallelAuswahl(werte.parallelPumps)
                         };
                         bwPumpParallelListen[nr] = eintrag;
                     }
@@ -1590,8 +1638,8 @@
             panel.querySelector('[data-bw-pump-save="1"]').addEventListener('click', function () {
                 var oidCell = getObjectIdCell(row, table);
                 var werte = {
-                    Aktiv: pumpRowAktiv(row, table),
-                    Ausgang: oidCell ? String(getObjectIdCellValue(oidCell) || '').trim() : ''
+                    active: pumpRowAktiv(row, table),
+                    output: oidCell ? String(getObjectIdCellValue(oidCell) || '').trim() : ''
                 };
                 PUMP_SZENARIO_KEYS.forEach(function (key) {
                     var el = panel.querySelector('[data-bw-pump="' + key + '"]');
@@ -1602,11 +1650,11 @@
                     else werte[key] = el.value;
                 });
                 if (pumpParallel.austritt) {
-                    werte.Parallel = false;
-                    werte.ParallelPumpen = '';
+                    werte.parallel = false;
+                    werte.parallelPumps = '';
                 } else if (!pumpParallel.followerLead) {
-                    werte.Parallel = pumpParallel.wahl.length > 0;
-                    werte.ParallelPumpen = pumpParallel.wahl.join(',');
+                    werte.parallel = pumpParallel.wahl.length > 0;
+                    werte.parallelPumps = pumpParallel.wahl.join(',');
                 }
                 var ventilInputs = panel.querySelectorAll('input[data-bw-pump-ventil-nr]');
                 var ventilWahl = [];
@@ -1622,7 +1670,7 @@
                 var ventilOffen = !!(panel.querySelector('[data-bw-pump="Ventilgesteuert"]') || {}).checked;
                 pumpVentile.offen = ventilOffen;
                 pumpVentile.wahl = ventilOffen ? ventilWahl : [];
-                werte.Ventilgesteuert = ventilOffen;
+                werte.valveControlled = ventilOffen;
                 werte.valves = ventilOffen ? pumpVentile.wahl.join(',') : '';
                 var status = panel.querySelector('[data-bw-pump-status="1"]');
                 if (status) status.textContent = 'speichert…';
@@ -1631,7 +1679,7 @@
                         if (status) status.textContent = String(saveErr);
                         return;
                     }
-                    var nameArt = pumpWahr(werte.maintenance) ? 'wartung' : (pumpWahr(werte.Reparatur) ? 'reparatur' : '');
+                    var nameArt = pumpWahr(werte.maintenance) ? 'wartung' : (pumpWahr(werte.repair) ? 'reparatur' : '');
                     merkePumpName(nr, nameArt, !!((panel.querySelector('[data-bw-pump-parallel="1"]') || {}).checked));
                     var nums = (!pumpParallel.austritt && !pumpParallel.followerLead) ? pumpParallel.wahl.slice() : [];
                     var austritt = pumpParallel.austritt;

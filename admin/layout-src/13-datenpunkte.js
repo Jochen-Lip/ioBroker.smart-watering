@@ -1,5 +1,5 @@
     function ventilAusgangStateId(nr) {
-        return ventilDpId(nr, 'config.valve' + nr + 'Ausgang');
+        return ventilDpId(nr, 'config.valve' + nr + 'Output');
     }
 
     function ventilAktiviertStateId(nr) {
@@ -114,7 +114,7 @@
     }
 
     function getNameCell(row, table) {
-        var nameCol = getColumnIndexByHeader(table, ["Name", "Zeit", "time"]);
+        var nameCol = getColumnIndexByHeader(table, ["Name", "Zeit"]);
         if (nameCol < 0) {
             nameCol = 2;
         } else {
@@ -1424,14 +1424,14 @@ function dedupeSprinkleNames(table) {
             }
             return;
         }
-        adminEnsureChannel(socket, BW_ADAPTER_NS + '.control', 'control', function (errSteuerung) {
+        adminEnsureChannel(socket, BW_ADAPTER_NS + '.control', 'Steuerung', function (errSteuerung) {
             if (errSteuerung) {
                 if (done) {
                     done(errSteuerung);
                 }
                 return;
             }
-            adminEnsureChannel(socket, BW_ADAPTER_NS + '.control.timer', 'timer', function (errZs) {
+            adminEnsureChannel(socket, BW_ADAPTER_NS + '.control.timer', 'Zeitschaltuhr', function (errZs) {
                 if (errZs) {
                     if (done) {
                         done(errZs);
@@ -1920,7 +1920,7 @@ function dedupeSprinkleNames(table) {
             return;
         }
         table._bwSchaltzeitDelDpBound = true;
-        /* Tab-2 wie Tab-1 (valve): Zeile N löschen → scheduleN-DPs entfernen */
+        /* Tab-2 wie Tab-1 (Ventil): Zeile N löschen → SchaltzeitN-DPs entfernen */
         table.addEventListener('click', function (e) {
             var target = findSchaltzeitDeleteTarget(e.target, table);
             if (!target) {
@@ -2282,7 +2282,7 @@ function dedupeSprinkleNames(table) {
                 commitJsonConfigAttr(oidInput, 'name', '');
             }
         }
-        var enabledCell = getCellByHeader(row, table, ['Aktiv', 'active', 'Active']);
+        var enabledCell = getCellByHeader(row, table, ['Aktiv', 'Active']);
         var cb = enabledCell ? enabledCell.querySelector('input[type="checkbox"]') : null;
         if (cb) {
             setNativeActiveChecked(enabledCell, cb.closest('.MuiCheckbox-root'), cb, false, true);
@@ -2304,9 +2304,9 @@ function dedupeSprinkleNames(table) {
             hw,
             ventilDpId(nr, 'config.enabled'),
             ventilDpId(nr, 'config.maintenance'),
-            ventilDpId(nr, 'config.Parallel'),
-            ventilDpId(nr, 'control.valve' + nr + '_AusAn'),
-            ventilDpId(nr, 'control.Pause'),
+            ventilDpId(nr, 'config.parallel'),
+            ventilDpId(nr, 'control.valve' + nr + 'OffOn'),
+            ventilDpId(nr, 'control.pause'),
             ventilDpId(nr, 'control.active'),
             ventilDpId(nr, 'control.thresholdLock'),
             ventilDpId(nr, 'threshold.humidityActive'),
@@ -2327,7 +2327,7 @@ function dedupeSprinkleNames(table) {
                 seen[id] = true;
                 setStateViaAdmin(socket, id, false, function () {});
             });
-            setStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Ausgang'), '', function () {});
+            setStateViaAdmin(socket, ventilDpId(nr, 'config.valve' + nr + 'Output'), '', function () {});
             setStateViaAdmin(socket, ventilDpId(nr, 'config.parallelValves'), '', function () {});
             setStateViaAdmin(socket, ventilDpId(nr, 'config.wateringDuration'), 1, function () {});
             setStateViaAdmin(socket, ventilDpId(nr, 'config.repetitions'), 2, function () {});

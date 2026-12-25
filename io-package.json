@@ -117,17 +117,17 @@
         "zh-cn": "随附的视图、图片和管理页 1 至 7 与当前设置一致。从 1 到 N 的每个阀门都需要一个输出，否则开启、维护和修理保持关闭。没有液位来源时，水箱不显示液位。"
       },
       "0.2.32": {
-        "en": "After installation the garden pump stays off in VIS (`Anzeigen.Gartenpumpe` = false) when night quiet is disabled.",
-        "de": "Nach der Installation bleibt die Gartenpumpe im VIS ausgeschaltet (`Anzeigen.Gartenpumpe` = false).",
-        "ru": "После установки садовый насос остается выключенным в VIS (`Anzeigen.Gartenpumpe` = false), когда ночная тишина отключена.",
-        "pt": "Após a instalação, a bomba de jardim permanece desligada no VIS (`Anzeigen.Gartenpumpe` = false).",
-        "nl": "Na installatie blijft de tuinpomp uitgeschakeld in VIS (`Anzeigen.Gartenpumpe` = false) als de nachtstilte is uitgeschakeld.",
-        "fr": "Après l'installation, la pompe reste éteinte dans VIS (`Anzeigen.Gartenpumpe` = false) lorsque le silence nocturne est désactivé.",
-        "it": "Dopo l'installazione, la pompa da giardino rimane spenta in VIS (`Anzeigen.Gartenpumpe` = false).",
-        "es": "Tras la instalación, la bomba de jardín permanece apagada en VIS (`Anzeigen.Gartenpumpe` = false) cuando se desactiva Night Quiet.",
-        "pl": "Po zainstalowaniu pompa ogrodowa pozostaje wyłączona w VIS (`Anzeigen.Gartenpumpe` = false), gdy cisza nocna jest wyłączona.",
-        "uk": "Після установки садовий насос залишається вимкненим у VIS (`Anzeigen.Gartenpumpe` = false), коли нічна тиша вимкнена.",
-        "zh-cn": "安装后，当禁用夜间静音功能时，花园泵在 VIS 中将保持关闭状态（`Anzeigen.Gartenpumpe` = false）。"
+        "en": "After installation the garden pump stays off in VIS (`Anzeigen.gardenPump` = false) when night quiet is disabled.",
+        "de": "Nach der Installation bleibt die Gartenpumpe im VIS ausgeschaltet (`Anzeigen.gardenPump` = false).",
+        "ru": "После установки садовый насос остается выключенным в VIS (`Anzeigen.gardenPump` = false), когда ночная тишина отключена.",
+        "pt": "Após a instalação, a bomba de jardim permanece desligada no VIS (`Anzeigen.gardenPump` = false).",
+        "nl": "Na installatie blijft de tuinpomp uitgeschakeld in VIS (`Anzeigen.gardenPump` = false) als de nachtstilte is uitgeschakeld.",
+        "fr": "Après l'installation, la pompe reste éteinte dans VIS (`Anzeigen.gardenPump` = false) lorsque le silence nocturne est désactivé.",
+        "it": "Dopo l'installazione, la pompa da giardino rimane spenta in VIS (`Anzeigen.gardenPump` = false).",
+        "es": "Tras la instalación, la bomba de jardín permanece apagada en VIS (`Anzeigen.gardenPump` = false) cuando se desactiva Night Quiet.",
+        "pl": "Po zainstalowaniu pompa ogrodowa pozostaje wyłączona w VIS (`Anzeigen.gardenPump` = false), gdy cisza nocna jest wyłączona.",
+        "uk": "Після установки садовий насос залишається вимкненим у VIS (`Anzeigen.gardenPump` = false), коли нічна тиша вимкнена.",
+        "zh-cn": "安装后，当禁用夜间静音功能时，花园泵在 VIS 中将保持关闭状态（`Anzeigen.gardenPump` = false）。"
       },
       "0.2.31": {
         "en": "The supplied view reads the instance smart-watering.0.",
