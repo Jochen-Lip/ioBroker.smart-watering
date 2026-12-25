@@ -1139,7 +1139,7 @@
 				},
 				"_hilfeAnleitung": {
 					"type": "iframe",
-					"url": "./adapter/smart-watering/hilfe.html?v=16",
+					"url": "./adapter/smart-watering/hilfe.html?v=17",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"width": "100%",

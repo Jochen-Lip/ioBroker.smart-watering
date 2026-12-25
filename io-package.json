@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.11",
+    "version": "0.3.12",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,128 +19,18 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
-      "0.3.11": {
-        "en": "Fixes manual repair activation for valve 2 and all other valves. config.maintenance is no longer reset when no output is configured; an existing output is still closed. The separate underMaintenance output test retains its output, night-rest and repair safety requirements.",
-        "de": "Korrigiert die manuelle Reparaturaktivierung für Ventil 2 und alle anderen Ventile. config.maintenance wird ohne konfigurierten Ausgang nicht mehr zurückgesetzt; ein vorhandener Ausgang wird weiterhin geschlossen. Der separate underMaintenance-Ausgangstest behält seine Ausgangs-, Nachtruhe- und Reparatursicherheitsbedingungen."
-      },
-      "0.3.10": {
-        "en": "Fixes configured pumps during manual valve runs. Pumps follow only their active assigned valves and honor on/off delays from the first control pass. Dry-run contacts and flow-meter stops now also protect valve-controlled manual operation. Inversion, repair, maintenance and night rest retain their priorities.",
-        "de": "Korrigiert konfigurierte Pumpen im manuellen Ventilbetrieb. Pumpen folgen nur ihren aktiv zugeordneten Ventilen und beachten Ein-/Ausschaltverzögerungen ab dem ersten Steuerungsdurchlauf. Trockenlaufkontakte und Durchflussstopp schützen jetzt auch den ventilgesteuerten Handbetrieb. Invertierung, Reparatur, Wartung und Nachtruhe behalten ihre Priorität."
-      },
-      "0.3.9": {
-        "en": "Manual loops water one valve at a time while queued valves may remain On without opening outputs or showing watering animations. Repeated manual On reactivates paused or completed queued valves. Outputs without an active countdown are forced off in both runtimes, except for the explicit maintenance output test. Repair, night rest, thresholds, pumps and flush safety remain protected.",
-        "de": "Handschleifen bewässern nur mit einem Ventil; vorgemerkte Ventile dürfen An bleiben, ohne Ausgänge zu öffnen oder Bewässerungsanimationen zu zeigen. Erneutes manuelles An reaktiviert pausierte oder beendete Queue-Ventile. Beide Laufzeiten schließen Ausgänge ohne aktiven Countdown, einzige Ausnahme ist der ausdrücklich eingeschaltete Wartungs-Ausgangstest. Reparatur, Nachtruhe, Schwellen, Pumpen und Spülsicherheit bleiben geschützt."
-      },
-      "0.3.8": {
-        "en": "Fixes single-valve loops so parallel partners outside the current queue stay closed. Previously unselected valves can join a running manual loop, keep their VIS On/Off state and start on their turn. Both runtimes preserve repair, maintenance, threshold and safety locks.",
-        "de": "Korrigiert Ein-Ventil-Schleifen: Parallel partner außerhalb der aktuellen Queue bleiben geschlossen. Zuvor nicht ausgewählte Ventile können einer laufenden Handschleife beitreten, behalten ihren VIS-Aus/An-Zustand und starten an ihrer Reihe. Beide Laufzeiten bewahren Reparatur-, Wartungs-, Schwellen- und Sicherheitssperren."
-      },
-      "0.3.7": {
-        "en": "Restores automatic and first-switched manual loop order with selected follow-up valves. Parallel groups and flush cycling work in both runtimes; flush timers cannot reopen paused valves. Repair, maintenance output testing, all-valve presets and thresholds are covered by regression tests through valve 32.",
-        "de": "Stellt die Automatikfolge und den Handstart ab dem zuerst eingeschalteten Ventil mit den gewählten Folgeventilen wieder her. Parallelgruppen und Spültakt funktionieren in beiden Laufzeiten; Spültimer öffnen pausierte Ventile nicht. Reparatur, Wartungs-Ausgangstest, Ventilvorgaben und Schwellen sind bis Ventil 32 regressionstestiert."
-      },
-      "0.3.6": {
-        "en": "Fixes loop control for up to 32 valves. Automatic and global manual runs use only selected valves; direct manual starts no longer fall through to another valve. Hardware output and sequence tests cover every valve 1–32.",
-        "de": "Korrigiert die Schleifensteuerung für bis zu 32 Ventile. Automatik und globaler Manuelstart verwenden nur ausgewählte Ventile; direkte Einzelstarts weichen nicht mehr auf ein anderes Ventil aus. Hardware-Ausgänge und Reihenfolgen sind für alle Ventile 1–32 getestet."
-      },
-      "0.3.5": {
-        "en": "Fixes repeated adapter restarts caused by startup writes to the instance object in 0.3.4. Runtime recovery is now read-only as in the original startup behavior, while the VIS-2 update remains active.",
-        "de": "Behebt wiederholte Adapter-Neustarts durch Schreibzugriffe auf das Instanzobjekt beim Start in 0.3.4. Die Laufzeit-Wiederherstellung arbeitet jetzt wieder schreibfrei wie im ursprünglichen Startverhalten; die VIS-2-Aktualisierung bleibt aktiv."
-      },
-      "0.3.4": {
-        "en": "Restores existing instance settings and forces installed VIS-2 projects with legacy bindings to update. Recovered native tables are written through the correct instance API, valve names are preserved and populated upgrade tests cover all supplied VIS views.",
-        "de": "Stellt vorhandene Instanzeinstellungen wieder her und aktualisiert installierte VIS-2-Projekte mit alten Bindings zwangsläufig. Wiederhergestellte native Tabellen werden über die korrekte Instanz-API geschrieben, Ventilnamen bleiben erhalten und Update-Tests mit gefüllten Werten decken alle mitgelieferten VIS-Ansichten ab."
-      },
-      "0.3.3": {
-        "en": "Update-safe configuration preservation and complete VIS-2 repair. Existing schedules, valve and pump settings, winter dates, state metadata and logging configurations are retained. All supplied VIS views now use canonical object IDs.",
-        "de": "Updatesichere Konfigurationsübernahme und vollständige VIS-2-Reparatur. Zeitprogramme, Ventil- und Pumpeneinstellungen, Winterdaten, Datenpunktmetadaten und Logging-Konfigurationen bleiben erhalten. Alle mitgelieferten VIS-Ansichten verwenden kanonische Datenpunkt-IDs.",
-        "ru": "Сохранение конфигурации при обновлении и полное исправление VIS-2. Расписания, настройки клапанов и насосов, зимние даты, метаданные и настройки журналирования сохраняются. Все виды VIS используют канонические идентификаторы.",
-        "pt": "Preservação da configuração durante atualizações e reparação completa do VIS-2. Horários, válvulas, bombas, datas de inverno, metadados e registos são mantidos. Todas as vistas VIS utilizam IDs canónicos.",
-        "nl": "Behoud van configuratie bij updates en volledige VIS-2-reparatie. Schema’s, klep- en pompinstellingen, winterdatums, metadata en logconfiguraties blijven behouden. Alle VIS-weergaven gebruiken canonieke object-ID’s.",
-        "fr": "Préservation de la configuration lors des mises à jour et réparation complète de VIS-2. Horaires, vannes, pompes, dates d’hiver, métadonnées et journaux sont conservés. Toutes les vues VIS utilisent les identifiants canoniques.",
-        "it": "Conservazione della configurazione durante gli aggiornamenti e riparazione completa di VIS-2. Programmi, valvole, pompe, date invernali, metadati e registrazioni restano invariati. Tutte le viste VIS usano ID canonici.",
-        "es": "Conservación de la configuración durante las actualizaciones y reparación completa de VIS-2. Se mantienen horarios, válvulas, bombas, fechas de invierno, metadatos y registros. Todas las vistas VIS usan ID canónicos.",
-        "pl": "Zachowanie konfiguracji podczas aktualizacji i pełna naprawa VIS-2. Harmonogramy, zawory, pompy, daty zimowe, metadane i konfiguracje dzienników są zachowywane. Wszystkie widoki VIS używają kanonicznych identyfikatorów.",
-        "uk": "Збереження конфігурації під час оновлення та повне виправлення VIS-2. Розклади, клапани, насоси, зимові дати, метадані та налаштування журналів зберігаються. Усі подання VIS використовують канонічні ідентифікатори.",
-        "zh-cn": "更新时保留配置并全面修复 VIS-2。时间表、阀门和泵设置、冬季日期、元数据及日志配置均会保留。所有随附 VIS 视图均使用规范对象 ID。"
-      },
-      "0.3.2": {
-        "en": "Restored the German time schedule controls: time inputs, weekday and holiday selection, Astro switches and Astro settings.",
-        "de": "Deutsche Zeitsteuerung wiederhergestellt: Zeiteingaben, Wochentag- und Feiertagsauswahl, Astro-Schalter und Astro-Einstellungen.",
-        "ru": "Восстановлены элементы немецкой таблицы расписания: ввод времени, выбор будней и праздников, переключатели и настройки астрономического таймера.",
-        "pt": "Controlos de horários em alemão restaurados: introdução de horas, seleção de dias da semana e feriados, interruptores e definições astronómicas.",
-        "nl": "Duitse tijdschakelaars hersteld: tijdinvoer, weekdag- en feestdagselectie, astroschakelaars en astro-instellingen.",
-        "fr": "Commandes horaires allemandes restaurées : saisie des heures, sélection des jours de semaine et fériés, interrupteurs et réglages astro.",
-        "it": "Controlli orari tedeschi ripristinati: inserimento degli orari, selezione dei giorni feriali e festivi, interruttori e impostazioni astronomiche.",
-        "es": "Controles horarios alemanes restaurados: introducción de horas, selección de días laborables y festivos, interruptores y ajustes astronómicos.",
-        "pl": "Przywrócono niemieckie sterowanie harmonogramem: wprowadzanie czasu, wybór dni tygodnia i świąt, przełączniki oraz ustawienia astronomiczne.",
-        "uk": "Відновлено німецькі елементи розкладу: введення часу, вибір буднів і свят, перемикачі та налаштування астрономічного таймера.",
-        "zh-cn": "已恢复德语时间计划控件：时间输入、工作日和节假日选择、天文定时开关及设置。"
-      },
-      "0.3.1": {
-        "en": "Repository admission maintenance: added the historical changelog link and enabled trusted npm publishing with provenance.",
-        "de": "Wartung für die Repository-Aufnahme: Link zum älteren Changelog ergänzt und vertrauenswürdige npm-Veröffentlichung mit Provenance aktiviert.",
-        "ru": "Подготовка к включению в репозиторий: добавлена ссылка на архив изменений и включена доверенная публикация npm с подтверждением происхождения.",
-        "pt": "Manutenção para admissão no repositório: adicionada ligação ao histórico de alterações e ativada publicação npm fiável com proveniência.",
-        "nl": "Onderhoud voor repositoryopname: link naar het oudere changelog toegevoegd en vertrouwde npm-publicatie met herkomstbewijs ingeschakeld.",
-        "fr": "Maintenance pour l’admission au dépôt : lien vers l’ancien journal des modifications ajouté et publication npm de confiance avec provenance activée.",
-        "it": "Manutenzione per l’ammissione al repository: aggiunto il collegamento al changelog storico e attivata la pubblicazione npm attendibile con provenance.",
-        "es": "Mantenimiento para la admisión en el repositorio: añadido el enlace al historial de cambios anterior y activada la publicación npm de confianza con procedencia.",
-        "pl": "Utrzymanie związane z przyjęciem do repozytorium: dodano łącze do starszego dziennika zmian i włączono zaufane publikowanie npm z potwierdzeniem pochodzenia.",
-        "uk": "Підготовка до включення в репозиторій: додано посилання на архів змін і ввімкнено довірену публікацію npm із підтвердженням походження.",
-        "zh-cn": "仓库收录维护：添加历史更新日志链接，并启用带出处证明的可信 npm 发布。"
-      },
-      "0.3.0": {
-        "en": "Canonical English object IDs with automatic migration of values and custom History/SQL/InfluxDB settings. Protected object deletion, English logs, translated help, responsive admin dialogs and no changes to other adapters' configuration.",
-        "de": "Einheitliche englische Objekt-IDs mit automatischer Migration von Werten und Custom-Einstellungen für History/SQL/InfluxDB. Geschütztes Löschen, englische Logs, übersetzte Hilfe, responsive Admin-Dialoge und keine Änderungen mehr an fremden Adapterkonfigurationen.",
-        "ru": "Единые английские идентификаторы объектов с автоматической миграцией значений и настроек History/SQL/InfluxDB. Защищённое удаление, английские журналы, переведённая справка, адаптивная панель администратора и никаких изменений конфигурации других адаптеров.",
-        "pt": "IDs de objetos inglesas e uniformes com migração automática de valores e definições History/SQL/InfluxDB. Eliminação protegida, registos em inglês, ajuda traduzida, administração responsiva e nenhuma alteração à configuração de outros adaptadores.",
-        "nl": "Consistente Engelse object-ID’s met automatische migratie van waarden en History/SQL/InfluxDB-instellingen. Beveiligd verwijderen, Engelse logs, vertaalde help, responsieve admin en geen wijzigingen aan configuraties van andere adapters.",
-        "fr": "Identifiants d’objets anglais cohérents avec migration automatique des valeurs et des paramètres History/SQL/InfluxDB. Suppression protégée, journaux anglais, aide traduite, administration responsive et aucune modification de la configuration des autres adaptateurs.",
-        "it": "ID oggetto inglesi uniformi con migrazione automatica di valori e impostazioni History/SQL/InfluxDB. Eliminazione protetta, log in inglese, guida tradotta, amministrazione responsive e nessuna modifica alla configurazione di altri adattatori.",
-        "es": "ID de objetos ingleses y coherentes con migración automática de valores y ajustes de History/SQL/InfluxDB. Borrado protegido, registros en inglés, ayuda traducida, administración adaptable y sin cambios en la configuración de otros adaptadores.",
-        "pl": "Spójne angielskie identyfikatory obiektów z automatyczną migracją wartości i ustawień History/SQL/InfluxDB. Chronione usuwanie, angielskie dzienniki, przetłumaczona pomoc, responsywna administracja i brak zmian konfiguracji innych adapterów.",
-        "uk": "Єдині англійські ідентифікатори об’єктів з автоматичним перенесенням значень і налаштувань History/SQL/InfluxDB. Захищене видалення, англомовні журнали, перекладена довідка, адаптивна адмінпанель і жодних змін конфігурації інших адаптерів.",
-        "zh-cn": "统一英文对象 ID，并自动迁移数值及 History/SQL/InfluxDB 设置。受保护的删除、英文日志、翻译后的帮助、响应式管理界面，且不再修改其他适配器的配置。"
-      },
-      "0.2.34": {
-        "en": "The supplied view, its pictures and admin tabs 1 to 7 match the current setup. Every valve from 1 to N needs an output, otherwise switch-on, maintenance and repair stay off. Without a fill-level source the tank shows no level.",
-        "de": "Die mitgelieferte Ansicht, die Bilder und die Reiter 1 bis 7 entsprechen dem aktuellen Stand. Jedes Ventil von 1 bis N braucht einen Ausgang, sonst bleiben Einschalten, Wartung und Reparatur aus. Ohne Füllstandsquelle zeigt der Tank keinen Pegel.",
-        "ru": "Поставляемый вид, картинки и вкладки 1–7 соответствуют текущей настройке. Каждому вентилю с 1 по N нужен выход, иначе включение, обслуживание и ремонт остаются выключенными. Без источника уровня бак не показывает уровень.",
-        "pt": "A vista fornecida, as imagens e os separadores 1 a 7 correspondem à configuração atual. Cada válvula de 1 a N precisa de uma saída; sem ela, ligar, manutenção e reparação ficam desligados. Sem fonte de nível o depósito não mostra nível.",
-        "nl": "De meegeleverde weergave, de plaatjes en de tabbladen 1 tot 7 komen overeen met de huidige instelling. Elke klep van 1 tot N heeft een uitgang nodig, anders blijven inschakelen, onderhoud en reparatie uit. Zonder niveau-bron toont de tank geen peil.",
-        "fr": "La vue fournie, les images et les onglets 1 à 7 correspondent à l'état actuel. Chaque vanne de 1 à N a besoin d'une sortie, sinon la mise en marche, la maintenance et la réparation restent arrêtées. Sans source de niveau, le réservoir n'affiche pas de niveau.",
-        "it": "La vista fornita, le immagini e le schede da 1 a 7 corrispondono allo stato attuale. Ogni valvola da 1 a N richiede un'uscita, altrimenti accensione, manutenzione e riparazione restano spente. Senza una sorgente di livello il serbatoio non mostra il livello.",
-        "es": "La vista incluida, las imágenes y las pestañas 1 a 7 corresponden al estado actual. Cada válvula de 1 a N necesita una salida; si no, el encendido, el mantenimiento y la reparación permanecen apagados. Sin fuente de nivel, el depósito no muestra nivel.",
-        "pl": "Dostarczony widok, obrazy i karty 1 do 7 odpowiadają bieżącemu stanowi. Każdy zawór od 1 do N potrzebuje wyjścia, w przeciwnym razie włączenie, konserwacja i naprawa pozostają wyłączone. Bez źródła poziomu zbiornik nie pokazuje poziomu.",
-        "uk": "Наданий вигляд, зображення і вкладки 1–7 відповідають поточному стану. Кожному вентилю від 1 до N потрібен вихід, інакше увімкнення, обслуговування і ремонт лишаються вимкненими. Без джерела рівня бак не показує рівень.",
-        "zh-cn": "随附的视图、图片和管理页 1 至 7 与当前设置一致。从 1 到 N 的每个阀门都需要一个输出，否则开启、维护和修理保持关闭。没有液位来源时，水箱不显示液位。"
-      },
-      "0.2.32": {
-        "en": "After installation the garden pump stays off in VIS (`Anzeigen.gardenPump` = false) when night quiet is disabled.",
-        "de": "Nach der Installation bleibt die Gartenpumpe im VIS ausgeschaltet (`Anzeigen.gardenPump` = false).",
-        "ru": "После установки садовый насос остается выключенным в VIS (`Anzeigen.gardenPump` = false), когда ночная тишина отключена.",
-        "pt": "Após a instalação, a bomba de jardim permanece desligada no VIS (`Anzeigen.gardenPump` = false).",
-        "nl": "Na installatie blijft de tuinpomp uitgeschakeld in VIS (`Anzeigen.gardenPump` = false) als de nachtstilte is uitgeschakeld.",
-        "fr": "Après l'installation, la pompe reste éteinte dans VIS (`Anzeigen.gardenPump` = false) lorsque le silence nocturne est désactivé.",
-        "it": "Dopo l'installazione, la pompa da giardino rimane spenta in VIS (`Anzeigen.gardenPump` = false).",
-        "es": "Tras la instalación, la bomba de jardín permanece apagada en VIS (`Anzeigen.gardenPump` = false) cuando se desactiva Night Quiet.",
-        "pl": "Po zainstalowaniu pompa ogrodowa pozostaje wyłączona w VIS (`Anzeigen.gardenPump` = false), gdy cisza nocna jest wyłączona.",
-        "uk": "Після установки садовий насос залишається вимкненим у VIS (`Anzeigen.gardenPump` = false), коли нічна тиша вимкнена.",
-        "zh-cn": "安装后，当禁用夜间静音功能时，花园泵在 VIS 中将保持关闭状态（`Anzeigen.gardenPump` = false）。"
-      },
-      "0.2.31": {
-        "en": "The supplied view reads the instance smart-watering.0.",
-        "de": "Die mitgelieferte Ansicht lautet Smart-Watering.0.",
-        "ru": "В представленном представлении отображается экземпляр smart-watering.0.",
-        "pt": "A visão fornecida lê a instância smart-watering.0.",
-        "nl": "In de bijgeleverde weergave wordt de instance smart-watering.0 gelezen.",
-        "fr": "La vue fournie indique l'instance smart-watering.0.",
-        "it": "La vista fornita legge l'istanza smart-watering.0.",
-        "es": "La vista proporcionada dice la instancia smart-water.0.",
-        "pl": "Dostarczony widok odczytuje instancję smart-watering.0.",
-        "uk": "Наданий вид зчитує екземпляр smart-watering.0.",
-        "zh-cn": "提供的视图读取实例 smart-watering.0。"
+      "0.3.12": {
+        "en": "Improves tank filling and resumes paused watering with the exact remaining time. Fixes VIS-2 winter pause, night quiet and valve-name synchronization. Expands German and English help.",
+        "de": "Verbessert die Tankbefüllung und setzt pausierte Bewässerung mit der exakten Restzeit fort. Korrigiert Winterpause, Nachtruhe und Ventilnamen in VIS-2. Erweitert die deutsche und englische Hilfe.",
+        "ru": "Улучшено наполнение бака и возобновление полива с точным оставшимся временем. Исправлены зимняя пауза, ночной режим и имена клапанов в VIS-2. Расширена справка на немецком и английском языках.",
+        "pt": "Melhora o enchimento do depósito e retoma a rega pausada com o tempo restante exato. Corrige a pausa de inverno, o descanso noturno e os nomes das válvulas no VIS-2. Amplia a ajuda em alemão e inglês.",
+        "nl": "Verbetert het vullen van de tank en hervat gepauzeerde beregening met de exacte resttijd. Corrigeert winterpauze, nachtrust en klepnamen in VIS-2. Breidt de Duitse en Engelse help uit.",
+        "fr": "Améliore le remplissage du réservoir et reprend l’arrosage en pause avec le temps restant exact. Corrige la pause hivernale, le repos nocturne et les noms des vannes dans VIS-2. Développe l’aide en allemand et en anglais.",
+        "it": "Migliora il riempimento del serbatoio e riprende l’irrigazione in pausa con il tempo residuo esatto. Corregge pausa invernale, riposo notturno e nomi delle valvole in VIS-2. Amplia la guida in tedesco e inglese.",
+        "es": "Mejora el llenado del depósito y reanuda el riego pausado con el tiempo restante exacto. Corrige la pausa invernal, el descanso nocturno y los nombres de las válvulas en VIS-2. Amplía la ayuda en alemán e inglés.",
+        "pl": "Ulepsza napełnianie zbiornika i wznawia wstrzymane nawadnianie z dokładnym pozostałym czasem. Naprawia przerwę zimową, ciszę nocną i nazwy zaworów w VIS-2. Rozszerza pomoc niemiecką i angielską.",
+        "uk": "Покращує наповнення бака та відновлює призупинений полив із точним залишком часу. Виправляє зимову паузу, нічний спокій і назви клапанів у VIS-2. Розширює довідку німецькою та англійською.",
+        "zh-cn": "改进水箱注水，并按精确剩余时间恢复暂停的灌溉。修复 VIS-2 的冬季暂停、夜间静默和阀门名称同步。扩充德语和英语帮助。"
       }
     },
     "desc": {

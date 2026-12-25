@@ -131,6 +131,14 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.12 (2026-12-25)
+
+- Improves tank filling: running valves pause during filling and resume with their exact remaining time in manual and automatic operation.
+- Uses the tank level sensor selected in the instance settings and supports the documented 5/100 percent display without a sensor.
+- Repairs VIS-2 status messages for winter pause and night quiet and synchronizes changed valve names without replacing custom layouts.
+- Expands the German and English help and documentation.
+- Limits `common.news` to the current fully translated release entry.
+
 ### 0.3.11 (2026-12-21)
 
 - Fixes manual activation of `valveN.config.maintenance`, including valve 2: repair mode is no longer reset when the valve has no configured output.
