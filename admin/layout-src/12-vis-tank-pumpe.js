@@ -1029,7 +1029,7 @@
                             common: {
                                 name: 'Tank ' + n + ' Füllstand',
                                 type: 'number',
-                                role: 'value.level',
+                                role: 'value',
                                 read: true,
                                 write: false,
                                 def: 0,
