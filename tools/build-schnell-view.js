@@ -10,7 +10,9 @@ const template = fs.readFileSync(templateFile, 'utf8');
 let replaced = 0;
 const updated = template.replace(/atob\(\\?"([A-Za-z0-9+/=]+)\\?"\)/g, (whole, encoded) => {
 	const decoded = Buffer.from(encoded, 'base64').toString('utf8');
-	if (!decoded.includes('bw-schnell-root')) return whole;
+	if (!decoded.includes('bw-schnell-root')) {
+		return whole;
+	}
 	replaced += 1;
 	return whole.replace(encoded, Buffer.from(source, 'utf8').toString('base64'));
 });

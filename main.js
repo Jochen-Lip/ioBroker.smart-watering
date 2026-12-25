@@ -372,35 +372,43 @@ async function runVentilConfigSync() {
 		adapter.log.warn(`Laufzeitkonfiguration aus Datenpunkten: ${e.message || e}`),
 	);
 
-	await syncConfigToAdapter(adapter, { persistNative: false }).catch(e => adapter.log.warn(`Config-Sync: ${e.message || e}`));
+	await syncConfigToAdapter(adapter, { persistNative: false }).catch(e =>
+		adapter.log.warn(`Config-Sync: ${e.message || e}`),
+	);
 	await syncKanalAnzeigenamen(adapter).catch(e => adapter.log.warn(`Objektnamen: ${e.message || e}`));
 }
 
 async function checkStates() {
 	await adapter.setObjectNotExistsAsync('info.setupError', {
 		type: 'state',
-		common: localizeCommon({
-			name: 'Setup-Fehler',
-			type: 'string',
-			role: 'text',
-			read: true,
-			write: false,
-			def: '',
-		}, 'info.setupError'),
+		common: localizeCommon(
+			{
+				name: 'Setup-Fehler',
+				type: 'string',
+				role: 'text',
+				read: true,
+				write: false,
+				def: '',
+			},
+			'info.setupError',
+		),
 		native: {},
 	});
 	await adapter.setObjectNotExistsAsync('info.startBlocked', {
 		type: 'state',
-		common: localizeCommon({
-			name: 'Start gesperrt',
-			desc: 'true = kein Ventil in der Ventilauswahl → Bewässerungslogik startet nicht',
-			type: 'boolean',
-			role: 'indicator',
-			read: true,
-			write: false,
-			def: false,
-			states: { false: 'frei', true: 'gesperrt – kein Ventil' },
-		}, 'info.startBlocked'),
+		common: localizeCommon(
+			{
+				name: 'Start gesperrt',
+				desc: 'true = kein Ventil in der Ventilauswahl → Bewässerungslogik startet nicht',
+				type: 'boolean',
+				role: 'indicator',
+				read: true,
+				write: false,
+				def: false,
+				states: { false: 'frei', true: 'gesperrt – kein Ventil' },
+			},
+			'info.startBlocked',
+		),
 		native: {},
 	});
 	await adapter.setStateAsync('info.scriptDeployed', false, true);
