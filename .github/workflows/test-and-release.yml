@@ -30,7 +30,8 @@ jobs:
     strategy:
       matrix:
         node-version: [22.x, 24.x, 26.x]
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Intel runners avoid the recurring macOS ARM64 capacity failures.
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
     steps:
       - uses: ioBroker/testing-action-adapter@v1
         with:
