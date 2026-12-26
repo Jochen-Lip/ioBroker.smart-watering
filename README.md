@@ -131,6 +131,11 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.16 (2026-12-26)
+
+- Completes all ioBroker languages for the notification style options.
+- Includes the numeric weather default correction from 0.3.15.
+
 ### 0.3.15 (2026-12-26)
 
 - Removes invalid `def: null` entries from the four numeric weather measurement objects.

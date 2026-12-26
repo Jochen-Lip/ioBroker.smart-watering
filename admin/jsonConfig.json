@@ -655,21 +655,48 @@
 						{
 							"label": {
 								"de": "Kurz",
-								"en": "Short"
+								"en": "Short",
+								"ru": "Коротко",
+								"pt": "Curto",
+								"nl": "Kort",
+								"fr": "Court",
+								"it": "Breve",
+								"es": "Breve",
+								"pl": "Krótko",
+								"uk": "Коротко",
+								"zh-cn": "简短"
 							},
 							"value": "kurz"
 						},
 						{
 							"label": {
 								"de": "Ausführlich",
-								"en": "Detailed"
+								"en": "Detailed",
+								"ru": "Подробно",
+								"pt": "Detalhado",
+								"nl": "Uitgebreid",
+								"fr": "Détaillé",
+								"it": "Dettagliato",
+								"es": "Detallado",
+								"pl": "Szczegółowy",
+								"uk": "Детально",
+								"zh-cn": "详细"
 							},
 							"value": "ausfuehrlich"
 						},
 						{
 							"label": {
 								"de": "Eigene Auswahl",
-								"en": "Custom selection"
+								"en": "Custom selection",
+								"ru": "Пользовательский выбор",
+								"pt": "Seleção personalizada",
+								"nl": "Aangepaste selectie",
+								"fr": "Sélection personnalisée",
+								"it": "Selezione personalizzata",
+								"es": "Selección personalizada",
+								"pl": "Wybór niestandardowy",
+								"uk": "Власний вибір",
+								"zh-cn": "自定义选择"
 							},
 							"value": "auswahl"
 						}

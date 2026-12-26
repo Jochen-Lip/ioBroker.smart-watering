@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.15",
+    "version": "0.3.16",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,18 +19,18 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
-      "0.3.15": {
-        "en": "Removes invalid null defaults from four numeric weather measurement objects. Runtime handling of missing measurements remains unchanged.",
-        "de": "Entfernt ungültige Null-Standardwerte aus vier numerischen Wetter-Messwertobjekten. Die Behandlung fehlender Messwerte bleibt unverändert.",
-        "ru": "Удаляет недопустимые значения null по умолчанию из четырёх числовых объектов погодных измерений. Обработка отсутствующих измерений не изменилась.",
-        "pt": "Remove valores padrão nulos inválidos de quatro objetos numéricos de medições meteorológicas. O tratamento de medições ausentes permanece inalterado.",
-        "nl": "Verwijdert ongeldige null-standaardwaarden uit vier numerieke weermetingobjecten. De verwerking van ontbrekende metingen blijft ongewijzigd.",
-        "fr": "Supprime les valeurs par défaut nulles non valides de quatre objets numériques de mesures météorologiques. Le traitement des mesures manquantes reste inchangé.",
-        "it": "Rimuove i valori predefiniti null non validi da quattro oggetti numerici di misurazione meteorologica. La gestione delle misurazioni mancanti resta invariata.",
-        "es": "Elimina los valores predeterminados nulos no válidos de cuatro objetos numéricos de mediciones meteorológicas. El tratamiento de las mediciones ausentes permanece sin cambios.",
-        "pl": "Usuwa nieprawidłowe domyślne wartości null z czterech liczbowych obiektów pomiarów pogodowych. Obsługa brakujących pomiarów pozostaje bez zmian.",
-        "uk": "Вилучає недійсні стандартні значення null із чотирьох числових об’єктів погодних вимірювань. Обробка відсутніх вимірювань залишається незмінною.",
-        "zh-cn": "移除四个数值型天气测量对象中无效的 null 默认值。缺失测量值的处理方式保持不变。"
+      "0.3.16": {
+        "en": "Completes translations for notification style options and removes invalid null defaults from numeric weather measurement objects.",
+        "de": "Vervollständigt die Übersetzungen der Benachrichtigungsstile und entfernt ungültige Null-Standardwerte aus numerischen Wetter-Messwertobjekten.",
+        "ru": "Дополняет переводы стилей уведомлений и удаляет недопустимые значения null из числовых объектов погодных измерений.",
+        "pt": "Completa as traduções dos estilos de notificação e remove valores nulos inválidos dos objetos numéricos de medições meteorológicas.",
+        "nl": "Voltooit de vertalingen van meldingsstijlen en verwijdert ongeldige null-waarden uit numerieke weermetingobjecten.",
+        "fr": "Complète les traductions des styles de notification et supprime les valeurs nulles non valides des objets numériques de mesures météorologiques.",
+        "it": "Completa le traduzioni degli stili di notifica e rimuove i valori null non validi dagli oggetti numerici di misurazione meteorologica.",
+        "es": "Completa las traducciones de los estilos de notificación y elimina los valores nulos no válidos de los objetos numéricos de mediciones meteorológicas.",
+        "pl": "Uzupełnia tłumaczenia stylów powiadomień i usuwa nieprawidłowe wartości null z liczbowych obiektów pomiarów pogodowych.",
+        "uk": "Доповнює переклади стилів сповіщень і вилучає недійсні значення null із числових об’єктів погодних вимірювань.",
+        "zh-cn": "补全通知样式的翻译，并移除数值型天气测量对象中无效的 null 默认值。"
       }
     },
     "desc": {
