@@ -12627,35 +12627,6 @@
             } catch (eSave) {}
         }
 
-        function applyHolidayAdapterSettings(socket, source, land) {
-            var inst = currentInstance();
-            if (!socket || !inst) {
-                return;
-            }
-            getObjectViaAdmin(socket, 'system.adapter.' + inst, function (objErr, obj) {
-                if (objErr || !obj) {
-                    return;
-                }
-                obj.native = obj.native || {};
-                obj.common = obj.common || {};
-                obj.common.enabled = true;
-                if (source === 'feiertage') {
-                    var on = {};
-                    BW_FEIERTAG_ALLE.forEach(function (key) { on[key] = true; });
-                    (BW_FEIERTAG_EXTRA[land] || []).forEach(function (key) { on[key] = true; });
-                    BW_FEIERTAG_KEYS.forEach(function (key) {
-                        obj.native['enable_' + key] = !!on[key];
-                    });
-                } else {
-                    obj.native.country = countryEl.value || '';
-                    obj.native.state = stateEl.value || '';
-                    obj.native.region = regionEl.value || '';
-                    obj.native.typePublic = true;
-                }
-                setObjectViaAdmin(socket, 'system.adapter.' + inst, obj, function () {});
-            });
-        }
-
         dialog.querySelector('#bw-ft-ok').addEventListener('click', function () {
             if (finished) {
                 return;
@@ -12691,7 +12662,6 @@
                         return;
                     }
                     rememberFeiertagChoice(source, land);
-                    applyHolidayAdapterSettings(socket, source, land);
                     finished = true;
                     closeTab2FeiertagModal(hostDoc);
                     if (typeof callback === 'function') {

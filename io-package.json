@@ -102,6 +102,7 @@
     "javascriptInstance": "javascript.0",
     "autoInstallJavascript": false,
     "autoEnableScript": true,
+    "hardwareSimulation": true,
     "overwriteScript": true,
     "preferBuiltinEngine": true,
     "schleifeAktiv": false,
@@ -366,17 +367,6 @@
         "name": {
           "en": "Notifications",
           "de": "Nachrichten"
-        }
-      },
-      "native": {}
-    },
-    {
-      "_id": "Test",
-      "type": "channel",
-      "common": {
-        "name": {
-          "en": "Test",
-          "de": "Test (Hardware-Simulation)"
         }
       },
       "native": {}

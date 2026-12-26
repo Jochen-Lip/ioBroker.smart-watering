@@ -78,6 +78,23 @@
 					"xl": 12,
 					"default": false
 				},
+				"hardwareSimulation": {
+					"type": "checkbox",
+					"label": {
+						"de": "Test-Datenpunkte (Hardware-Simulation)",
+						"en": "Test states (hardware simulation)"
+					},
+					"help": {
+						"de": "Optionale Test-Datenpunkte anlegen. Für den normalen Betrieb nicht erforderlich.",
+						"en": "Create optional test states. Not required for normal operation."
+					},
+					"default": true,
+					"xs": 12,
+					"sm": 12,
+					"md": 12,
+					"lg": 12,
+					"xl": 12
+				},
 				"events": {
 					"type": "table",
 					"xs": 12,
@@ -636,15 +653,24 @@
 							"value": "normal"
 						},
 						{
-							"label": "Kurz",
+							"label": {
+								"de": "Kurz",
+								"en": "Short"
+							},
 							"value": "kurz"
 						},
 						{
-							"label": "Ausführlich",
+							"label": {
+								"de": "Ausführlich",
+								"en": "Detailed"
+							},
 							"value": "ausfuehrlich"
 						},
 						{
-							"label": "Eigene Auswahl",
+							"label": {
+								"de": "Eigene Auswahl",
+								"en": "Custom selection"
+							},
 							"value": "auswahl"
 						}
 					],

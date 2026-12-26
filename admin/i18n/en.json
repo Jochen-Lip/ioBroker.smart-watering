@@ -15,7 +15,7 @@
   "pump_control": "Pump control",
   "the_pencil_opens_the_extra_conditions_thresholds": "The pencil opens the extra conditions. Thresholds, analog switch, flow and timer control the pump.",
   "messages": "Messages",
-  "the_message_names_the_next_start_and_the_valve_t": "The message names the next start and the valve that is currently active. Locked valves and unmet parameters are noted. Email subject: Bewässerung.",
+  "the_message_names_the_next_start_and_the_valve_t": "The message names the next start and the valve that is currently active. Locked valves and unmet parameters are noted. Email subject: Watering.",
   "whatsapp": "WhatsApp",
   "whatsapp_adapter": "WhatsApp adapter",
   "telegram": "Telegram",

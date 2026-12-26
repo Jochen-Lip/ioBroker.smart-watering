@@ -381,17 +381,6 @@
                     if (!used && sys) {
                         used = usePair(parseNum(sys.latitude), parseNum(sys.longitude), 'Systemeinstellungen');
                     }
-                    if (!used && jsObj && sys) {
-                        var lat = parseNum(sys.latitude);
-                        var lon = parseNum(sys.longitude);
-                        if (!isNaN(lat) && !isNaN(lon)) {
-                            jsObj.native = jsObj.native || {};
-                            jsObj.native.latitude = lat;
-                            jsObj.native.longitude = lon;
-                            sock.emit('setObject', 'system.adapter.javascript.0', jsObj, function () {});
-                            usePair(lat, lon, 'Systemeinstellungen, im JavaScript-Adapter übernommen');
-                        }
-                    }
                     paintCoords();
                 });
             });
