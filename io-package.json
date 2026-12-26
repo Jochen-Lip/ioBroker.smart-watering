@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.14",
+    "version": "0.3.15",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,18 +19,18 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
-      "0.3.14": {
-        "en": "Fixes schedule synchronization after saving or restarting: newer Admin settings take precedence over stale states, while later VIS changes remain preserved.",
-        "de": "Korrigiert die Synchronisation der Schaltzeiten nach Speichern oder Neustart: Neuere Admin-Einstellungen haben Vorrang vor veralteten Datenpunkten, spätere VIS-Änderungen bleiben erhalten.",
-        "ru": "Исправлена синхронизация расписаний после сохранения или перезапуска: новые настройки Admin имеют приоритет над устаревшими состояниями, а последующие изменения VIS сохраняются.",
-        "pt": "Corrige a sincronização dos horários após guardar ou reiniciar: as definições mais recentes do Admin prevalecem sobre estados desatualizados e as alterações posteriores no VIS são preservadas.",
-        "nl": "Corrigeert de synchronisatie van schakeltijden na opslaan of herstarten: nieuwere Admin-instellingen gaan voor op verouderde statussen en latere VIS-wijzigingen blijven behouden.",
-        "fr": "Corrige la synchronisation des horaires après enregistrement ou redémarrage : les réglages Admin plus récents priment sur les états obsolètes et les modifications VIS ultérieures sont conservées.",
-        "it": "Corregge la sincronizzazione degli orari dopo il salvataggio o il riavvio: le impostazioni Admin più recenti prevalgono sugli stati obsoleti e le successive modifiche VIS vengono mantenute.",
-        "es": "Corrige la sincronización de horarios tras guardar o reiniciar: los ajustes más recientes de Admin prevalecen sobre los estados obsoletos y se conservan los cambios posteriores de VIS.",
-        "pl": "Naprawia synchronizację harmonogramów po zapisaniu lub ponownym uruchomieniu: nowsze ustawienia Admin mają pierwszeństwo przed nieaktualnymi stanami, a późniejsze zmiany VIS są zachowywane.",
-        "uk": "Виправлено синхронізацію розкладів після збереження або перезапуску: новіші налаштування Admin мають пріоритет над застарілими станами, а пізніші зміни VIS зберігаються.",
-        "zh-cn": "修复保存或重启后的计划同步：较新的 Admin 设置优先于过期状态，同时保留之后的 VIS 更改。"
+      "0.3.15": {
+        "en": "Removes invalid null defaults from four numeric weather measurement objects. Runtime handling of missing measurements remains unchanged.",
+        "de": "Entfernt ungültige Null-Standardwerte aus vier numerischen Wetter-Messwertobjekten. Die Behandlung fehlender Messwerte bleibt unverändert.",
+        "ru": "Удаляет недопустимые значения null по умолчанию из четырёх числовых объектов погодных измерений. Обработка отсутствующих измерений не изменилась.",
+        "pt": "Remove valores padrão nulos inválidos de quatro objetos numéricos de medições meteorológicas. O tratamento de medições ausentes permanece inalterado.",
+        "nl": "Verwijdert ongeldige null-standaardwaarden uit vier numerieke weermetingobjecten. De verwerking van ontbrekende metingen blijft ongewijzigd.",
+        "fr": "Supprime les valeurs par défaut nulles non valides de quatre objets numériques de mesures météorologiques. Le traitement des mesures manquantes reste inchangé.",
+        "it": "Rimuove i valori predefiniti null non validi da quattro oggetti numerici di misurazione meteorologica. La gestione delle misurazioni mancanti resta invariata.",
+        "es": "Elimina los valores predeterminados nulos no válidos de cuatro objetos numéricos de mediciones meteorológicas. El tratamiento de las mediciones ausentes permanece sin cambios.",
+        "pl": "Usuwa nieprawidłowe domyślne wartości null z czterech liczbowych obiektów pomiarów pogodowych. Obsługa brakujących pomiarów pozostaje bez zmian.",
+        "uk": "Вилучає недійсні стандартні значення null із чотирьох числових об’єктів погодних вимірювань. Обробка відсутніх вимірювань залишається незмінною.",
+        "zh-cn": "移除四个数值型天气测量对象中无效的 null 默认值。缺失测量值的处理方式保持不变。"
       }
     },
     "desc": {
