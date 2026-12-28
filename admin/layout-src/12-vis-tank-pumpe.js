@@ -943,24 +943,24 @@
     }
 
     var TANK_OBJ_FELDER = [
-        { key: 'active', type: 'boolean', def: false, name: 'Tank aktiv' },
+        { key: 'active', type: 'boolean', def: false, name: 'Tank active' },
         { key: 'name', type: 'string', def: '', name: 'Name' },
-        { key: 'displayObjectId', type: 'string', def: '', name: 'Objekt-ID des Füllstands' },
-        { key: 'image', type: 'string', def: '', name: 'Bild in der Vis' },
-        { key: 'imageWithLevel', type: 'boolean', def: false, name: 'Wasserpegel über dem Bild' },
-        { key: 'displayActive', type: 'boolean', def: false, name: 'Darstellung aktiv' },
-        { key: 'waterActive', type: 'boolean', def: false, name: 'Schwellen nutzen' },
-        { key: 'waterType', type: 'string', def: 'tank', name: 'Quelle' },
-        { key: 'waterLower', type: 'number', def: 20, name: 'Unterer Wert' },
-        { key: 'waterUpper', type: 'number', def: 90, name: 'Oberer Wert' },
-        { key: 'waterComparison', type: 'boolean', def: false, name: 'Schwelle invertieren' },
-        { key: 'waterDelay', type: 'number', def: 0, name: 'Verzögerung Ein' },
-        { key: 'waterDelayOff', type: 'number', def: 0, name: 'Verzögerung Aus' },
-        { key: 'controlPump', type: 'boolean', def: false, name: 'Pumpe steuern' },
-        { key: 'pumps', type: 'string', def: '', name: 'Gebundene Pumpen' },
-        { key: 'pumpOutput', type: 'string', def: '', name: 'Pumpenausgang' },
-        { key: 'inverted', type: 'boolean', def: false, name: 'Ein/Aus invertieren' },
-        { key: 'pauseLoop', type: 'boolean', def: true, name: 'Schleife pausieren, bis die Befüllung stoppt' }
+        { key: 'displayObjectId', type: 'string', def: '', name: 'Level object ID' },
+        { key: 'image', type: 'string', def: '', name: 'VIS image' },
+        { key: 'imageWithLevel', type: 'boolean', def: false, name: 'Water level above image' },
+        { key: 'displayActive', type: 'boolean', def: false, name: 'Display active' },
+        { key: 'waterActive', type: 'boolean', def: false, name: 'Use thresholds' },
+        { key: 'waterType', type: 'string', def: 'tank', name: 'Source' },
+        { key: 'waterLower', type: 'number', def: 20, name: 'Lower value' },
+        { key: 'waterUpper', type: 'number', def: 90, name: 'Upper value' },
+        { key: 'waterComparison', type: 'boolean', def: false, name: 'Invert threshold' },
+        { key: 'waterDelay', type: 'number', def: 0, name: 'Switch-on delay' },
+        { key: 'waterDelayOff', type: 'number', def: 0, name: 'Switch-off delay' },
+        { key: 'controlPump', type: 'boolean', def: false, name: 'Control pump' },
+        { key: 'pumps', type: 'string', def: '', name: 'Linked pumps' },
+        { key: 'pumpOutput', type: 'string', def: '', name: 'Pump output' },
+        { key: 'inverted', type: 'boolean', def: false, name: 'Invert on/off' },
+        { key: 'pauseLoop', type: 'boolean', def: true, name: 'Pause loop until filling stops' }
     ];
     var bwTankObjReady = {};
 
@@ -1027,7 +1027,7 @@
                             id: anzeigen + '.level',
                             val: 0,
                             common: {
-                                name: 'Tank ' + n + ' Füllstand',
+                                name: 'Tank ' + n + ' Level',
                                 type: 'number',
                                 role: 'value',
                                 read: true,
@@ -1042,7 +1042,7 @@
                             id: anzeigen + '.imageEmpty',
                             val: standardLeer,
                             common: {
-                                name: 'Tank ' + n + ' Bild leer',
+                                name: 'Tank ' + n + ' Empty Image',
                                 type: 'string',
                                 role: 'text.url',
                                 read: true,
@@ -1054,7 +1054,7 @@
                             id: anzeigen + '.imageFull',
                             val: standardVoll,
                             common: {
-                                name: 'Tank ' + n + ' Bild voll',
+                                name: 'Tank ' + n + ' Full Image',
                                 type: 'string',
                                 role: 'text.url',
                                 read: true,
@@ -1066,7 +1066,7 @@
                             id: anzeigen + '.imageClip',
                             val: 100,
                             common: {
-                                name: 'Tank ' + n + ' Bildschnitt',
+                                name: 'Tank ' + n + ' Image Clip',
                                 type: 'number',
                                 role: 'value',
                                 read: true,
@@ -1559,7 +1559,7 @@
                 g_last_change: false,
                 is_comma: false,
                 factor: '1',
-                name: 'Tank ' + nr + ' Pegelanzeige',
+                name: 'Tank ' + nr + ' Level Display',
                 html_append_singular: '%',
                 html_append_plural: '%',
                 digits: '0',
@@ -1683,7 +1683,7 @@
                 reverse: true,
                 mui: false,
                 border: '0px solid transparent',
-                name: 'Tank ' + nr + ' Wasserstand',
+                name: 'Tank ' + nr + ' Water Level',
                 bwTankWasser: String(nr),
                 locked: false,
                 bindings: []
@@ -2093,7 +2093,7 @@
             var socket = panel._bwTankSocket || findAdminSocket(panel.ownerDocument);
             if (!socket) {
                 if (status) {
-                    status.textContent = 'Keine Admin-Verbindung';
+                    status.textContent = 'No admin connection';
                 }
                 ende(false);
                 return;
@@ -2529,7 +2529,7 @@
         getAdminSocketAsync(doc, function (err, socket) {
             if (err || !socket) {
                 var status = panel.querySelector('[data-bw-tank-status="1"]');
-                if (status) status.textContent = 'Keine Admin-Verbindung';
+                if (status) status.textContent = 'No admin connection';
                 return;
             }
             panel._bwTankSocket = socket;

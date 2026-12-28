@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Astro-Einstellung</title>
+<title>Astro settings</title>
 <style>
     html, body {
         margin: 0;
@@ -90,43 +90,69 @@
 </head>
 <body>
 <div id="root">
-    <div class="bw-head">Astro-Einstellung</div>
+    <div class="bw-head" id="bw-title">Astro settings</div>
     <div class="bw-body">
         <div>
-            <label for="bw-typ">Ereignis</label>
+            <label for="bw-typ" id="bw-event-label">Event</label>
             <select id="bw-typ"></select>
         </div>
         <div>
-            <label for="bw-offset">Versatz in Minuten</label>
+            <label for="bw-offset" id="bw-offset-label">Offset in minutes</label>
             <input id="bw-offset" type="number" min="-180" max="180" step="1" value="0">
-            <div class="bw-hint">0 ist der Zeitpunkt selbst. Plus liegt danach, minus davor.</div>
+            <div class="bw-hint" id="bw-offset-hint">0 is the event itself. Positive values are later, negative values earlier.</div>
         </div>
-        <div id="bw-koord" class="bw-koord">Koordinaten werden gelesen …</div>
+        <div id="bw-koord" class="bw-koord">Reading coordinates …</div>
         <div>
-            <div class="bw-hint">Nächste Schaltzeit</div>
+            <div class="bw-hint" id="bw-next-label">Next switching time</div>
             <div class="bw-preview" id="bw-preview">—</div>
         </div>
     </div>
     <div class="bw-actions">
-        <button type="button" id="btn-cancel">Abbrechen</button>
-        <button type="button" id="btn-ok">Übernehmen</button>
+        <button type="button" id="btn-cancel">Cancel</button>
+        <button type="button" id="btn-ok">Apply</button>
     </div>
 </div>
 <script>
 (function () {
     var MSG = 'bw-tab2-astro-settings';
+    var initialParams = new URLSearchParams(window.location.search);
+    var language = (initialParams.get('lang') || navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
+    var TEXT = {
+        en: {
+            title: 'Astro settings', event: 'Event', offset: 'Offset in minutes',
+            offsetHint: '0 is the event itself. Positive values are later, negative values earlier.',
+            reading: 'Reading coordinates …', next: 'Next switching time', cancel: 'Cancel', apply: 'Apply',
+            missing: 'No coordinates. Enter latitude and longitude in System settings. The JavaScript adapter is only needed if no coordinates are configured there.',
+            unavailable: 'not calculable', connection: 'No admin connection. Coordinates are configured in System settings.',
+            javascript: 'JavaScript adapter', system: 'System settings',
+            sunrise: 'Sunrise', sunriseEnd: 'Sunrise end', sunset: 'Sunset', sunsetStart: 'Sunset start',
+            dawn: 'Dawn', dusk: 'Dusk', goldenHour: 'Golden hour (evening)', goldenHourEnd: 'Golden hour (morning)',
+            solarNoon: 'Solar noon', night: 'Night start', nightEnd: 'Night end'
+        },
+        de: {
+            title: 'Astro-Einstellung', event: 'Ereignis', offset: 'Versatz in Minuten',
+            offsetHint: '0 ist der Zeitpunkt selbst. Plus liegt danach, minus davor.',
+            reading: 'Koordinaten werden gelesen …', next: 'Nächste Schaltzeit', cancel: 'Abbrechen', apply: 'Übernehmen',
+            missing: 'Keine Koordinaten. Unter Systemeinstellungen Breiten- und Längengrad eintragen. Der JavaScript-Adapter ist nur nötig, wenn dort nichts steht.',
+            unavailable: 'nicht berechenbar', connection: 'Keine Verbindung zum Admin. Koordinaten stehen unter Systemeinstellungen.',
+            javascript: 'JavaScript-Adapter', system: 'Systemeinstellungen',
+            sunrise: 'Sonnenaufgang', sunriseEnd: 'Sonnenaufgang Ende', sunset: 'Sonnenuntergang', sunsetStart: 'Sonnenuntergang Beginn',
+            dawn: 'Morgendämmerung', dusk: 'Abenddämmerung', goldenHour: 'Goldene Stunde (Abend)', goldenHourEnd: 'Goldene Stunde (Morgen)',
+            solarNoon: 'Sonnenhöchststand', night: 'Nachtbeginn', nightEnd: 'Nachtende'
+        }
+    };
+    function t(key) { return TEXT[language][key] || TEXT.en[key]; }
+    document.documentElement.lang = language;
+    document.title = t('title');
+    [['bw-title', 'title'], ['bw-event-label', 'event'], ['bw-offset-label', 'offset'],
+        ['bw-offset-hint', 'offsetHint'], ['bw-koord', 'reading'], ['bw-next-label', 'next'],
+        ['btn-cancel', 'cancel'], ['btn-ok', 'apply']].forEach(function (entry) {
+        document.getElementById(entry[0]).textContent = t(entry[1]);
+    });
     var TYPES = [
-        { id: 'sunrise', label: 'Sonnenaufgang' },
-        { id: 'sunriseEnd', label: 'Sonnenaufgang Ende' },
-        { id: 'sunset', label: 'Sonnenuntergang' },
-        { id: 'sunsetStart', label: 'Sonnenuntergang Beginn' },
-        { id: 'dawn', label: 'Morgendämmerung' },
-        { id: 'dusk', label: 'Abenddämmerung' },
-        { id: 'goldenHour', label: 'Goldene Stunde (Abend)' },
-        { id: 'goldenHourEnd', label: 'Goldene Stunde (Morgen)' },
-        { id: 'solarNoon', label: 'Sonnenhöchststand' },
-        { id: 'night', label: 'Nachtbeginn' },
-        { id: 'nightEnd', label: 'Nachtende' }
+        { id: 'sunrise' }, { id: 'sunriseEnd' }, { id: 'sunset' }, { id: 'sunsetStart' },
+        { id: 'dawn' }, { id: 'dusk' }, { id: 'goldenHour' }, { id: 'goldenHourEnd' },
+        { id: 'solarNoon' }, { id: 'night' }, { id: 'nightEnd' }
     ];
     var koord = null;
     var typEl = document.getElementById('bw-typ');
@@ -137,7 +163,7 @@
     TYPES.forEach(function (item) {
         var opt = document.createElement('option');
         opt.value = item.id;
-        opt.textContent = item.label;
+        opt.textContent = t(item.id);
         typEl.appendChild(opt);
     });
 
@@ -245,16 +271,16 @@
     function paintCoords() {
         if (!koord) {
             koordEl.className = 'bw-koord is-missing';
-            koordEl.textContent = 'Keine Koordinaten. Unter Systemeinstellungen Breiten- und Längengrad eintragen. Der JavaScript-Adapter ist nur nötig, wenn dort nichts steht.';
+            koordEl.textContent = t('missing');
             previewEl.textContent = '—';
             return;
         }
         koordEl.className = 'bw-koord';
-        koordEl.textContent = koord.lat.toFixed(4) + '° N, ' + koord.lon.toFixed(4) + '° O · ' + koord.quelle;
+        koordEl.textContent = koord.lat.toFixed(4) + '°, ' + koord.lon.toFixed(4) + '° · ' + koord.quelle;
         var offset = clampOffset(offsetEl.value);
         var when = nextSchaltzeit(typEl.value, offset);
         if (!when) {
-            previewEl.textContent = 'nicht berechenbar';
+            previewEl.textContent = t('unavailable');
             return;
         }
         previewEl.textContent = formatNaechste(when);
@@ -359,7 +385,7 @@
         connect(function (sock) {
             if (!sock) {
                 koordEl.className = 'bw-koord is-missing';
-                koordEl.textContent = 'Keine Verbindung zum Admin. Koordinaten stehen unter Systemeinstellungen.';
+                koordEl.textContent = t('connection');
                 return;
             }
             function asObject(err, obj) {
@@ -376,10 +402,10 @@
                     var sys = sysObj && sysObj.common ? sysObj.common : null;
                     var used = false;
                     if (js) {
-                        used = usePair(parseNum(js.latitude), parseNum(js.longitude), 'JavaScript-Adapter');
+                        used = usePair(parseNum(js.latitude), parseNum(js.longitude), t('javascript'));
                     }
                     if (!used && sys) {
-                        used = usePair(parseNum(sys.latitude), parseNum(sys.longitude), 'Systemeinstellungen');
+                        used = usePair(parseNum(sys.latitude), parseNum(sys.longitude), t('system'));
                     }
                     paintCoords();
                 });

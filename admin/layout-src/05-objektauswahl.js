@@ -318,14 +318,14 @@
                     p.then(function () {
                         finish(null);
                     }).catch(function (err) {
-                        finish(adminErrMsg(err) || 'setState fehlgeschlagen');
+                        finish(adminErrMsg(err) || 'setState failed');
                     });
                     return;
                 }
                 finish(null);
                 return;
             } catch (e) {
-                finish(adminErrMsg(e) || 'setState fehlgeschlagen');
+                finish(adminErrMsg(e) || 'setState failed');
                 return;
             }
         }
@@ -347,12 +347,12 @@
                     p.then(function (obj) {
                         done(null, obj);
                     }).catch(function (err) {
-                        done(adminErrMsg(err) || 'getObject fehlgeschlagen', null);
+                        done(adminErrMsg(err) || 'getObject failed', null);
                     });
                     return;
                 }
             } catch (e) {
-                done(adminErrMsg(e) || 'getObject fehlgeschlagen', null);
+                done(adminErrMsg(e) || 'getObject failed', null);
                 return;
             }
         }
@@ -377,12 +377,12 @@
                     p.then(function () {
                         done(null);
                     }).catch(function (err) {
-                        done(adminErrMsg(err) || 'setObject fehlgeschlagen');
+                        done(adminErrMsg(err) || 'setObject failed');
                     });
                     return;
                 }
             } catch (e) {
-                done(adminErrMsg(e) || 'setObject fehlgeschlagen');
+                done(adminErrMsg(e) || 'setObject failed');
                 return;
             }
         }

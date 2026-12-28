@@ -156,7 +156,7 @@
             setObjectViaAdmin(socket, id, {
                 type: 'state',
                 common: {
-                    name: 'Ventil ' + nr + ' Reparatur',
+                    name: 'Valve ' + nr + ' Repair',
                     type: 'boolean',
                     role: 'switch',
                     read: true,
@@ -364,7 +364,7 @@
             setObjectViaAdmin(socket, id, {
                 type: 'state',
                 common: {
-                    name: 'Ventil ' + nr + ' Spülbetrieb',
+                    name: 'Valve ' + nr + ' Flush Mode',
                     type: 'boolean',
                     role: 'switch',
                     read: true,
@@ -621,7 +621,7 @@
             setObjectViaAdmin(socket, id, {
                 type: 'state',
                 common: {
-                    name: 'Ventil ' + nr + ' Parallelbetrieb',
+                    name: 'Valve ' + nr + ' Parallel Operation',
                     type: 'boolean',
                     role: 'switch',
                     read: true,
@@ -750,7 +750,7 @@
             setObjectViaAdmin(socket, id, {
                 type: 'state',
                 common: {
-                    name: 'Ventil ' + nr + ' Parallel-Ventile',
+                    name: 'Valve ' + nr + ' Parallel Valves',
                     type: 'string',
                     role: 'text',
                     read: true,

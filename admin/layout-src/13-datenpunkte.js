@@ -1137,7 +1137,7 @@ function dedupeSprinkleNames(table) {
     function adapterSendTo(socket, command, payload) {
         return new Promise(function (resolve, reject) {
             if (!socket) {
-                reject(new Error('Keine Socket-Verbindung'));
+                reject(new Error('No socket connection'));
                 return;
             }
             function finish(result) {

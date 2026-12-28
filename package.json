@@ -1,6 +1,6 @@
 {
   "name": "iobroker.smart-watering",
-  "version": "0.3.16",
+  "version": "0.3.17",
   "description": "smart-watering for ioBroker: loop mode, weather data, tank control. The number of valves follows the setup.",
   "author": {
     "name": "Jochen-Lip",
@@ -63,7 +63,7 @@
     "io-package.json",
     "LICENSE",
     "main.js",
-    "docs/"
+    "doc/"
   ],
   "scripts": {
     "prebuild": "echo skip clean",

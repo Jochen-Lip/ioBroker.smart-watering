@@ -787,12 +787,12 @@
                     reject(msg);
                 }
                 raw.on('connect_error', function (err) {
-                    fail(adminErrMsg(err) || 'Socket-Verbindung fehlgeschlagen');
+                    fail(adminErrMsg(err) || 'Socket connection failed');
                 });
                 raw.on('connect', function () {
                     raw.emit('authenticate', function (ok) {
                         if (!ok) {
-                            fail('Socket-Authentifizierung fehlgeschlagen');
+                            fail('Socket authentication failed');
                             return;
                         }
                         if (connectTimer) {
@@ -803,7 +803,7 @@
                     });
                 });
                 connectTimer = window.setTimeout(function () {
-                    fail('Socket-Verbindung Zeitüberschreitung');
+                    fail('Socket connection timeout');
                 }, 20000);
             }, failPromise);
         });

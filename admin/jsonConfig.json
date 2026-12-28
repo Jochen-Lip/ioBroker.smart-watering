@@ -466,7 +466,7 @@
 					"type": "staticText",
 					"text": {
 						"de": "Die Nachricht nennt den nächsten Start und das Ventil, das gerade angesteuert wird. Gesperrte Ventile und nicht erfüllte Parameter werden vermerkt. E-Mail-Betreff: Bewässerung.",
-						"en": "The message names the next start and the valve that is currently active. Locked valves and unmet parameters are noted. Email subject: Bewässerung."
+						"en": "The message names the next start and the valve that is currently active. Locked valves and unmet parameters are noted. Email subject: Watering."
 					},
 					"sm": 12,
 					"xs": 12,

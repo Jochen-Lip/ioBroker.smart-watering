@@ -2009,12 +2009,12 @@
                     pending.then(function (obj) {
                         done(null, (obj && obj.native) || {});
                     }).catch(function (err) {
-                        done(adminErrMsg(err) || 'getObject fehlgeschlagen', null);
+                        done(adminErrMsg(err) || 'getObject failed', null);
                     });
                     return;
                 }
             } catch (e) {
-                done(adminErrMsg(e) || 'getObject fehlgeschlagen', null);
+                done(adminErrMsg(e) || 'getObject failed', null);
                 return;
             }
         }

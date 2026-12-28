@@ -90,12 +90,12 @@
                     p.then(function (state) {
                         done(null, state);
                     }).catch(function (err) {
-                        done(adminErrMsg(err) || 'getState fehlgeschlagen', null);
+                        done(adminErrMsg(err) || 'getState failed', null);
                     });
                     return;
                 }
             } catch (e) {
-                done(adminErrMsg(e) || 'getState fehlgeschlagen', null);
+                done(adminErrMsg(e) || 'getState failed', null);
                 return;
             }
         }

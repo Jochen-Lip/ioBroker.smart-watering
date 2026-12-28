@@ -131,6 +131,13 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### 0.3.17 (2026-12-28)
+
+- Corrects German channel labels and the garden pump status default while preserving custom valve and pump names.
+- Uses English-first admin object names and error messages, with German localization for the Astro dialog.
+- Creates and migrates VIS-2 bindings for every adapter instance number without changing custom layouts.
+- Moves the documentation to the required `doc/` directory.
+
 ### 0.3.16 (2026-12-26)
 
 - Completes all ioBroker languages for the notification style options.

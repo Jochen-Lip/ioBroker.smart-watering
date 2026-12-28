@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.16",
+    "version": "0.3.17",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.17": {
+        "en": "Corrects multilingual channel names and object defaults, localizes admin texts, supports VIS bindings for every instance number, and moves documentation to doc/.",
+        "de": "Korrigiert mehrsprachige Kanalnamen und Objekt-Standardwerte, lokalisiert Admin-Texte, unterstützt VIS-Bindungen für jede Instanznummer und verschiebt die Dokumentation nach doc/.",
+        "ru": "Исправляет многоязычные имена каналов и значения объектов по умолчанию, локализует тексты администратора, поддерживает привязки VIS для любого номера экземпляра и перемещает документацию в doc/.",
+        "pt": "Corrige nomes multilíngues de canais e valores padrão de objetos, localiza textos administrativos, suporta ligações VIS para qualquer número de instância e move a documentação para doc/.",
+        "nl": "Corrigeert meertalige kanaalnamen en standaardobjectwaarden, lokaliseert beheerteksten, ondersteunt VIS-koppelingen voor elk instantienummer en verplaatst documentatie naar doc/.",
+        "fr": "Corrige les noms multilingues des canaux et les valeurs par défaut des objets, localise les textes d’administration, prend en charge les liaisons VIS pour chaque numéro d’instance et déplace la documentation vers doc/.",
+        "it": "Corregge i nomi multilingue dei canali e i valori predefiniti degli oggetti, localizza i testi amministrativi, supporta i collegamenti VIS per ogni numero di istanza e sposta la documentazione in doc/.",
+        "es": "Corrige nombres multilingües de canales y valores predeterminados de objetos, localiza textos administrativos, admite enlaces VIS para cualquier número de instancia y mueve la documentación a doc/.",
+        "pl": "Poprawia wielojęzyczne nazwy kanałów i domyślne wartości obiektów, lokalizuje teksty administracyjne, obsługuje powiązania VIS dla każdego numeru instancji i przenosi dokumentację do doc/.",
+        "uk": "Виправляє багатомовні назви каналів і стандартні значення об’єктів, локалізує тексти адміністратора, підтримує прив’язки VIS для будь-якого номера екземпляра та переміщує документацію до doc/.",
+        "zh-cn": "修正多语言通道名称和对象默认值，本地化管理员文本，支持所有实例编号的 VIS 绑定，并将文档移至 doc/。"
+      },
       "0.3.16": {
         "en": "Completes translations for notification style options and removes invalid null defaults from numeric weather measurement objects.",
         "de": "Vervollständigt die Übersetzungen der Benachrichtigungsstile und entfernt ungültige Null-Standardwerte aus numerischen Wetter-Messwertobjekten.",
@@ -93,8 +106,8 @@
       }
     },
     "docs": {
-      "en": "docs/en/README.md",
-      "de": "docs/de/README.md"
+      "en": "doc/en/README.md",
+      "de": "doc/de/README.md"
     },
     "messagebox": true
   },
