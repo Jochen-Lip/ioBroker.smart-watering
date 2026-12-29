@@ -1,0 +1,3 @@
+# Historical working copies are kept locally, never shipped in the adapter package.
+admin/tab-layout-inject-[0-9]*.html
+lib/*.bak*.js

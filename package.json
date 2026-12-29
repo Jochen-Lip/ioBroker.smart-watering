@@ -55,10 +55,10 @@
   },
   "main": "main.js",
   "files": [
-    "admin{,/!(src)/**}/!(tsconfig|tsconfig.*|.eslintrc).{json,json5}",
-    "admin{,/!(src)/**}/*.{html,css,png,svg,jpg,jpeg,gif,js}",
+    "admin{,/!(src)/**}/!(tsconfig|tsconfig.*|.eslintrc|tab-layout-inject-[0-9]*).{json,json5}",
+    "admin{,/!(src)/**}/!(tab-layout-inject-[0-9]*).{html,css,png,svg,jpg,jpeg,gif,js}",
     "admin/build/",
-    "lib/",
+    "lib/!(*.bak*).*",
     "www/",
     "io-package.json",
     "LICENSE",

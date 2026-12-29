@@ -24,7 +24,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1688",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1691",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,
@@ -160,7 +160,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1688",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1691",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,
@@ -300,7 +300,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1688",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1691",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,
@@ -433,7 +433,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1688",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1691",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,
@@ -995,7 +995,7 @@
 			"items": {
 				"_tabLayoutCss": {
 					"type": "iframe",
-					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1688",
+					"url": "./adapter/smart-watering/tab-layout-inject.html?v=1691",
 					"sandbox": "allow-same-origin allow-scripts",
 					"style": {
 						"height": 0,

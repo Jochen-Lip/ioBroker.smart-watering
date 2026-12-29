@@ -7,7 +7,7 @@
 (function () {
     var STYLE_ID = 'smart-watering-admin-css';
     var BW_CSS_VER = '1493';
-    var BW_LAYOUT_VER = 1685;
+    var BW_LAYOUT_VER = 1688;
     var TAB2_ANALOG_CLOCK_URL = '/adapter/smart-watering/tab2-analog-clock.html?v=' + BW_CSS_VER;
     var TAB2_ASTRO_SETTINGS_URL = '/adapter/smart-watering/tab2-astro-settings.html?v=1495';
     var TAB2_ZEIT_HINT = 'HH:MM';
@@ -23223,17 +23223,81 @@ function dedupeSprinkleNames(table) {
         return null;
     }
 
-    function nachrichtenStateId(suffix) {
-        return BW_ADAPTER_NS + '.notifications.config.' + suffix;
+    var NACHRICHTEN_LEGACY_STATE_IDS = {
+        WhatsApp_Aktiv: 'whatsAppActive', WhatsApp_Instanz: 'whatsAppInstance', WhatsApp_TestSenden: 'whatsAppSendTest',
+        Telegram_Aktiv: 'telegramActive', Telegram_Instanz: 'telegramInstance', Telegram_User: 'telegramUser',
+        Telegram_ChatId: 'telegramChatId', Telegram_TestSenden: 'telegramSendTest',
+        Email_Aktiv: 'emailActive', Email_Instanz: 'emailInstance', Email_Adresse: 'emailAddress', Email_TestSenden: 'emailSendTest',
+        Pushover_Aktiv: 'pushoverActive', Pushover_Instanz: 'pushoverInstance', Pushover_TestSenden: 'pushoverSendTest',
+        Stil: 'style', WartenSekunden: 'waitSeconds', Still: 'silent', NurFehler: 'errorsOnly',
+        BeiManuell: 'onManual', BeiZeitgesteuert: 'onScheduled',
+        Anzeige_Naechster: 'showNext', Anzeige_Aktuell: 'showCurrent', Anzeige_Start: 'showStart', Anzeige_Stopp: 'showStop',
+        Anzeige_Ventile: 'showValves',
+        Anzeige_Uhrzeit: 'showTime', Anzeige_Tank: 'showTank', Anzeige_Dauer: 'showDuration',
+        Anzeige_Wiederholungen: 'showRepetitions', Anzeige_Tankanzeige: 'showTankDisplay', Anzeige_Pumpe: 'showPump',
+        Anzeige_Pause: 'showPause', Anzeige_Ventil: 'showValve', Anzeige_Astro: 'showAstro',
+        Anzeige_Schaltzeit: 'showSchedule', Anzeige_Wartung: 'showMaintenance',
+        Anzeige_Frei_Aktiv: 'showCustomActive', Anzeige_Frei: 'showCustom'
+    };
+
+    function canonicalNachrichtenSuffix(suffix) {
+        if (NACHRICHTEN_LEGACY_STATE_IDS[suffix]) {
+            return NACHRICHTEN_LEGACY_STATE_IDS[suffix];
+        }
+        var match = String(suffix || '').match(/^Anzeige_Ventil(\d+)$/);
+        return match ? 'showValve' + match[1] : suffix;
     }
 
-    function writeNachrichtenState(suffix, val) {
+    function nachrichtenStateId(suffix) {
+        return BW_ADAPTER_NS + '.notifications.config.' + canonicalNachrichtenSuffix(suffix);
+    }
+
+    function writeNachrichtenState(suffix, val, sourceInput) {
+        if (sourceInput) {
+            sourceInput._bwNachrichtenSchreibenBis = Date.now() + 1000;
+        }
         getAdminSocketAsync(parentDoc(), function (err, socket) {
             if (err || !socket) {
                 return;
             }
             setStateViaAdmin(socket, nachrichtenStateId(suffix), val, function () {});
         });
+    }
+
+    function paintNachrichtenSwitch(input) {
+        var row = input && input.closest('[data-bw-nachrichten-row="1"]');
+        var btn = row && row.querySelector('[data-bw-nachrichten-toggle="1"]');
+        if (!btn) {
+            return;
+        }
+        var on = !!input.checked;
+        btn.setAttribute('data-bw-active', on ? '1' : '0');
+        btn.setAttribute('role', 'switch');
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+        syncActiveKnobPosition(btn, on);
+        syncPressableVisual(btn);
+        var label = row.querySelector('.MuiFormControlLabel-label');
+        if (label) {
+            label.style.setProperty('color', on ? ZEIT_MASTER_TEXT_ON : '#616161', 'important');
+            label.style.setProperty('font-weight', '700', 'important');
+        }
+    }
+
+    function flashNachrichtenTestButton(test) {
+        test.setAttribute('data-bw-test-clicked', '1');
+        test.style.setProperty('background', '#2e7d32', 'important');
+        test.style.setProperty('border-color', '#1b5e20', 'important');
+        test.style.setProperty('color', '#ffffff', 'important');
+        if (test._bwTestResetTimer) {
+            clearTimeout(test._bwTestResetTimer);
+        }
+        test._bwTestResetTimer = setTimeout(function () {
+            test.removeAttribute('data-bw-test-clicked');
+            test.style.removeProperty('background');
+            test.style.removeProperty('border-color');
+            test.style.removeProperty('color');
+            test._bwTestResetTimer = null;
+        }, 900);
     }
 
     function styleNachrichtenSwitch(input, labelText) {
@@ -23292,34 +23356,22 @@ function dedupeSprinkleNames(table) {
                 e.stopPropagation();
                 var suffix = input.getAttribute('data-bw-nachrichten-test-id');
                 if (suffix) {
+                    flashNachrichtenTestButton(test);
                     writeNachrichtenState(suffix, true);
                 }
             }, true);
             row.appendChild(test);
         }
-        function paint() {
-            var on = !!input.checked;
-            btn.setAttribute('data-bw-active', on ? '1' : '0');
-            btn.setAttribute('role', 'switch');
-            btn.setAttribute('aria-checked', on ? 'true' : 'false');
-            syncActiveKnobPosition(btn, on);
-            syncPressableVisual(btn);
-            var label = row.querySelector('.MuiFormControlLabel-label');
-            if (label) {
-                label.style.setProperty('color', on ? ZEIT_MASTER_TEXT_ON : '#616161', 'important');
-                label.style.setProperty('font-weight', '700', 'important');
-            }
-        }
         input.addEventListener('change', function () {
-            paint();
+            paintNachrichtenSwitch(input);
             var suffix = input.getAttribute('data-bw-nachrichten-state');
             if (suffix) {
-                writeNachrichtenState(suffix, !!input.checked);
+                writeNachrichtenState(suffix, !!input.checked, input);
             }
         });
         styleActiveToggle(btn);
         wireActionPressAnimation(btn);
-        paint();
+        paintNachrichtenSwitch(input);
         if (labelText) {
             input.setAttribute('aria-label', labelText);
         }
@@ -23333,7 +23385,7 @@ function dedupeSprinkleNames(table) {
         input.addEventListener('change', function () {
             var suffix = input.getAttribute('data-bw-nachrichten-state');
             if (suffix) {
-                writeNachrichtenState(suffix, String(input.value || '').trim());
+                writeNachrichtenState(suffix, String(input.value || '').trim(), input);
             }
         });
     }
@@ -23408,6 +23460,59 @@ function dedupeSprinkleNames(table) {
                         'Status: ' + (vals[ids[2]] || 'Bereit'),
                         letzte ? ('\nLetzte Nachricht:\n' + letzte) : ''
                     ].join('\n');
+                });
+            });
+        });
+    }
+
+    function refreshNachrichtenEinstellungen(panel) {
+        if (!panel) {
+            return;
+        }
+        var now = Date.now();
+        if (panel._bwNachrichtenReadAt && now - panel._bwNachrichtenReadAt < 2500) {
+            return;
+        }
+        panel._bwNachrichtenReadAt = now;
+        getAdminSocketAsync(parentDoc(), function (err, socket) {
+            if (err || !socket) {
+                return;
+            }
+            panel.querySelectorAll('[data-bw-nachrichten-state], [data-bw-nachrichten-suffix]').forEach(function (input) {
+                var suffix = input.getAttribute('data-bw-nachrichten-state') || input.getAttribute('data-bw-nachrichten-suffix');
+                if (!suffix || input === panel.ownerDocument.activeElement || (input._bwNachrichtenSchreibenBis || 0) > Date.now()) {
+                    return;
+                }
+                getStateViaAdmin(socket, nachrichtenStateId(suffix), function (getErr, state) {
+                    if (getErr || !state || state.val === null || typeof state.val === 'undefined' || !input.isConnected) {
+                        return;
+                    }
+                    if (input.type === 'checkbox') {
+                        input.checked = state.val === true || state.val === 'true';
+                        paintNachrichtenSwitch(input);
+                    } else {
+                        var value = String(state.val);
+                        if (String(input.value || '') !== value) {
+                            setReactInputValue(input, value);
+                        }
+                        var form = input.closest('.MuiFormControl-root');
+                        var select = form && form.querySelector('[data-bw-nachrichten-instance="1"]');
+                        if (select) {
+                            var option = Array.from(select.options).find(function (opt) { return opt.value === value; });
+                            if (!option && value) {
+                                option = panel.ownerDocument.createElement('option');
+                                option.value = value;
+                                option.textContent = value;
+                                select.appendChild(option);
+                            }
+                            select.value = value;
+                            select.setAttribute('data-bw-options', Array.from(select.options).map(function (opt) { return opt.value; }).join('|') + '#' + value);
+                        }
+                    }
+                    var ownBox = input.closest('[data-bw-nachrichten-panel="1"]');
+                    if (ownBox) {
+                        aktualisiereNachrichtenAktuell(ownBox);
+                    }
                 });
             });
         });
@@ -23527,7 +23632,7 @@ function dedupeSprinkleNames(table) {
                 setReactInputValue(input, select.value);
                 var suffix = input.getAttribute('data-bw-nachrichten-state');
                 if (suffix) {
-                    writeNachrichtenState(suffix, select.value);
+                    writeNachrichtenState(suffix, select.value, input);
                 }
             });
         }
@@ -23616,7 +23721,7 @@ function dedupeSprinkleNames(table) {
             }
         }
         if (suffix) {
-            writeNachrichtenState(suffix, isCheck ? !!value : value);
+            writeNachrichtenState(suffix, isCheck ? !!value : value, input);
         }
     }
 
@@ -23655,6 +23760,7 @@ function dedupeSprinkleNames(table) {
             }
         }
         box.setAttribute('data-bw-nachrichten-dienst', service || '');
+        refreshNachrichtenEinstellungen(box.closest('[data-bw-nachrichten="1"]'));
         aktualisiereNachrichtenAktuell(box);
     }
 
@@ -23711,6 +23817,8 @@ function dedupeSprinkleNames(table) {
         setze('ziel', ziel, zielSichtbar, zielLabel);
         setze('stil', stilNamen[stilWert] || stilWert, true);
         setze('warten', warten + ' s', true);
+        setze('manuell', feld('BeiManuell') === true ? 'Ein' : 'Aus', true);
+        setze('zeitgesteuert', feld('BeiZeitgesteuert') === true ? 'Ein' : 'Aus', true);
         setze('still', 'Ein', feld('Still') === true);
         setze('fehler', 'Ein', feld('NurFehler') === true);
         setze('auswahl', namen.length ? namen.join(', ') : '—', stilWert === 'auswahl');
@@ -23889,6 +23997,7 @@ function dedupeSprinkleNames(table) {
         addControl({ label: 'Stopp', caption: 'Stopp', suffix: 'Anzeige_Stopp', kind: 'check', service: 'optional' }, extras);
         addControl({ label: 'Uhrzeit', caption: 'Uhrzeit', suffix: 'Anzeige_Uhrzeit', kind: 'check', service: 'optional' }, extras);
         addControl({ label: 'Wassertank', caption: 'Wassertank', suffix: 'Anzeige_Tank', kind: 'check', service: 'optional' }, extras);
+        addControl({ label: 'Alle aktiven Ventile', caption: 'Alle aktiven Ventile', suffix: 'Anzeige_Ventile', kind: 'check', service: 'optional' }, extras);
         addControl({ label: 'Ventil 1', caption: 'Ventil 1', suffix: 'Anzeige_Ventil1', kind: 'check', service: 'optional' }, extras);
         addControl({ label: 'Ventil 2', caption: 'Ventil 2', suffix: 'Anzeige_Ventil2', kind: 'check', service: 'optional' }, extras);
         addControl({ label: 'Ventil 3', caption: 'Ventil 3', suffix: 'Anzeige_Ventil3', kind: 'check', service: 'optional' }, extras);
@@ -23940,6 +24049,8 @@ function dedupeSprinkleNames(table) {
         freiWrap.appendChild(freiInput);
         punkteWrap.appendChild(freiWrap);
         box.appendChild(punkteWrap);
+        addControl({ label: 'Bei manueller Bewässerung', caption: 'Bei manueller Bewässerung', suffix: 'BeiManuell', kind: 'check', service: 'optional' }, checks);
+        addControl({ label: 'Bei zeitgesteuerter Bewässerung', caption: 'Bei zeitgesteuerter Bewässerung', suffix: 'BeiZeitgesteuert', kind: 'check', service: 'optional' }, checks);
         addControl({ label: 'Stille Nachricht', caption: 'Stille Nachricht', suffix: 'Still', kind: 'check', service: 'optional' }, checks);
         addControl({ label: 'Nachricht nur bei Fehler', caption: 'Nachricht nur bei Fehler', suffix: 'NurFehler', kind: 'check', service: 'optional' }, checks);
         box.appendChild(checks);
@@ -23980,6 +24091,8 @@ function dedupeSprinkleNames(table) {
             { key: 'ziel', label: 'Empfänger' },
             { key: 'stil', label: 'Stil' },
             { key: 'warten', label: 'Warten' },
+            { key: 'manuell', label: 'Bei manuell' },
+            { key: 'zeitgesteuert', label: 'Bei zeitgesteuert' },
             { key: 'still', label: 'Still' },
             { key: 'fehler', label: 'Nur Fehler' },
             { key: 'auswahl', label: 'Auswahl' },
@@ -24260,6 +24373,7 @@ function dedupeSprinkleNames(table) {
             });
         });
         refreshNachrichtenStatus(ensureNachrichtenStatus(panel));
+        refreshNachrichtenEinstellungen(panel);
         tightenNachrichtenLayout(panel);
     }
 

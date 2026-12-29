@@ -131,6 +131,13 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+
+- Synchronizes valve, loop, and "all valves" controls with their actual states.
+- Uses canonical English IDs for notification settings and migrates existing configurations.
+- Restores configurable automatic notifications and shows the current settings in the admin UI.
+- Adds visual feedback to the notification test button and excludes historical backups from the npm package.
+
 ### 0.3.17 (2026-12-28)
 
 - Corrects German channel labels and the garden pump status default while preserving custom valve and pump names.
