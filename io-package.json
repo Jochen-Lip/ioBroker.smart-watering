@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.18",
+    "version": "0.3.19",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.19": {
+        "en": "Removes the redundant `.npmignore`; the `files` list in `package.json` controls the complete npm package.",
+        "de": "Löscht das überflüssige `.npmignore`; die Dateiliste in `package.json` steuert das komplette NPM-Paket.",
+        "ru": "Удаляет избыточный файл `.npmignore`; список `files` в `package.json` контролирует весь пакет npm.",
+        "pt": "Remove o redundante `.npmignore`; a lista `files` em `package.json` controla todo o pacote npm.",
+        "nl": "Verwijdert het overbodige `.npmignore`; de lijst met `bestanden` in `package.json` beheert het volledige npm-pakket.",
+        "fr": "Supprime le superflu « .npmignore » ; la liste des « files » de package.json contrôle l'intégralité du package npm.",
+        "it": "Rimuove il ridondante .npmignore; l'elenco dei file in package.json controlla l'intero pacchetto npm.",
+        "es": "Elimina el redundante `.npmignore`; la lista de `files` de `package.json` controla todo el paquete npm.",
+        "pl": "Usuwa nadmiarowy `.npmignore`; lista `files` w `package.json` kontroluje kompletny pakiet npm.",
+        "uk": "Вилучає зайвий `.npmignore`; список `file` у `package.json` контролює повний пакет npm.",
+        "zh-cn": "移除多余的 `.npmignore`；`package.json` 中的 “文件” 列表控制完整的 npm 包。"
+      },
       "0.3.18": {
         "en": "Synchronizes valve, loop, and \"all valves\" controls with their actual states.\nUses canonical English IDs for notification settings and migrates existing configurations.\nRestores configurable automatic notifications and shows the current settings in the admin UI.\nAdds visual feedback to the notification test button and excludes historical backups from the npm package.",
         "de": "Synchronisiert Ventil-, Loop- und Allventilsteuerungen.\nNutzt kanonische IDs für Benachrichtigungen und migriert bestehende.\nStellt automatische Benachrichtigungen wieder her und zeigt die Einstellungen im Admin-UI.\nFügt visuelles Feedback zum Meldetest hinzu und schließt historische Backups aus dem NPM-Paket aus.",

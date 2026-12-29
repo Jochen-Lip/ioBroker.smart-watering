@@ -35,6 +35,12 @@
 ### 0.2.19
 
 - A new system gets the current view: on/off text, winter pause, pipe and valve states. The stock pattern is refreshed. Foreign inputs and outputs stay out.
+## 0.3.14 (2026-12-25)
+
+- Fixes schedule synchronization after saving in Admin or restarting the adapter.
+- Newer Admin settings take precedence over stale states, while later VIS changes remain preserved.
+- Adds regression tests for activation, time, weekdays and repeated adapter starts.
+
 ## 0.3.13 (2026-12-25)
 
 - Fixes migration of legacy flat and grouped irrigation schedules.

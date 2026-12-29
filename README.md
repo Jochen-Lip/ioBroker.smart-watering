@@ -130,6 +130,10 @@ The sprinkler cards are missing in the supplied picture: restart Vis 2 once afte
 A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
 ## Changelog
+### 0.3.19 (2026-12-29)
+
+- Removes the redundant `.npmignore`; the `files` list in `package.json` controls the complete npm package.
+
 ### 0.3.18 (2026-12-29)
 
 - Synchronizes valve, loop, and "all valves" controls with their actual states.
@@ -153,12 +157,6 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 - Removes invalid `def: null` entries from the four numeric weather measurement objects.
 - Keeps runtime handling of missing measurements unchanged and adds a regression test.
-
-### 0.3.14 (2026-12-25)
-
-- Fixes schedule synchronization after saving in Admin or restarting the adapter.
-- Newer Admin settings take precedence over stale states, while later VIS changes remain preserved.
-- Adds regression tests for activation, time, weekdays and repeated adapter starts.
 
 Older changelog entries are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
