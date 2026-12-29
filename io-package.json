@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.17",
+    "version": "0.3.18",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.18": {
+        "en": "Synchronizes valve, loop, and \"all valves\" controls with their actual states.\nUses canonical English IDs for notification settings and migrates existing configurations.\nRestores configurable automatic notifications and shows the current settings in the admin UI.\nAdds visual feedback to the notification test button and excludes historical backups from the npm package.",
+        "de": "Synchronisiert Ventil-, Loop- und Allventilsteuerungen.\nNutzt kanonische IDs für Benachrichtigungen und migriert bestehende.\nStellt automatische Benachrichtigungen wieder her und zeigt die Einstellungen im Admin-UI.\nFügt visuelles Feedback zum Meldetest hinzu und schließt historische Backups aus dem NPM-Paket aus.",
+        "ru": "Синхронизирует элементы управления клапанами, контурами и «всеми клапанами» с их фактическим состоянием.\nИспользует канонические английские идентификаторы для настроек уведомлений и переносит существующие конфигурации.\nВосстанавливает настраиваемые автоматические уведомления и показывает текущие настройки в пользовательском интерфейсе администратора.\nДобавляет визуальную обратную связь к кнопке проверки уведомлений и исключает исторические резервные копии из пакета npm.",
+        "pt": "Sincroniza os controles de válvulas, circuitos e “todas as válvulas”.\nUsa IDs canônicos em inglês para configurações de notificação e migra as existentes.\nRestaura as notificações automáticas e mostra as configurações atuais na interface do administrador.\nAdiciona feedback visual ao botão de teste de notificação e exclui backups históricos do pacote npm.",
+        "nl": "Synchroniseert de regelaars van kleppen, lussen en „alle kleppen” met hun werkelijke toestand.\nGebruikt canonieke Engelse ID's voor meldingsinstellingen en migreert bestaande configuraties.\nHerstelt configureerbare automatische meldingen en toont de huidige instellingen in de gebruikersinterface voor beheerders.\nVoegt visuele feedback toe aan de meldingstestknop en sluit historische back-ups uit het npm-pakket uit.",
+        "fr": "Synchronise les commandes des vannes, des boucles et « toutes les vannes » avec leur état réel.\nUtilise des identifiants anglais canoniques pour les notifications et migre les configurations existantes.\nRétablit les notifications automatiques configurables et affiche les paramètres actuels dans l'interface d'administration.\nAjoute un feedback visuel au bouton de test des notifications et exclut l'historique des sauvegardes du package npm.",
+        "it": "Sincronizza valvole, loop e «tutte le valvole» con i loro stati effettivi.\nUsa ID inglesi canonici per le impostazioni di notifica e migra le configurazioni esistenti.\nRipristina le notifiche automatiche e mostra le impostazioni attuali nell'admin UI.\nAggiunge un feedback visivo al pulsante di notifica ed esclude i backup storici dal pacchetto npm.",
+        "es": "Sincroniza los controles de válvulas, bucles y «todas las válvulas» con su estado real.\nUsa identificadores canónicos en inglés para la configuración de notificaciones y migra las existentes.\nRestaura las notificaciones automáticas configurables y muestra los ajustes actuales en la UI de administrador.\nAñade comentarios visuales al botón de prueba de notificaciones y excluye las copias históricas del paquete npm.",
+        "pl": "Synchronizuje sterowanie zaworami, pętlami i „wszystkimi zaworami” z ich rzeczywistymi stanami.\nUżywa kanonicznych identyfikatorów angielskich do ustawień powiadomień i migruje istniejące konfiguracje.\nPrzywraca konfigurowalne automatyczne powiadomienia i wyświetla bieżące ustawienia w interfejsie administratora.\nDodaje wizualną informację zwrotną do przycisku testu powiadomień i wyklucza historyczne kopie zapasowe z pakietu npm.",
+        "uk": "Синхронізує регулятори клапанів, петлі та «всіх клапанів» з їх фактичними станами.\nВикористовує канонічні англійські ідентифікатори для налаштувань сповіщень та мігрує існуючі конфігурації.\nВідновлює настроювані автоматичні сповіщення та показує поточні налаштування в інтерфейсі адміністратора.\nДодає візуальний відгук до кнопки тестування сповіщень і виключає історичні резервні копії з пакету npm.",
+        "zh-cn": "使阀门、回路和 “所有阀门” 控制与其实际状态同步。\n使用规范的英语 ID 进行通知设置并迁移现有配置。\n恢复可配置的自动通知，并在管理界面中显示当前设置。\n向通知测试按钮添加视觉反馈，并排除 npm 包中的历史备份。"
+      },
       "0.3.17": {
         "en": "Corrects multilingual channel names and object defaults, localizes admin texts, supports VIS bindings for every instance number, and moves documentation to doc/.",
         "de": "Korrigiert mehrsprachige Kanalnamen und Objekt-Standardwerte, lokalisiert Admin-Texte, unterstützt VIS-Bindungen für jede Instanznummer und verschiebt die Dokumentation nach doc/.",
