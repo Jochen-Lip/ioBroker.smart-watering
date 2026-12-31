@@ -12,4 +12,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run ioBroker Repository Checker
-        uses: ioBroker/testing-action-check@v1
+        uses: ioBroker/testing-action-check@v2
