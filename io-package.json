@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.19",
+    "version": "0.3.20",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.20": {
+        "en": "Maintenance release for a fresh ioBroker repository check.",
+        "de": "Wartungsupdate für einen neuen ioBroker-Repository-Check.",
+        "ru": "Выпуск технического обслуживания для новой проверки репозитория IOBroker.",
+        "pt": "Versão de manutenção para um novo repositório IOBroker.",
+        "nl": "Onderhoudsrelease voor een nieuwe controle van de IOBroker-repository.",
+        "fr": "Version de maintenance pour une nouvelle vérification du dépôt IObroker.",
+        "it": "Versione di manutenzione per un nuovo IOBroker Repository.",
+        "es": "Versión de mantenimiento para una nueva comprobación del repositorio de IOBroker.",
+        "pl": "Wersja konserwacyjna dla nowego sprawdzania repozytorium ioBroker.",
+        "uk": "Реліз технічного обслуговування для перевірки свіжого сховища IObroker.",
+        "zh-cn": "新的 IOBroker 存储库检查的维护版本。"
+      },
       "0.3.19": {
         "en": "Removes the redundant `.npmignore`; the `files` list in `package.json` controls the complete npm package.",
         "de": "Löscht das überflüssige `.npmignore`; die Dateiliste in `package.json` steuert das komplette NPM-Paket.",

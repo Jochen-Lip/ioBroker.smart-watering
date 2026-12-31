@@ -35,6 +35,11 @@
 ### 0.2.19
 
 - A new system gets the current view: on/off text, winter pause, pipe and valve states. The stock pattern is refreshed. Foreign inputs and outputs stay out.
+## 0.3.15 (2026-12-26)
+
+- Removes invalid `def: null` entries from the four numeric weather measurement objects.
+- Keeps runtime handling of missing measurements unchanged and adds a regression test.
+
 ## 0.3.14 (2026-12-25)
 
 - Fixes schedule synchronization after saving in Admin or restarting the adapter.

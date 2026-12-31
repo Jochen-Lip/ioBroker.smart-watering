@@ -130,6 +130,10 @@ The sprinkler cards are missing in the supplied picture: restart Vis 2 once afte
 A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
 ## Changelog
+### 0.3.20 (2026-12-31)
+
+- Maintenance release for a fresh ioBroker repository check.
+
 ### 0.3.19 (2026-12-29)
 
 - Removes the redundant `.npmignore`; the `files` list in `package.json` controls the complete npm package.
@@ -152,11 +156,6 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 
 - Completes all ioBroker languages for the notification style options.
 - Includes the numeric weather default correction from 0.3.15.
-
-### 0.3.15 (2026-12-26)
-
-- Removes invalid `def: null` entries from the four numeric weather measurement objects.
-- Keeps runtime handling of missing measurements unchanged and adds a regression test.
 
 Older changelog entries are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
