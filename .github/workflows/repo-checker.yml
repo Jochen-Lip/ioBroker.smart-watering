@@ -13,5 +13,3 @@ jobs:
     steps:
       - name: Run ioBroker Repository Checker
         uses: ioBroker/testing-action-check@v1
-        with:
-          adapter-repo: ${{ github.repository }}
