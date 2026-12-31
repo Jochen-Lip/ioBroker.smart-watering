@@ -1,0 +1,17 @@
+name: Repository Checker
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  repo-checker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run ioBroker Repository Checker
+        uses: ioBroker/testing-action-check@v1
+        with:
+          adapter-repo: ${{ github.repository }}
