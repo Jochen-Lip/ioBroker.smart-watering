@@ -12,7 +12,6 @@ export default [
 			'*.test.js',
 			'**/*.test.js',
 			'test/**/*.js',
-			'beregnungswerk/**',
 			'**/.dev-server/**',
 			'*.config.mjs',
 			'build',

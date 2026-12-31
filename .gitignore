@@ -3,9 +3,6 @@
 !.vscode/
 !.github/
 
-# Lokale Arbeitskopie. Veröffentlicht wird das Adapterverzeichnis selbst.
-/beregnungswerk/
-
 *.code-workspace
 node_modules
 nbproject

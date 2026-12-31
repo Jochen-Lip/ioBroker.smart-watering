@@ -266,13 +266,10 @@ After a hard crash or power failure, the next start closes valves that are still
 
 ### 0.2.34 (2026-12-03)
 
-- Same setup as 0.2.33. The package check is clean, so this version can be installed from npm.
-
-### 0.2.33 (2026-12-03)
-
 - The supplied view, its pictures and admin tabs 1 to 7 match the current setup for a new installation.
 - Every valve from 1 to N needs an output. Without one, switch-on, maintenance and repair stay off.
 - Without a fill-level source the tank shows no level.
+- The package check is clean, so this version can be installed from npm.
 
 ### 0.2.32 (2026-12-02)
 
@@ -281,10 +278,6 @@ After a hard crash or power failure, the next start closes valves that are still
 ### 0.2.31 (2026-12-02)
 
 - The supplied view reads the instance smart-watering.0.
-
-### 0.2.30 (2026-12-02)
-
-- The changelog lists the published npm version.
 
 ### 0.2.29
 
