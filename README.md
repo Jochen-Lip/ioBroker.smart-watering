@@ -130,6 +130,11 @@ The sprinkler cards are missing in the supplied picture: restart Vis 2 once afte
 A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
 ## Changelog
+### **WORK IN PROGRESS**
+
+- Use instance-specific namespaces in admin and VIS bindings and provide English fallback texts.
+- Complete responsive layout metadata for the event and schedule tables.
+
 ### 0.3.20 (2026-12-31)
 
 - Maintenance release for a fresh ioBroker repository check.
@@ -161,6 +166,6 @@ Older changelog entries are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 ## License
 
-Copyright (c) 2026 Jochen-Lip <jochen.lip@gmail.com>
+Copyright (c) 2026-2027 Jochen-Lip <jochen.lip@gmail.com>
 
 MIT License. The full text is in [LICENSE](LICENSE).
