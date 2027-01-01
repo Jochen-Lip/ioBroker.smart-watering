@@ -1,4 +1,8 @@
 # Older changelog entries
+## 0.3.16 (2026-12-26)
+
+- Completes all ioBroker languages for the notification style options.
+- Includes the numeric weather default correction from 0.3.15.
 
 ## 0.3.15 (2026-12-26)
 

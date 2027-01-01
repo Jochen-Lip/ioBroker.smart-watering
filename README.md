@@ -130,7 +130,7 @@ The sprinkler cards are missing in the supplied picture: restart Vis 2 once afte
 A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.3.21 (2027-01-01)
 
 - Use instance-specific namespaces in admin and VIS bindings and provide English fallback texts.
 - Complete responsive layout metadata for the event and schedule tables.
@@ -156,11 +156,6 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 - Uses English-first admin object names and error messages, with German localization for the Astro dialog.
 - Creates and migrates VIS-2 bindings for every adapter instance number without changing custom layouts.
 - Moves the documentation to the required `doc/` directory.
-
-### 0.3.16 (2026-12-26)
-
-- Completes all ioBroker languages for the notification style options.
-- Includes the numeric weather default correction from 0.3.15.
 
 Older changelog entries are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

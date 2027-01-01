@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.20",
+    "version": "0.3.21",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.21": {
+        "en": "Use instance-specific namespaces in admin and VIS bindings and provide English fallback texts.\nComplete responsive layout metadata for the event and schedule tables.",
+        "de": "Benutze instanzspezifische Namespaces in Admin- und VIS-Bindungen und englische Fallback-Texte.\nVollständige Metadaten für die Event- und Terminpläne.",
+        "ru": "Используйте пространства имен, специфичные для экземпляра, в привязках admin и VIS и предоставляйте запасные тексты на английском языке.\nПолные метаданные адаптивного макета для таблиц событий и расписания.",
+        "pt": "Use namespaces específicos em associações admin e VIS e forneça textos em inglês.\nMetadados completos do layout responsivo das tabelas de eventos e agenda.",
+        "nl": "Gebruik instantiespecifieke naamruimten in admin- en VIS-bindingen en zorg voor Engelse terugvalteksten.\nVolledige metagegevens over responsieve lay-outs voor de evenementen- en planningstabellen.",
+        "fr": "Utilisez des espaces de noms spécifiques aux instances dans les liens Admin et VIS et fournissez des textes de repli en anglais.\nMetadonnées de mise en page complètes et réactives pour l'événement et les horaires.",
+        "it": "Usa namespace specifici nei binding admin e VIS e fornisca testi alternativi in inglese.\nMetadati reattivi completi per le tabelle di eventi e orari.",
+        "es": "Use espacios de nombres específicos en los enlaces admin y VIS y proporcione textos alternativos en inglés.\nMetadatos de diseño responsivos completos para las tablas de eventos y horarios.",
+        "pl": "Używaj przestrzeni nazw specyficznych dla instancji w powiązaniach administratora i VIS oraz dostarczaj angielskie teksty zastępcze.\nUzupełnij responsywne metadane układu dla tabel zdarzeń i zestawień.",
+        "uk": "Використовуйте простори імен для конкретних екземплярів у прив'язках адміністратора та VIS та надайте резервні тексти англійською мовою.\nПовні адаптивні метадані макета для таблиць подій та розкладу.",
+        "zh-cn": "在管理员和 VIS 绑定中使用特定实例的命名空间，并提供英文备用文本。\n完整的活动和日程表的响应式布局元数据。"
+      },
       "0.3.20": {
         "en": "Maintenance release for a fresh ioBroker repository check.",
         "de": "Wartungsupdate für einen neuen ioBroker-Repository-Check.",
