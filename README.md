@@ -130,7 +130,7 @@ The sprinkler cards are missing in the supplied picture: restart Vis 2 once afte
 A deleted pump is still in the picture: restart the adapter once. The card is then removed from the view.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.3.22 (2027-01-01)
 
 - Include the VIS widget files in the npm package.
 
@@ -153,13 +153,6 @@ A deleted pump is still in the picture: restart the adapter once. The card is th
 - Uses canonical English IDs for notification settings and migrates existing configurations.
 - Restores configurable automatic notifications and shows the current settings in the admin UI.
 - Adds visual feedback to the notification test button and excludes historical backups from the npm package.
-
-### 0.3.17 (2026-12-28)
-
-- Corrects German channel labels and the garden pump status default while preserving custom valve and pump names.
-- Uses English-first admin object names and error messages, with German localization for the Astro dialog.
-- Creates and migrates VIS-2 bindings for every adapter instance number without changing custom layouts.
-- Moves the documentation to the required `doc/` directory.
 
 Older changelog entries are available in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

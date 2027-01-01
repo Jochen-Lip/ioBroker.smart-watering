@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "smart-watering",
-    "version": "0.3.21",
+    "version": "0.3.22",
     "titleLang": {
       "en": "smart-watering",
       "de": "smart-watering",
@@ -19,6 +19,19 @@
       "Jochen-Lip <jochen.lip@gmail.com>"
     ],
     "news": {
+      "0.3.22": {
+        "en": "Include the VIS widget files in the npm package.",
+        "de": "Füge die VIS-Widget-Dateien dem NPM-Paket bei.",
+        "ru": "Включите файлы виджетов VIS в пакет npm.",
+        "pt": "Inclua o widget VIS no pacote npm.",
+        "nl": "Voeg de VIS-widgetbestanden toe aan het npm-pakket.",
+        "fr": "Incluez les widgets VIS dans le package npm.",
+        "it": "Includa i widget VIS nel pacchetto npm.",
+        "es": "Incluya los widgets del VIS en el paquete npm.",
+        "pl": "Uwzględnij pliki widżetu VIS w pakiecie npm.",
+        "uk": "Включити файли віджетів VIS в пакет npm.",
+        "zh-cn": "在 npm 包中包含 VIS 控件文件。"
+      },
       "0.3.21": {
         "en": "Use instance-specific namespaces in admin and VIS bindings and provide English fallback texts.\nComplete responsive layout metadata for the event and schedule tables.",
         "de": "Benutze instanzspezifische Namespaces in Admin- und VIS-Bindungen und englische Fallback-Texte.\nVollständige Metadaten für die Event- und Terminpläne.",
