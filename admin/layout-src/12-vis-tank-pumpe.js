@@ -778,7 +778,7 @@
                     label.setAttribute('data-bw-wartung-label', '1');
                     nameCell.appendChild(label);
                 }
-                label.textContent = art === 'wartung' ? 'WARTUNG' : 'REPARATUR';
+                label.textContent = art === 'wartung' ? 'MAINTENANCE' : 'REPAIR';
             } else if (label) {
                 label.remove();
             }
@@ -799,8 +799,8 @@
                 mark.setAttribute('data-bw-parallel-mark', '1');
             }
             mark.innerHTML = PARALLEL_MARK_SVG;
-            mark.setAttribute('title', 'Parallelbetrieb');
-            mark.setAttribute('aria-label', 'Parallelbetrieb');
+            mark.setAttribute('title', 'Parallel operation');
+            mark.setAttribute('aria-label', 'Parallel operation');
             if (pencil && pencil.parentNode) pencil.parentNode.insertBefore(mark, pencil);
             else if (mark.parentNode !== nameCell) nameCell.appendChild(mark);
         } else if (mark) {
@@ -1506,7 +1506,7 @@
     }
 
     function tankPegelOid(nr) {
-        return 'smart-watering.0.waterTankControl.Tank' + nr + '.displays.level';
+        return resolveBwAdapterInstanceId() + '.waterTankControl.Tank' + nr + '.displays.level';
     }
 
     function tankFuellOid(nr, oid) {

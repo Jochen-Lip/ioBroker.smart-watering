@@ -191,7 +191,7 @@
                     label.setAttribute('data-bw-wartung-label', '1');
                     nameCell.appendChild(label);
                 }
-                label.textContent = art === 'wartung' ? 'WARTUNG' : 'REPARATUR';
+                label.textContent = art === 'wartung' ? 'MAINTENANCE' : 'REPAIR';
             } else if (label) {
                 label.remove();
             }
@@ -675,7 +675,7 @@
         var input = cell ? cell.querySelector('input, .MuiInputBase-input') : null;
         var name = input ? String(input.value || '').trim() : '';
         if (!name) {
-            name = 'Ventil' + nr;
+            name = 'Valve ' + nr;
         }
         return name;
     }
@@ -788,8 +788,8 @@
                 mark.setAttribute('data-bw-parallel-mark', '1');
             }
             mark.innerHTML = PARALLEL_MARK_SVG;
-            mark.setAttribute('title', titel || 'Parallelbetrieb');
-            mark.setAttribute('aria-label', 'Parallelbetrieb');
+            mark.setAttribute('title', titel || 'Parallel operation');
+            mark.setAttribute('aria-label', 'Parallel operation');
             if (pencil && pencil.parentNode) {
                 pencil.parentNode.insertBefore(mark, pencil);
                 pencil.style.setProperty('display', 'none', 'important');
@@ -849,13 +849,13 @@
                         break;
                     }
                 }
-                namen.push(partner ? tab1VentilName(partner.row, table, pnr) : ('Ventil' + pnr));
+                namen.push(partner ? tab1VentilName(partner.row, table, pnr) : ('Valve ' + pnr));
             });
-            titel[item.nr] = 'Parallelbetrieb: zusammen mit ' + namen.join(', ');
+            titel[item.nr] = 'Parallel operation: together with ' + namen.join(', ');
         });
         rows.forEach(function (item) {
             if (rolle[item.nr] === 'partner' && !titel[item.nr]) {
-                titel[item.nr] = 'Parallelbetrieb: wird zusammen mit einem anderen Ventil gesteuert';
+                titel[item.nr] = 'Parallel operation: controlled together with another valve';
             }
             applyParallelRow(item.row, table, !!rolle[item.nr], titel[item.nr] || '');
         });
@@ -1138,7 +1138,7 @@
                 return !!gruppe[k.nr];
             });
             if (!zeigen.length) {
-                host.textContent = 'Parallelbetrieb ist aktiv.';
+                host.textContent = 'Parallel operation is active.';
                 return;
             }
             zeigen.forEach(function (k) {
@@ -1169,11 +1169,11 @@
             return !owner || owner === eigeneNr;
         });
         if (!alle.length) {
-            host.textContent = 'Keine weiteren Ventile in der Tabelle.';
+            host.textContent = 'No other valves in the table.';
             return;
         }
         if (!kandidaten.length) {
-            host.textContent = 'Keine weiteren freien Ventile.';
+            host.textContent = 'No other valves available.';
             return;
         }
         kandidaten.forEach(function (k) {

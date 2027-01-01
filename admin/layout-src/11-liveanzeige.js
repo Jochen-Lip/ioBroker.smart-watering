@@ -680,7 +680,7 @@
             });
             var zeigen = alle.filter(function (k) { return !!gruppe[k.nr]; });
             if (!zeigen.length) {
-                host.textContent = 'Parallelbetrieb ist aktiv.';
+                host.textContent = 'Parallel operation is active.';
                 return;
             }
             zeigen.forEach(function (k) { punkt(k, true, true); });

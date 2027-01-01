@@ -37,7 +37,30 @@ vis.binds['smart-watering'].tank = function (el, data) {
     var kammerUnten = 0.8968;
     var nr = parseInt(data.tank, 10);
     if (!isFinite(nr) || nr < 1) nr = 1;
-    var anzeigen = 'smart-watering.0.waterTankControl.Tank' + nr + '.displays.';
+
+    function smartWateringNamespace() {
+        var oid = String(data.oid || '');
+        var match = oid.match(/(?:^|\.)(smart-watering\.\d+)(?:\.|$)/i);
+        if (match) return match[1];
+        var configured = data.adapterInstance || data.instance;
+        if (configured != null && /^\d+$/.test(String(configured))) {
+            return 'smart-watering.' + configured;
+        }
+        try {
+            var ids = vis.states ? Object.keys(vis.states) : [];
+            for (var i = 0; i < ids.length; i += 1) {
+                match = ids[i].match(/(?:^|\.)(smart-watering\.\d+)\./i);
+                if (match) return match[1];
+            }
+            if (typeof instance !== 'undefined' && /^\d+$/.test(String(instance))) {
+                return 'smart-watering.' + instance;
+            }
+        } catch (eNamespace) {}
+        return '';
+    }
+
+    var namespace = smartWateringNamespace();
+    var anzeigen = namespace ? namespace + '.waterTankControl.Tank' + nr + '.displays.' : '';
 
     function zahl(wert, ersatz) {
         var n = parseFloat(String(wert == null ? '' : wert).replace(',', '.'));
@@ -61,9 +84,9 @@ vis.binds['smart-watering'].tank = function (el, data) {
     }
 
     function wendeAn() {
-        var leerPfad = vis.states && vis.states[anzeigen + 'BildLeer.val'];
-        var vollPfad = vis.states && vis.states[anzeigen + 'BildVoll.val'];
-        var schnitt = vis.states && vis.states[anzeigen + 'BildSchnitt.val'];
+        var leerPfad = vis.states && anzeigen && vis.states[anzeigen + 'BildLeer.val'];
+        var vollPfad = vis.states && anzeigen && vis.states[anzeigen + 'BildVoll.val'];
+        var schnitt = vis.states && anzeigen && vis.states[anzeigen + 'BildSchnitt.val'];
         if (!leerPfad) {
             leer.src = basis + 'tank-leer.png';
             voll.src = basis + 'tank-voll.png';
@@ -77,9 +100,9 @@ vis.binds['smart-watering'].tank = function (el, data) {
     }
 
     var schluessel = [
-        anzeigen + 'BildLeer.val',
-        anzeigen + 'BildVoll.val',
-        anzeigen + 'BildSchnitt.val',
+        anzeigen ? anzeigen + 'BildLeer.val' : '',
+        anzeigen ? anzeigen + 'BildVoll.val' : '',
+        anzeigen ? anzeigen + 'BildSchnitt.val' : '',
         data.oid ? data.oid + '.val' : ''
     ].filter(function (key) { return !!key; });
     var altSchluessel = box.getAttribute('data-bw-key');
@@ -110,7 +133,7 @@ vis.binds['smart-watering'].tank = function (el, data) {
         data-vis-set="smart-watering"
         data-vis-type="static"
         data-vis-name="Wassertank"
-        data-vis-attrs="tank[1];oid[smart-watering.0.waterTankControl.Tank1.displays.level];level_min[0];level_max[100]">
+        data-vis-attrs="tank[1];oid[];level_min[0];level_max[100]">
     <div class="vis-widget <%== this.data.attr('class') %>" id="<%= this.data.attr('wid') %>" style="width: 150px; height: 211px;">
         <div class="vis-widget-body" <%= (el) -> vis.binds['smart-watering'].tank(el, data) %>>
             <div class="bw-tank">
@@ -1968,7 +1991,7 @@ vis.binds['uhr-wetter'].start = function (view, wid, data) {
         data-vis-set="smart-watering"
         data-vis-type="static"
         data-vis-name="Uhr/Wetter"
-        data-vis-attrs="hintergrund[transparent]/color;farbiger-hintergrund[true]/checkbox;zahlen-farbe[Hell]/select,Hell,Dunkel;group.uhr-position;uhr-x[50]/slider,0,100,1;uhr-y[41]/slider,0,100,1;group.uhr-hintergrund;uhr-breite[84]/slider,20,100,1;uhr-hoehe[58]/slider,15,95,1;group.uhr-knopf;uhr-hintergrund[true]/checkbox;group.uhr-schrift;stunden-breite[100]/slider,50,100,1;minuten-breite[100]/slider,50,100,1;uhr-schrift[ArialBlack]/fontname;uhr-stil[Fett]/select,Normal,Fett;uhr-groesse[72]/slider,30,110,1;group.uhr-lage;stunden-x[28]/slider,0,100,1;stunden-y[50]/slider,0,100,1;minuten-x[72]/slider,0,100,1;minuten-y[50]/slider,0,100,1;group.uhr-punkte;punkte[true]/checkbox;punkte-groesse[9]/slider,3,28,1;punkte-x[50]/slider,20,80,1;punkte-y[50]/slider,15,85,1;group.sekunden;sekunden[true]/checkbox;sekunden-schrift[ArialBlack]/fontname;sekunden-stil[Fett]/select,Normal,Fett;sekunden-groesse[52]/slider,30,90,1;sekunden-hintergrund[true]/checkbox;sekunden-breite[13]/slider,4,70,1;sekunden-hoehe[13]/slider,4,70,1;sek-zahl-x[50]/slider,0,100,1;sek-zahl-y[50]/slider,0,100,1;sekunden-x[50]/slider,0,100,1;sekunden-y[70]/slider,0,100,1;group.wochentag;wochentag-schrift[Arial]/fontname;wochentag-stil[Fett]/select,Normal,Fett;wochentag-groesse[6]/slider,2,16,1;wochentag-x[24]/slider,0,100,1;wochentag-y[62]/slider,0,100,1;group.datum;datum-schrift[Arial]/fontname;datum-stil[Fett]/select,Normal,Fett;datum-groesse[6]/slider,2,16,1;datum-x[76]/slider,0,100,1;datum-y[62]/slider,0,100,1;group.pfeile;pfeil-links[true]/checkbox;pfeil-temp-gleich-bild/image;pfeil-temp-hoch-bild/image;pfeil-temp-runter-bild/image;pfeil-links-bild/image;temp-tendenz-min[10]/slider,1,180,1;pfeil-rechts[true]/checkbox;pfeil-druck-gleich-bild/image;pfeil-druck-hoch-bild/image;pfeil-druck-runter-bild/image;pfeil-rechts-bild/image;druck-tendenz-min[10]/slider,1,180,1;pfeil-groesse[8]/slider,3,30,1;pfeil-links-x[4]/slider,0,100,1;pfeil-links-y[38]/slider,0,100,1;pfeil-rechts-x[96]/slider,0,100,1;pfeil-rechts-y[38]/slider,0,100,1;group.temperatur;temperatur[true]/checkbox;temp-oid[smart-watering.0.control.weatherData.measurements.temperature]/id;temp-schrift[ArialBlack]/fontname;temp-stil[Fett]/select,Normal,Fett;temp-groesse[78]/slider,20,150,1;temp-fenster-breite[50]/slider,8,100,1;temp-fenster-hoehe[18]/slider,4,80,1;balken-breite[50]/slider,8,100,1;balken-hoehe[18]/slider,4,80,1;temperatur-x[25]/slider,0,100,1;temperatur-y[88]/slider,0,100,1;temp-zahl-x[50]/slider,0,100,1;temp-zahl-y[50]/slider,0,100,1;group.humiditydruck;luftdruck[true]/checkbox;druck-oid/id;druck-schrift[ArialBlack]/fontname;druck-stil[Fett]/select,Normal,Fett;druck-groesse[78]/slider,20,150,1;druck-fenster-breite[50]/slider,8,100,1;druck-fenster-hoehe[18]/slider,4,80,1;luftdruck-x[75]/slider,0,100,1;luftdruck-y[88]/slider,0,100,1;druck-zahl-x[50]/slider,0,100,1;druck-zahl-y[50]/slider,0,100,1;group.mond;mond[true]/checkbox;mond-oid/id;mond-groesse[34]/slider,12,70,1;mond-x[50]/slider,0,100,1;mond-y[88]/slider,0,100,1;group.wetter;wetter[true]/checkbox;wetter-tag-oid[0_userdata.0.visualisierung.wetter_animation_tag]/id;wetter-nacht-oid[0_userdata.0.visualisierung.wetter_animation_nacht]/id;tag-nacht[false]/checkbox;aufgang-oid/id;untergang-oid/id;aufgang-zeit[07:00]/text;untergang-zeit[20:00]/text;wetter-groesse[64]/slider,20,100,1;wetter-x[50]/slider,0,100,1;wetter-y[8]/slider,0,100,1;group.vorhersage;vorhersage[false]/checkbox;vorhersage-oid/id;tag1-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_1]/id;tag1-temp-oid/id;tag1-min-oid/id;tag2-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_2]/id;tag2-temp-oid/id;tag2-min-oid/id;tag3-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_3]/id;tag3-temp-oid/id;tag3-min-oid/id;tag4-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_4]/id;tag4-temp-oid/id;tag4-min-oid/id;tag5-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_5]/id;tag5-temp-oid/id;tag5-min-oid/id;vorhersage-schrift[Arial]/fontname;vorhersage-stil[Fett]/select,Normal,Fett;vorhersage-richtung[Horizontal]/select,Horizontal,Vertikal;vorhersage-groesse[78]/slider,20,100,1;vorhersage-x[50]/slider,0,100,1;vorhersage-y[96]/slider,0,100,1">
+        data-vis-attrs="hintergrund[transparent]/color;farbiger-hintergrund[true]/checkbox;zahlen-farbe[Hell]/select,Hell,Dunkel;group.uhr-position;uhr-x[50]/slider,0,100,1;uhr-y[41]/slider,0,100,1;group.uhr-hintergrund;uhr-breite[84]/slider,20,100,1;uhr-hoehe[58]/slider,15,95,1;group.uhr-knopf;uhr-hintergrund[true]/checkbox;group.uhr-schrift;stunden-breite[100]/slider,50,100,1;minuten-breite[100]/slider,50,100,1;uhr-schrift[ArialBlack]/fontname;uhr-stil[Fett]/select,Normal,Fett;uhr-groesse[72]/slider,30,110,1;group.uhr-lage;stunden-x[28]/slider,0,100,1;stunden-y[50]/slider,0,100,1;minuten-x[72]/slider,0,100,1;minuten-y[50]/slider,0,100,1;group.uhr-punkte;punkte[true]/checkbox;punkte-groesse[9]/slider,3,28,1;punkte-x[50]/slider,20,80,1;punkte-y[50]/slider,15,85,1;group.sekunden;sekunden[true]/checkbox;sekunden-schrift[ArialBlack]/fontname;sekunden-stil[Fett]/select,Normal,Fett;sekunden-groesse[52]/slider,30,90,1;sekunden-hintergrund[true]/checkbox;sekunden-breite[13]/slider,4,70,1;sekunden-hoehe[13]/slider,4,70,1;sek-zahl-x[50]/slider,0,100,1;sek-zahl-y[50]/slider,0,100,1;sekunden-x[50]/slider,0,100,1;sekunden-y[70]/slider,0,100,1;group.wochentag;wochentag-schrift[Arial]/fontname;wochentag-stil[Fett]/select,Normal,Fett;wochentag-groesse[6]/slider,2,16,1;wochentag-x[24]/slider,0,100,1;wochentag-y[62]/slider,0,100,1;group.datum;datum-schrift[Arial]/fontname;datum-stil[Fett]/select,Normal,Fett;datum-groesse[6]/slider,2,16,1;datum-x[76]/slider,0,100,1;datum-y[62]/slider,0,100,1;group.pfeile;pfeil-links[true]/checkbox;pfeil-temp-gleich-bild/image;pfeil-temp-hoch-bild/image;pfeil-temp-runter-bild/image;pfeil-links-bild/image;temp-tendenz-min[10]/slider,1,180,1;pfeil-rechts[true]/checkbox;pfeil-druck-gleich-bild/image;pfeil-druck-hoch-bild/image;pfeil-druck-runter-bild/image;pfeil-rechts-bild/image;druck-tendenz-min[10]/slider,1,180,1;pfeil-groesse[8]/slider,3,30,1;pfeil-links-x[4]/slider,0,100,1;pfeil-links-y[38]/slider,0,100,1;pfeil-rechts-x[96]/slider,0,100,1;pfeil-rechts-y[38]/slider,0,100,1;group.temperatur;temperatur[true]/checkbox;temp-oid[]/id;temp-schrift[ArialBlack]/fontname;temp-stil[Fett]/select,Normal,Fett;temp-groesse[78]/slider,20,150,1;temp-fenster-breite[50]/slider,8,100,1;temp-fenster-hoehe[18]/slider,4,80,1;balken-breite[50]/slider,8,100,1;balken-hoehe[18]/slider,4,80,1;temperatur-x[25]/slider,0,100,1;temperatur-y[88]/slider,0,100,1;temp-zahl-x[50]/slider,0,100,1;temp-zahl-y[50]/slider,0,100,1;group.humiditydruck;luftdruck[true]/checkbox;druck-oid/id;druck-schrift[ArialBlack]/fontname;druck-stil[Fett]/select,Normal,Fett;druck-groesse[78]/slider,20,150,1;druck-fenster-breite[50]/slider,8,100,1;druck-fenster-hoehe[18]/slider,4,80,1;luftdruck-x[75]/slider,0,100,1;luftdruck-y[88]/slider,0,100,1;druck-zahl-x[50]/slider,0,100,1;druck-zahl-y[50]/slider,0,100,1;group.mond;mond[true]/checkbox;mond-oid/id;mond-groesse[34]/slider,12,70,1;mond-x[50]/slider,0,100,1;mond-y[88]/slider,0,100,1;group.wetter;wetter[true]/checkbox;wetter-tag-oid[0_userdata.0.visualisierung.wetter_animation_tag]/id;wetter-nacht-oid[0_userdata.0.visualisierung.wetter_animation_nacht]/id;tag-nacht[false]/checkbox;aufgang-oid/id;untergang-oid/id;aufgang-zeit[07:00]/text;untergang-zeit[20:00]/text;wetter-groesse[64]/slider,20,100,1;wetter-x[50]/slider,0,100,1;wetter-y[8]/slider,0,100,1;group.vorhersage;vorhersage[false]/checkbox;vorhersage-oid/id;tag1-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_1]/id;tag1-temp-oid/id;tag1-min-oid/id;tag2-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_2]/id;tag2-temp-oid/id;tag2-min-oid/id;tag3-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_3]/id;tag3-temp-oid/id;tag3-min-oid/id;tag4-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_4]/id;tag4-temp-oid/id;tag4-min-oid/id;tag5-icon-oid[0_userdata.0.visualisierung.wetter_animation_tag_5]/id;tag5-temp-oid/id;tag5-min-oid/id;vorhersage-schrift[Arial]/fontname;vorhersage-stil[Fett]/select,Normal,Fett;vorhersage-richtung[Horizontal]/select,Horizontal,Vertikal;vorhersage-groesse[78]/slider,20,100,1;vorhersage-x[50]/slider,0,100,1;vorhersage-y[96]/slider,0,100,1">
     <% vis.binds['uhr-wetter'].start(this.view, this.data.attr('wid'), this.data); %>
 </script>
 

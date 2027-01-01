@@ -1,20 +1,20 @@
     function computeGreeting() {
         var hour = new Date().getHours();
         if (hour >= 5 && hour < 11) {
-            return 'Guten Morgen';
+            return 'Good morning';
         }
         if (hour >= 11 && hour < 18) {
-            return 'Guten Tag';
+            return 'Good afternoon';
         }
         if (hour >= 18 && hour < 22) {
-            return 'Guten Abend';
+            return 'Good evening';
         }
-        return 'Gute Nacht';
+        return 'Good night';
     }
 
     var METHOD_LABELS = {
-        calculation: 'Verdunstungsberechnung',
-        fixDay: 'Feste Wochentage'
+        calculation: 'Evapotranspiration calculation',
+        fixDay: 'Fixed weekdays'
     };
 
     function methodControlLabel(value) {
@@ -63,7 +63,7 @@
         try {
             for (i = 0; i < 6 && win; i += 1) {
                 if (win.socket && typeof win.socket.emit === 'function') {
-                    win.socket.emit('getObject', 'system.adapter.smart-watering.0', function (err, obj) {
+                    win.socket.emit('getObject', 'system.adapter.' + resolveBwAdapterInstanceId(), function (err, obj) {
                         if (!err && obj && obj.native && Array.isArray(obj.native.events) && obj.native.events[rowIndex]) {
                             callback(obj.native.events[rowIndex]);
                             return;
@@ -80,7 +80,7 @@
 
     function getStateViaAdmin(socket, stateId, done) {
         if (!socket) {
-            done('Keine Admin-Verbindung', null);
+            done('No admin connection', null);
             return;
         }
         if (typeof socket.getState === 'function') {
@@ -105,10 +105,19 @@
             });
             return;
         }
-        done('getState nicht verfügbar', null);
+        done('getState unavailable', null);
     }
 
-    var BW_ADAPTER_NS = 'smart-watering.0';
+    function getInitialBwAdapterNamespace() {
+        try {
+            if (typeof instance !== 'undefined' && /^\d+$/.test(String(instance))) {
+                return 'smart-watering.' + instance;
+            }
+        } catch (eInstance) {}
+        return 'smart-watering.' + '0';
+    }
+
+    var BW_ADAPTER_NS = getInitialBwAdapterNamespace();
 
     function resolveBwAdapterInstanceId(doc) {
         var configDoc = getSmartWateringConfigDoc(doc || parentDoc());
@@ -155,59 +164,59 @@
         return String(inst).trim();
     }
     var BW_VENTIL_FIELDS = [
-        { path: 'config.wateringDuration', label: 'Bewässerungsdauer', labelMeta: 'min', type: 'number', min: 1, max: 999, unit: 'min', group: 'water' },
-        { path: 'config.repetitions', label: 'Wiederholungen', labelMeta: 'X Mal', type: 'number', min: 1, max: 99, group: 'water' },
-        { path: 'threshold.humidityActive', label: 'Schwellen nutzen', type: 'checkbox', group: 'obj-feucht', hideLabel: true },
+        { path: 'config.wateringDuration', label: 'Watering duration', labelMeta: 'min', type: 'number', min: 1, max: 999, unit: 'min', group: 'water' },
+        { path: 'config.repetitions', label: 'Repetitions', labelMeta: 'times', type: 'number', min: 1, max: 99, group: 'water' },
+        { path: 'threshold.humidityActive', label: 'Use thresholds', type: 'checkbox', group: 'obj-feucht', hideLabel: true },
         { path: 'config.humiditySensor', label: '', type: 'oid', group: 'obj-feucht' },
-        { path: 'threshold.humidityLower', label: 'Untere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-feucht', pair: true },
-        { path: 'threshold.humidityValue', label: 'Obere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-feucht', pair: true },
-        { path: 'threshold.humidityComparison', label: 'Schwelle invertieren', type: 'vergleich', group: 'obj-feucht', def: true, hideLabel: true },
-        { path: 'threshold.temperatureActive', label: 'Schwellen nutzen', type: 'checkbox', group: 'obj-temp', hideLabel: true },
+        { path: 'threshold.humidityLower', label: 'Lower threshold', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-feucht', pair: true },
+        { path: 'threshold.humidityValue', label: 'Upper threshold', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-feucht', pair: true },
+        { path: 'threshold.humidityComparison', label: 'Invert threshold', type: 'vergleich', group: 'obj-feucht', def: true, hideLabel: true },
+        { path: 'threshold.temperatureActive', label: 'Use thresholds', type: 'checkbox', group: 'obj-temp', hideLabel: true },
         { path: 'config.temperatureSensor', label: '', type: 'oid', group: 'obj-temp' },
-        { path: 'threshold.temperatureLower', label: 'Untere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-temp', pair: true },
-        { path: 'threshold.temperatureValue', label: 'Obere Schwelle', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-temp', pair: true },
-        { path: 'threshold.temperatureComparison', label: 'Schwelle invertieren', type: 'vergleich', group: 'obj-temp', def: true, hideLabel: true },
-        { path: 'config.waterType', label: 'Art', type: 'wahl', group: 'obj-wasser', def: 'analog', options: [
-            { value: 'analog', label: 'Schalter' },
+        { path: 'threshold.temperatureLower', label: 'Lower threshold', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-temp', pair: true },
+        { path: 'threshold.temperatureValue', label: 'Upper threshold', type: 'number', min: 0, max: 100, step: 0.1, group: 'obj-temp', pair: true },
+        { path: 'threshold.temperatureComparison', label: 'Invert threshold', type: 'vergleich', group: 'obj-temp', def: true, hideLabel: true },
+        { path: 'config.waterType', label: 'Type', type: 'wahl', group: 'obj-wasser', def: 'analog', options: [
+            { value: 'analog', label: 'Switch' },
             { value: 'tank', label: 'Digital' }
         ] },
-        { path: 'config.waterSensor', label: 'Kontakt', type: 'oid', group: 'obj-wasser' },
-        { path: 'config.waterState', label: 'Zustand', type: 'wahl', group: 'obj-wasser', def: 'ein', options: [
-            { value: 'ein', label: 'Ein sperrt' },
-            { value: 'aus', label: 'Aus sperrt' }
+        { path: 'config.waterSensor', label: 'Contact', type: 'oid', group: 'obj-wasser' },
+        { path: 'config.waterState', label: 'State', type: 'wahl', group: 'obj-wasser', def: 'ein', options: [
+            { value: 'ein', label: 'On blocks' },
+            { value: 'aus', label: 'Off blocks' }
         ] },
-        { path: 'threshold.waterTime', label: 'Zeit', type: 'number', min: 0, step: 1, group: 'obj-wasser', def: 0 },
-        { path: 'threshold.invertWaterTime', label: 'Zeit invertieren', type: 'checkbox', group: 'obj-wasser', hideLabel: true },
-        { path: 'threshold.waterLower', label: 'Untere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
-        { path: 'threshold.waterUpper', label: 'Obere Schwelle', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
-        { path: 'threshold.waterComparison', label: 'Schwelle invertieren', type: 'vergleich', group: 'obj-wasser', nur: 'tank', def: true, hideLabel: true },
-        { path: 'threshold.waterDelay', label: 'Ein-Dauer', type: 'number', min: 0, step: 1, group: 'obj-spuel', unit: 's', def: 3 },
-        { path: 'threshold.waterDelayOff', label: 'Aus-Dauer', type: 'number', min: 0, step: 1, group: 'obj-spuel', unit: 's', def: 3 }
+        { path: 'threshold.waterTime', label: 'Time', type: 'number', min: 0, step: 1, group: 'obj-wasser', def: 0 },
+        { path: 'threshold.invertWaterTime', label: 'Invert time', type: 'checkbox', group: 'obj-wasser', hideLabel: true },
+        { path: 'threshold.waterLower', label: 'Lower threshold', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
+        { path: 'threshold.waterUpper', label: 'Upper threshold', type: 'number', step: 0.1, group: 'obj-wasser', nur: 'tank', pair: true },
+        { path: 'threshold.waterComparison', label: 'Invert threshold', type: 'vergleich', group: 'obj-wasser', nur: 'tank', def: true, hideLabel: true },
+        { path: 'threshold.waterDelay', label: 'On duration', type: 'number', min: 0, step: 1, group: 'obj-spuel', unit: 's', def: 3 },
+        { path: 'threshold.waterDelayOff', label: 'Off duration', type: 'number', min: 0, step: 1, group: 'obj-spuel', unit: 's', def: 3 }
     ];
 
     var BW_VENTIL_GROUP_KEYS = ['water', 'obj-feucht', 'obj-temp', 'obj-wasser', 'obj-spuel'];
 
     var BW_VENTIL_LIVE_ROWS = [
-        { key: 'wasser-sensor', sensorPath: 'config.waterSensor', label: 'Trockenlauf-Kontakt', meta: '', type: 'sensor', unit: '' },
-        { key: 'wasser-lage', label: 'Zustand', meta: 'Ein/Aus', type: 'lage', quelle: 'wasser' },
-        { key: 'wasser-zeit', label: 'Zeit / Takt', meta: 'Sek.', type: 'zeit', quelle: 'wasser' },
-        { key: 'feucht-sensor', sensorPath: 'config.humiditySensor', label: 'Feuchtigkeit', meta: '', type: 'sensor', unit: '%' },
-        { key: 'feucht-lage', label: 'Feuchtigkeit', meta: 'Bereich', type: 'lage', quelle: 'feucht' },
-        { key: 'temp-sensor', sensorPath: 'config.temperatureSensor', label: 'Temperatur', meta: '', type: 'sensor', unit: '\u00B0C' },
-        { key: 'temp-lage', label: 'Temperatur', meta: 'Bereich', type: 'lage', quelle: 'temp' },
-        { key: 'gesamtzeit', label: 'Gesamtzeit', meta: '', type: 'gesamt' },
-        { key: 'reparatur', label: 'Reparatur', meta: '', type: 'hinweis' },
-        { key: 'wartung', label: 'Wartung', meta: '', type: 'hinweis' },
-        { key: 'pruefung', label: 'Spülbetrieb', meta: '', type: 'hinweis' },
-        { key: 'parallel', label: 'Parallelbetrieb', meta: '', type: 'hinweis' },
-        { key: 'wetter-Feuchte', label: 'Wetter Feuchte', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.humidity', unit: '%' },
-        { key: 'wetter-Feuchte-lage', label: 'Wetter Feuchte', meta: 'Schwelle', type: 'wetter-lage' },
-        { key: 'wetter-Temperatur', label: 'Wetter Temperatur', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C' },
-        { key: 'wetter-Temperatur-lage', label: 'Wetter Temperatur', meta: 'Schwelle', type: 'wetter-lage' },
-        { key: 'wetter-Regen heute', label: 'Wetter Regen heute', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.rainToday', unit: 'mm' },
-        { key: 'wetter-Regen heute-lage', label: 'Wetter Regen heute', meta: 'Schwelle', type: 'wetter-lage' },
-        { key: 'wetter-Regen morgen', label: 'Wetter Regen morgen', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.rainTomorrow', unit: 'mm' },
-        { key: 'wetter-Regen morgen-lage', label: 'Wetter Regen morgen', meta: 'Schwelle', type: 'wetter-lage' }
+        { key: 'wasser-sensor', sensorPath: 'config.waterSensor', label: 'Dry-run contact', meta: '', type: 'sensor', unit: '' },
+        { key: 'wasser-lage', label: 'State', meta: 'On/Off', type: 'lage', quelle: 'wasser' },
+        { key: 'wasser-zeit', label: 'Time / cycle', meta: 'sec.', type: 'zeit', quelle: 'wasser' },
+        { key: 'feucht-sensor', sensorPath: 'config.humiditySensor', label: 'Humidity', meta: '', type: 'sensor', unit: '%' },
+        { key: 'feucht-lage', label: 'Humidity', meta: 'Range', type: 'lage', quelle: 'feucht' },
+        { key: 'temp-sensor', sensorPath: 'config.temperatureSensor', label: 'Temperature', meta: '', type: 'sensor', unit: '\u00B0C' },
+        { key: 'temp-lage', label: 'Temperature', meta: 'Range', type: 'lage', quelle: 'temp' },
+        { key: 'gesamtzeit', label: 'Total time', meta: '', type: 'gesamt' },
+        { key: 'reparatur', label: 'Repair', meta: '', type: 'hinweis' },
+        { key: 'wartung', label: 'Maintenance', meta: '', type: 'hinweis' },
+        { key: 'pruefung', label: 'Flush mode', meta: '', type: 'hinweis' },
+        { key: 'parallel', label: 'Parallel operation', meta: '', type: 'hinweis' },
+        { key: 'wetter-Feuchte', label: 'Weather humidity', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.humidity', unit: '%' },
+        { key: 'wetter-Feuchte-lage', label: 'Weather humidity', meta: 'Threshold', type: 'wetter-lage' },
+        { key: 'wetter-Temperatur', label: 'Weather temperature', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C' },
+        { key: 'wetter-Temperatur-lage', label: 'Weather temperature', meta: 'Threshold', type: 'wetter-lage' },
+        { key: 'wetter-Regen heute', label: 'Weather rain today', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.rainToday', unit: 'mm' },
+        { key: 'wetter-Regen heute-lage', label: 'Weather rain today', meta: 'Threshold', type: 'wetter-lage' },
+        { key: 'wetter-Regen morgen', label: 'Weather rain tomorrow', meta: '', type: 'wetter', mess: 'control.weatherData.measurements.rainTomorrow', unit: 'mm' },
+        { key: 'wetter-Regen morgen-lage', label: 'Weather rain tomorrow', meta: 'Threshold', type: 'wetter-lage' }
     ];
 
     function bwVipLiveRowHtml(row) {
@@ -220,7 +229,7 @@
     }
 
     function bwVipLiveAsideHtml() {
-        return bwVipLiveAsideFromRows(BW_VENTIL_LIVE_ROWS, 'Aktuelle Sensor- und Schwelle-Werte live');
+        return bwVipLiveAsideFromRows(BW_VENTIL_LIVE_ROWS, 'Current sensor and threshold values live');
     }
 
     function bwVipLiveAsideFromRows(rows, aria) {
@@ -229,8 +238,8 @@
         for (i = 0; i < rows.length; i += 1) {
             html += bwVipLiveRowHtml(rows[i]);
         }
-        return '<aside class="bw-vip-live-aside" data-bw-vip-live-panel="1" aria-label="' + escapeHtml(aria || 'Aktuell') + '">' +
-            '<div class="bw-vip-col-head bw-vip-live-head">Aktuell&nbsp;<span class="bw-vip-subgroup-meta">(live)</span></div>' +
+        return '<aside class="bw-vip-live-aside" data-bw-vip-live-panel="1" aria-label="' + escapeHtml(aria || 'Current') + '">' +
+            '<div class="bw-vip-col-head bw-vip-live-head">Current&nbsp;<span class="bw-vip-subgroup-meta">(live)</span></div>' +
             '<div class="bw-vip-live-list">' + html + '</div>' +
             '</aside>';
     }
@@ -270,21 +279,21 @@
     }
 
     var BW_WETTER_ZEILEN = [
-        { titel: 'Feuchte %', live: 'Feuchte', mess: 'control.weatherData.measurements.humidity', unit: '%', aktiv: 'control.weatherData.threshold.humidityActive', wert: 'control.weatherData.threshold.humidityValue', vergleich: 'control.weatherData.threshold.humidityComparison', quell: 'control.weatherData.config.sourcePathHumidity', nativeAktiv: 'wetterSchwelleFeuchtAktiv', nativeWert: 'wetterSchwelleFeuchtWert', nativeVergleich: 'wetterSchwelleFeuchtVergleich', min: 0, max: 100, step: '0.1' },
-        { titel: 'Temperatur °C', live: 'Temperatur', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C', aktiv: 'control.weatherData.threshold.temperatureActive', wert: 'control.weatherData.threshold.temperatureValue', vergleich: 'control.weatherData.threshold.temperatureComparison', quell: 'control.weatherData.config.sourcePathTemperature', nativeAktiv: 'wetterSchwelleTempAktiv', nativeWert: 'wetterSchwelleTempWert', nativeVergleich: 'wetterSchwelleTempVergleich', min: -20, max: 60, step: '0.1' },
-        { titel: 'Regen heute mm', live: 'Regen heute', mess: 'control.weatherData.measurements.rainToday', unit: 'mm', aktiv: 'control.weatherData.threshold.rainTodayActive', wert: 'control.weatherData.threshold.rainTodayValue', vergleich: 'control.weatherData.threshold.rainTodayComparison', quell: 'control.weatherData.config.sourcePathRainToday', nativeAktiv: 'wetterSchwelleRegenHeuteAktiv', nativeWert: 'wetterSchwelleRegenHeuteWert', nativeVergleich: 'wetterSchwelleRegenHeuteVergleich', min: 0, max: 200, step: '0.1' },
-        { titel: 'Regen morgen mm', live: 'Regen morgen', mess: 'control.weatherData.measurements.rainTomorrow', unit: 'mm', aktiv: 'control.weatherData.threshold.rainTomorrowActive', wert: 'control.weatherData.threshold.rainTomorrowValue', vergleich: 'control.weatherData.threshold.rainTomorrowComparison', quell: 'control.weatherData.config.sourcePathRainTomorrow', nativeAktiv: 'wetterSchwelleRegenMorgenAktiv', nativeWert: 'wetterSchwelleRegenMorgenWert', nativeVergleich: 'wetterSchwelleRegenMorgenVergleich', min: 0, max: 200, step: '0.1' }
+        { titel: 'Humidity %', live: 'Humidity', mess: 'control.weatherData.measurements.humidity', unit: '%', aktiv: 'control.weatherData.threshold.humidityActive', wert: 'control.weatherData.threshold.humidityValue', vergleich: 'control.weatherData.threshold.humidityComparison', quell: 'control.weatherData.config.sourcePathHumidity', nativeAktiv: 'wetterSchwelleFeuchtAktiv', nativeWert: 'wetterSchwelleFeuchtWert', nativeVergleich: 'wetterSchwelleFeuchtVergleich', min: 0, max: 100, step: '0.1' },
+        { titel: 'Temperature °C', live: 'Temperature', mess: 'control.weatherData.measurements.temperature', unit: '\u00B0C', aktiv: 'control.weatherData.threshold.temperatureActive', wert: 'control.weatherData.threshold.temperatureValue', vergleich: 'control.weatherData.threshold.temperatureComparison', quell: 'control.weatherData.config.sourcePathTemperature', nativeAktiv: 'wetterSchwelleTempAktiv', nativeWert: 'wetterSchwelleTempWert', nativeVergleich: 'wetterSchwelleTempVergleich', min: -20, max: 60, step: '0.1' },
+        { titel: 'Rain today mm', live: 'Rain today', mess: 'control.weatherData.measurements.rainToday', unit: 'mm', aktiv: 'control.weatherData.threshold.rainTodayActive', wert: 'control.weatherData.threshold.rainTodayValue', vergleich: 'control.weatherData.threshold.rainTodayComparison', quell: 'control.weatherData.config.sourcePathRainToday', nativeAktiv: 'wetterSchwelleRegenHeuteAktiv', nativeWert: 'wetterSchwelleRegenHeuteWert', nativeVergleich: 'wetterSchwelleRegenHeuteVergleich', min: 0, max: 200, step: '0.1' },
+        { titel: 'Rain tomorrow mm', live: 'Rain tomorrow', mess: 'control.weatherData.measurements.rainTomorrow', unit: 'mm', aktiv: 'control.weatherData.threshold.rainTomorrowActive', wert: 'control.weatherData.threshold.rainTomorrowValue', vergleich: 'control.weatherData.threshold.rainTomorrowComparison', quell: 'control.weatherData.config.sourcePathRainTomorrow', nativeAktiv: 'wetterSchwelleRegenMorgenAktiv', nativeWert: 'wetterSchwelleRegenMorgenWert', nativeVergleich: 'wetterSchwelleRegenMorgenVergleich', min: 0, max: 200, step: '0.1' }
     ];
 
     function bwWetterSchwelleHtml() {
         return '<div class="bw-wetter-punkt">' +
             '<label class="bw-vip-wartung-point">' +
             '<input type="checkbox" data-bw-wetter-toggle="1">' +
-            '<span>Wetter Schwelle</span>' +
+            '<span>Weather threshold</span>' +
             '</label>' +
             '</div>' +
             '<div class="bw-wetter-block" data-bw-wetter-block="1">' +
-            '<p class="bw-vip-card-note">Aus ist frei. Die Bewässerung läuft auch ohne diese Punkte. Eingeschaltet gilt die Grenze.</p>' +
+            '<p class="bw-vip-card-note">Off means unrestricted. Watering also runs without these points. When enabled, the limit applies.</p>' +
             '<div class="bw-wetter-grid" data-bw-wetter-grid="1"></div>' +
             '</div>';
     }
@@ -320,10 +329,10 @@
         card.setAttribute('data-bw-wetter-key', zeile.live);
         card.innerHTML =
             '<h4 class="bw-vip-card-title">' + escapeHtml(zeile.titel) + '</h4>' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-wetter="aktiv"><span>Schwellen nutzen</span></label>' +
-            '<div class="bw-vip-field bw-vip-field-oid"><div class="bw-vip-oid-wrap"><input class="bw-vip-input bw-vip-oid" type="text" data-bw-wetter="quell" placeholder="Objekt-ID wählen" readonly><button type="button" class="bw-vip-picker" data-bw-wetter-pick="1" title="Objekt-ID wählen">…</button></div></div>' +
-            '<label class="bw-vip-field"><span class="bw-vip-col-head">Grenze</span><input class="bw-vip-input" type="number" data-bw-wetter="wert" min="' + zeile.min + '" max="' + zeile.max + '" step="' + zeile.step + '"></label>' +
-            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-wetter="invert"><span>Schwelle invertieren</span></label>';
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-wetter="aktiv"><span>Use thresholds</span></label>' +
+            '<div class="bw-vip-field bw-vip-field-oid"><div class="bw-vip-oid-wrap"><input class="bw-vip-input bw-vip-oid" type="text" data-bw-wetter="quell" placeholder="Select object ID" readonly><button type="button" class="bw-vip-picker" data-bw-wetter-pick="1" title="Select object ID">…</button></div></div>' +
+            '<label class="bw-vip-field"><span class="bw-vip-col-head">Limit</span><input class="bw-vip-input" type="number" data-bw-wetter="wert" min="' + zeile.min + '" max="' + zeile.max + '" step="' + zeile.step + '"></label>' +
+            '<label class="bw-vip-wartung-point"><input type="checkbox" data-bw-wetter="invert"><span>Invert threshold</span></label>';
         return card;
     }
 
@@ -472,53 +481,53 @@
         if (withActions) {
             html +=
                 '<div class="bw-vip-header bw-vip-header-inline">' +
-                '<h3 class="bw-vip-title">Ventil ' + nr + ' – Temperatur und Feuchte.</h3>' +
+                '<h3 class="bw-vip-title">Valve ' + nr + ' – Temperature and humidity</h3>' +
                 '</div>';
         } else {
             html +=
                 '<div class="bw-vip-header">' +
-                '<h3 class="bw-vip-title">Ventil ' + nr + ' – Bewässerung &amp; Schwellen</h3>' +
-                '<p class="bw-vip-subtitle">Änderungen werden sofort auf ' + BW_ADAPTER_NS + ' geschrieben.</p>' +
+                '<h3 class="bw-vip-title">Valve ' + nr + ' – Watering &amp; thresholds</h3>' +
+                '<p class="bw-vip-subtitle">Changes are written immediately to ' + BW_ADAPTER_NS + '.</p>' +
                 '</div>';
         }
         html +=
             '<div class="bw-vip-mode-points">' +
             '<label class="bw-vip-wartung-point">' +
             '<input type="checkbox" data-bw-vip-wartung="1">' +
-            '<span>Reparatur</span>' +
+            '<span>Repair</span>' +
             '</label>' +
             '<label class="bw-vip-wartung-point">' +
             '<input type="checkbox" data-bw-vip-inwartung="1">' +
-            '<span>Wartung</span>' +
+            '<span>Maintenance</span>' +
             '</label>' +
             '<label class="bw-vip-wartung-point">' +
             '<input type="checkbox" data-bw-vip-parallel="1">' +
-            '<span>Parallelbetrieb</span>' +
+            '<span>Parallel operation</span>' +
             '</label>' +
             '<label class="bw-vip-wartung-point">' +
             '<input type="checkbox" data-bw-vip-sicherheit="1">' +
-            '<span>Sicherheit</span>' +
+            '<span>Safety</span>' +
             '</label>' +
             '<label class="bw-vip-wartung-point">' +
             '<input type="checkbox" data-bw-vip-pruefung="1">' +
-            '<span>Spülbetrieb</span>' +
+            '<span>Flush mode</span>' +
             '</label>' +
             '</div>' +
             '<div class="bw-vip-parallel-pick" data-bw-vip-parallel-pick="1">' +
-            '<div class="bw-vip-parallel-pick-title">Ventile für den Parallelbetrieb</div>' +
+            '<div class="bw-vip-parallel-pick-title">Valves for parallel operation</div>' +
             '<div class="bw-vip-parallel-list" data-bw-vip-parallel-list="1"></div>' +
             '</div>';
         if (withActions) {
             html +=
                 '<div class="bw-vip-sicher-spuel-grid">' +
                 '<section class="bw-vip-card bw-vip-card-trockenlauf" data-bw-vip-block="sicherheit" hidden>' +
-                '<h4 class="bw-vip-card-title">Sicherheit gegen Trockenlauf</h4>' +
-                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Schalter: Ein sperrt.</p>' +
+                '<h4 class="bw-vip-card-title">Dry-run protection</h4>' +
+                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Switch: On blocks.</p>' +
                 '<div data-bw-vip-group="obj-wasser" class="bw-vip-obj-stack bw-vip-trocken-stack"></div>' +
                 '</section>' +
                 '<section class="bw-vip-card bw-vip-card-spuel" data-bw-vip-block="spuel" hidden>' +
-                '<h4 class="bw-vip-card-title">Spülbetrieb, Takt</h4>' +
-                '<p class="bw-vip-card-note">Ein-Dauer auf, Aus-Dauer zu. In der Wartung taktet es, solange Wartung an ist. Bei Manuell und Automatik taktet es, solange das Ventil läuft.</p>' +
+                '<h4 class="bw-vip-card-title">Flush mode, cycle</h4>' +
+                '<p class="bw-vip-card-note">On duration open, off duration closed. In maintenance mode, it cycles while maintenance is active. In manual and automatic mode, it cycles while the valve is running.</p>' +
                 '<div data-bw-vip-group="obj-spuel" class="bw-vip-obj-stack bw-vip-spuel-stack"></div>' +
                 '</section>' +
                 '</div>';
@@ -533,7 +542,7 @@
                 '<div class="bw-vip-bew-row">' +
                 '<div class="bw-vip-card bw-vip-card-bew">' +
                 '<label class="bw-vip-alle-punkt">' +
-                '<span class="bw-vip-col-head">Alle Ventile</span>' +
+                '<span class="bw-vip-col-head">All valves</span>' +
                 '<input type="checkbox" data-bw-vip-alle="1">' +
                 '</label>' +
                 '<div data-bw-vip-group="water" class="bw-vip-stack-water"></div>' +
@@ -541,13 +550,13 @@
                 '</div>' +
                 '<div class="bw-vip-sensor-grid">' +
                 '<section class="bw-vip-card">' +
-                '<h4 class="bw-vip-card-title">Feuchtigkeitsmesspunkt %</h4>' +
-                '<p class="bw-vip-card-note" data-bw-grenze-note="feucht">Oben: Wert darüber sperrt den Start. Bis Ende der Bewässerung ignoriert.</p>' +
+                '<h4 class="bw-vip-card-title">Humidity sensor %</h4>' +
+                '<p class="bw-vip-card-note" data-bw-grenze-note="feucht">Upper threshold: values above the limit block the start. Ignored until watering ends.</p>' +
                 '<div data-bw-vip-group="obj-feucht" class="bw-vip-obj-stack"></div>' +
                 '</section>' +
                 '<section class="bw-vip-card">' +
-                '<h4 class="bw-vip-card-title">Temperaturmesspunkt °C</h4>' +
-                '<p class="bw-vip-card-note" data-bw-grenze-note="temp">Oben: Wert darüber sperrt den Start. Bis Ende der Bewässerung ignoriert.</p>' +
+                '<h4 class="bw-vip-card-title">Temperature sensor °C</h4>' +
+                '<p class="bw-vip-card-note" data-bw-grenze-note="temp">Upper threshold: values above the limit block the start. Ignored until watering ends.</p>' +
                 '<div data-bw-vip-group="obj-temp" class="bw-vip-obj-stack"></div>' +
                 '</section>' +
                 '</div>' +
@@ -559,33 +568,33 @@
                 '</div>' +
                 '<div class="bw-vip-actions bw-vip-actions-inline-vergleich">' +
                 '<span class="bw-vip-apply-status"></span>' +
-                '<button type="button" class="bw-vip-apply bw-vip-close">Übernehmen</button>' +
+                '<button type="button" class="bw-vip-apply bw-vip-close">Apply</button>' +
                 '</div>' :
                 '<div class="bw-vip-top-row">' +
                 '<div class="bw-vip-group bw-vip-group-water">' +
-                '<h4 class="bw-vip-group-title">Bewässerungsdauer (min)</h4>' +
+                '<h4 class="bw-vip-group-title">Watering duration (min)</h4>' +
                 '<div data-bw-vip-group="water" class="bw-vip-grid-2"></div>' +
                 '</div>' +
                 '<div class="bw-vip-group bw-vip-group-objects">' +
-                '<h4 class="bw-vip-group-title">Objekte</h4>' +
-                '<p class="bw-vip-help bw-vip-schwelle-hint">Je Messobjekt: Datenpunkt (Objekt-ID) und zugehörige Schwelle.</p>' +
+                '<h4 class="bw-vip-group-title">Objects</h4>' +
+                '<p class="bw-vip-help bw-vip-schwelle-hint">For each measurement object: data point (object ID) and associated threshold.</p>' +
                 '<div class="bw-vip-object-cols">' +
                 '<div class="bw-vip-obj-card bw-vip-group bw-vip-group-feucht">' +
-                '<h5 class="bw-vip-subgroup-title">Feuchtigkeitsmesspunkt <span class="bw-vip-subgroup-meta">(Objekt-ID-Sensor)</span></h5>' +
+                '<h5 class="bw-vip-subgroup-title">Humidity sensor <span class="bw-vip-subgroup-meta">(object ID)</span></h5>' +
                 '<div data-bw-vip-group="obj-feucht" class="bw-vip-obj-stack"></div>' +
                 '</div>' +
                 '<div class="bw-vip-obj-card bw-vip-group bw-vip-group-temp">' +
-                '<h5 class="bw-vip-subgroup-title">Temperaturmesspunkt <span class="bw-vip-subgroup-meta">(Objekt-ID-Sensor)</span></h5>' +
+                '<h5 class="bw-vip-subgroup-title">Temperature sensor <span class="bw-vip-subgroup-meta">(object ID)</span></h5>' +
                 '<div data-bw-vip-group="obj-temp" class="bw-vip-obj-stack"></div>' +
                 '</div>' +
                 '<div class="bw-vip-obj-card bw-vip-group bw-vip-group-wasser">' +
-                '<h5 class="bw-vip-subgroup-title">Sicherheit gegen Trockenlauf</h5>' +
-                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Schalter: Ein sperrt.</p>' +
+                '<h5 class="bw-vip-subgroup-title">Dry-run protection</h5>' +
+                '<p class="bw-vip-card-note" data-bw-wasser-note="1">Switch: On blocks.</p>' +
                 '<div data-bw-vip-group="obj-wasser" class="bw-vip-obj-stack"></div>' +
                 '</div>' +
                 '<div class="bw-vip-obj-card bw-vip-group bw-vip-group-spuel">' +
-                '<h5 class="bw-vip-subgroup-title">Spülbetrieb, Takt</h5>' +
-                '<p class="bw-vip-card-note">Ein-Dauer auf, Aus-Dauer zu.</p>' +
+                '<h5 class="bw-vip-subgroup-title">Flush mode, cycle</h5>' +
+                '<p class="bw-vip-card-note">On duration open, off duration closed.</p>' +
                 '<div data-bw-vip-group="obj-spuel" class="bw-vip-obj-stack"></div>' +
                 '</div>' +
                 '</div>' +

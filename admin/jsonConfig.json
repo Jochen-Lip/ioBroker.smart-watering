@@ -115,7 +115,12 @@
 							"readOnly": true,
 							"width": 44,
 							"doNotSave": true,
-							"defaultFunc": "return '';"
+							"defaultFunc": "return '';",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						},
 						{
 							"type": "checkbox",
@@ -125,7 +130,12 @@
 								"de": "Aktiv"
 							},
 							"width": 56,
-							"default": false
+							"default": false,
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						},
 						{
 							"type": "text",
@@ -135,7 +145,12 @@
 								"de": "Name"
 							},
 							"width": "18%",
-							"defaultFunc": "return 'Ventil' + (arrayIndex + 1);"
+							"defaultFunc": "return 'Ventil' + (arrayIndex + 1);",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						},
 						{
 							"type": "objectId",
@@ -144,7 +159,12 @@
 								"en": "Object ID (output)",
 								"de": "Objekt-ID (Ausgang)"
 							},
-							"defaultFunc": "return '';"
+							"defaultFunc": "return '';",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						}
 					]
 				}
@@ -234,7 +254,12 @@
 							"readOnly": true,
 							"width": 40,
 							"doNotSave": true,
-							"defaultFunc": "return String(arrayIndex + 1);"
+							"defaultFunc": "return String(arrayIndex + 1);",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						},
 						{
 							"type": "checkbox",
@@ -244,7 +269,12 @@
 								"de": "Aktiv"
 							},
 							"width": 56,
-							"default": false
+							"default": false,
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						},
 						{
 							"type": "text",
@@ -254,7 +284,12 @@
 								"de": "Nächste Zeitschalt"
 							},
 							"width": 170,
-							"defaultFunc": "return '';"
+							"defaultFunc": "return '';",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						},
 						{
 							"type": "text",
@@ -264,7 +299,12 @@
 								"de": "Wochentage/Feiertage"
 							},
 							"width": 380,
-							"default": ""
+							"default": "",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						},
 						{
 							"type": "checkbox",
@@ -274,7 +314,12 @@
 								"de": "Aktiv"
 							},
 							"width": 56,
-							"default": false
+							"default": false,
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						},
 						{
 							"type": "text",
@@ -284,7 +329,12 @@
 								"de": "Astrozeitschaltuhr"
 							},
 							"width": 0,
-							"default": ""
+							"default": "",
+							"xs": 12,
+							"sm": 12,
+							"md": 12,
+							"lg": 12,
+							"xl": 12
 						}
 					]
 				}

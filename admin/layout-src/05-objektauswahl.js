@@ -1,6 +1,6 @@
     function adminDelObject(socket, objectId, options) {
         if (!socket || !objectId) {
-            return Promise.reject(new Error('delObject: fehlende Parameter'));
+            return Promise.reject(new Error('delObject: missing parameters'));
         }
         var opts = options || { children: true };
         if (typeof socket.delObject === 'function') {
@@ -27,7 +27,7 @@
                 });
             });
         }
-        return Promise.reject(new Error('delObject nicht verfügbar'));
+        return Promise.reject(new Error('delObject unavailable'));
     }
 
 
@@ -163,14 +163,14 @@
         var dialog = pickerDoc.createElement('div');
         dialog.style.cssText = 'background:#fff;border:' + BTN_BORDER + '!important;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.28);width:min(640px,96vw);max-height:82vh;display:flex;flex-direction:column;overflow:hidden';
         dialog.innerHTML =
-            '<div style="padding:14px 18px;background:#2d6a4f;color:#fff;font-weight:600;font-size:16px">' + escapeHtml(title || 'Objekt-ID wählen') + '</div>' +
+            '<div style="padding:14px 18px;background:#2d6a4f;color:#fff;font-weight:600;font-size:16px">' + escapeHtml(title || 'Select object ID') + '</div>' +
             '<div style="padding:12px 18px;border-bottom:1px solid #e0e0e0">' +
-            '<input id="bw-oid-search" type="text" placeholder="Suchen (z.B. shelly, mqtt, hm-rpc…)" style="width:100%;box-sizing:border-box;padding:8px 10px;font-size:14px;border:1px solid #ccc;border-radius:4px">' +
+            '<input id="bw-oid-search" type="text" placeholder="Search (e.g. shelly, mqtt, hm-rpc…)" style="width:100%;box-sizing:border-box;padding:8px 10px;font-size:14px;border:1px solid #ccc;border-radius:4px">' +
             '</div>' +
             '<div id="bw-oid-list" style="flex:1 1 auto;overflow:auto;padding:8px 0;min-height:220px;max-height:52vh"></div>' +
             '<div style="padding:12px 18px;border-top:1px solid #e0e0e0;display:flex;gap:10px;justify-content:flex-end">' +
-            '<button type="button" id="bw-oid-cancel" style="padding:8px 16px;border:none;border:' + BTN_BORDER + '!important;border-radius:4px;background:#e0e0e0;cursor:pointer">Abbrechen</button>' +
-            '<button type="button" id="bw-oid-ok" style="padding:8px 16px;border:none;border:' + BTN_BORDER + '!important;border-radius:4px;background:#2d6a4f;color:#fff;cursor:pointer">Übernehmen</button>' +
+            '<button type="button" id="bw-oid-cancel" style="padding:8px 16px;border:none;border:' + BTN_BORDER + '!important;border-radius:4px;background:#e0e0e0;cursor:pointer">Cancel</button>' +
+            '<button type="button" id="bw-oid-ok" style="padding:8px 16px;border:none;border:' + BTN_BORDER + '!important;border-radius:4px;background:#2d6a4f;color:#fff;cursor:pointer">Apply</button>' +
             '</div>';
         backdrop.appendChild(dialog);
         pickerDoc.body.appendChild(backdrop);
@@ -183,7 +183,7 @@
         function renderList(ids) {
             listEl.innerHTML = '';
             if (!ids.length) {
-                listEl.innerHTML = '<div style="padding:12px 18px;color:#777;font-size:13px">Keine Treffer – Suchbegriff eingeben (z.B. shelly, hm-rpc, mqtt) oder Objekt-ID manuell eintragen.</div>';
+                listEl.innerHTML = '<div style="padding:12px 18px;color:#777;font-size:13px">No matches – enter a search term (e.g. shelly, hm-rpc, mqtt) or enter an object ID manually.</div>';
                 return;
             }
             ids.forEach(function (id) {
@@ -282,17 +282,17 @@
     function alertVentilErr(hostDoc, err) {
         if (isTimeoutError(err)) {
             try {
-                console.warn('smart-watering Admin: Zeitüberschreitung – Seite neu laden oder kurz warten.');
+                console.warn('smart-watering Admin: Timeout – reload the page or wait briefly.');
             } catch (eLog) {}
             return;
         }
         var top = getTopWin(hostDoc);
-        (top || window).alert('Fehler: ' + (err || 'Unbekannt'));
+        (top || window).alert('Error: ' + (err || 'Unknown'));
     }
 
     function setStateViaAdmin(socket, stateId, val, done) {
         if (!socket) {
-            done('Keine Admin-Verbindung');
+            done('No admin connection');
             return;
         }
         var finished = false;
@@ -335,7 +335,7 @@
             });
             return;
         }
-        finish('setState nicht verfügbar');
+        finish('setState unavailable');
     }
 
 
@@ -366,7 +366,7 @@
             });
             return;
         }
-        done('getObject nicht verfügbar', null);
+        done('getObject unavailable', null);
     }
 
     function setObjectViaAdmin(socket, objectId, obj, done) {
@@ -392,7 +392,7 @@
             });
             return;
         }
-        done('setObject nicht verfügbar');
+        done('setObject unavailable');
     }
 
 
@@ -401,12 +401,12 @@
         var pickFn = function (selected, title, callback) {
             var hostDoc = parentDoc() || (top && top.document);
             if (!hostDoc) {
-                (top || window).alert('Objektauswahl nicht möglich – kein Admin-Dokument.');
+                (top || window).alert('Object selection not possible – no admin document.');
                 return;
             }
             getAdminSocketAsync(doc, function (err, socket) {
                 if (err || !socket) {
-                    (top || window).alert('Objektauswahl nicht möglich – ' + (err || 'keine Admin-Verbindung'));
+                    (top || window).alert('Object selection not possible – ' + (err || 'no admin connection'));
                     return;
                 }
                 showObjectIdPickerModal(hostDoc, socket, selected, title, callback);
