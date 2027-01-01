@@ -60,6 +60,7 @@
     "admin/build/",
     "lib/!(*.bak*).*",
     "www/",
+    "widgets",
     "io-package.json",
     "LICENSE",
     "main.js",
